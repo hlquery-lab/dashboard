@@ -40,6 +40,12 @@ export const navigation = [
             description: "Manage customer orders and payments",
           },
           {
+            label: "Create order",
+            page: "Create order",
+            icon: ShoppingBag,
+            description: "Create a customer order with products and discounts",
+          },
+          {
             label: "Fulfillment",
             page: "Fulfillment",
             icon: Truck,

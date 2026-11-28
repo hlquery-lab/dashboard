@@ -8,7 +8,7 @@ export async function openPage(page, name) {
     Appearance: "Settings",
   };
   const labels = {
-    Orders: "All orders",
+    Orders: "Orders",
     Settings: "General",
     Help: "Help center",
   };
@@ -39,15 +39,15 @@ export async function createOrder(
     .getByRole("button", { name: "Create order", exact: true })
     .first()
     .click();
-  const dialog = page.getByRole("dialog", { name: "Create order" });
-  await dialog.getByLabel("Customer", { exact: true }).selectOption("c1");
-  await dialog.getByLabel("Qty", { exact: true }).fill(quantity);
-  await dialog
+  const form = page.getByRole("form", { name: "Create order" });
+  await form.getByLabel("Customer", { exact: true }).selectOption("c1");
+  await form.getByLabel("Qty", { exact: true }).fill(quantity);
+  await form
     .getByLabel("Payment status", { exact: true })
     .selectOption(payment);
   if (discount)
-    await dialog.getByLabel("Discount code", { exact: true }).fill(discount);
-  await dialog
+    await form.getByLabel("Discount code", { exact: true }).fill(discount);
+  await form
     .getByRole("button", { name: "Create order", exact: true })
     .click();
 }

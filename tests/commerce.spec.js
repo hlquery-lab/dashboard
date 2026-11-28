@@ -58,7 +58,7 @@ test("mobile checkout and order details work in dark mode without overflowing", 
     .locator(".heading-actions")
     .getByRole("button", { name: "Create order", exact: true })
     .click();
-  const editor = page.getByRole("dialog", { name: "Create order" });
+  const editor = page.getByRole("form", { name: "Create order" });
   await editor.getByLabel("Customer", { exact: true }).selectOption("c1");
   await editor.getByLabel("Qty", { exact: true }).fill("2");
   await editor.getByLabel("Discount code", { exact: true }).fill("WELCOME10");
@@ -68,6 +68,9 @@ test("mobile checkout and order details work in dark mode without overflowing", 
   await editor
     .getByRole("button", { name: "Create order", exact: true })
     .click();
+  await expect(page.locator("h1")).toHaveText("Orders");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "#1049", exact: true }).click();
   const detail = page.getByRole("dialog", { name: "Order details" });
   await expect(detail).toContainText("$86.40");
   expect(await detail.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(

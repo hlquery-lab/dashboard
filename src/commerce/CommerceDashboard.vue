@@ -108,8 +108,8 @@ const datasets = computed(() => [
     data: dates.value.map((d) =>
       sum(current.value.filter((o) => o.date === d)),
     ),
-    borderColor: "#1976d3",
-    backgroundColor: "#1976d314",
+    borderColor: "#635bff",
+    backgroundColor: "#635bff14",
     fill: true,
   },
   {
@@ -275,7 +275,7 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
           :key="name"
           :style="{
             width: (total ? (value / total) * 100 : 0) + '%',
-            background: ['#1976d3', '#79b3e9', '#c8dff4'][i % 3],
+            background: ['#635bff', '#a49dff', '#d9d5ff'][i % 3],
           }"
         ></span>
       </div>
@@ -286,7 +286,7 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
       >
         <span
           class="c-channel-dot"
-          :style="{ background: ['#1976d3', '#79b3e9', '#c8dff4'][i % 3] }"
+          :style="{ background: ['#635bff', '#a49dff', '#d9d5ff'][i % 3] }"
         ></span
         ><span>{{ name }}</span
         ><strong>{{ money(value) }}</strong

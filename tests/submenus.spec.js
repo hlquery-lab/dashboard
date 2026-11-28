@@ -5,11 +5,15 @@ test("discounted order reserves stock, updates sales, and cancellation restores 
 }) => {
   await page.goto("/");
   await createOrder(page, { discount: "WELCOME10" });
+  await expect(page.locator("h1")).toHaveText("Orders");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "#1049", exact: true }).click();
   const detail = page.getByRole("dialog", { name: "Order details" });
   await expect(detail).toContainText("$86.40");
   await expect(detail).toContainText("WELCOME10");
   await expect(detail).toContainText("#1049");
   await detail.getByRole("button", { name: "Close order details" }).click();
+  await openPage(page, "Overview");
   await expect(page.locator(".c-metric > strong").first()).toHaveText(
     "$1,645.40",
   );
@@ -48,6 +52,7 @@ test("pending order must be paid before packing, shipping, and delivery", async 
 }) => {
   await page.goto("/#Orders");
   await createOrder(page, { quantity: "1", payment: "Pending" });
+  await page.getByRole("button", { name: "#1049", exact: true }).click();
   const detail = page.getByRole("dialog", { name: "Order details" });
   await expect(
     detail.getByRole("button", { name: "Start packing" }),
@@ -110,21 +115,21 @@ test("unavailable discount codes and insufficient stock cannot create an order",
     .getByRole("button", { name: "Create order", exact: true })
     .first()
     .click();
-  const dialog = page.getByRole("dialog", { name: "Create order" });
-  await dialog.getByLabel("Customer", { exact: true }).selectOption("c1");
-  await dialog.getByLabel("Discount code", { exact: true }).fill("WEEKEND15");
-  await dialog
+  const form = page.getByRole("form", { name: "Create order" });
+  await form.getByLabel("Customer", { exact: true }).selectOption("c1");
+  await form.getByLabel("Discount code", { exact: true }).fill("WEEKEND15");
+  await form
     .getByRole("button", { name: "Create order", exact: true })
     .click();
-  await expect(dialog.getByRole("alert")).toHaveText(
+  await expect(form.getByRole("alert")).toHaveText(
     "This discount code is unavailable.",
   );
-  await dialog.getByLabel("Discount code", { exact: true }).fill("");
-  await dialog.getByLabel("Qty", { exact: true }).fill("100");
-  await dialog
+  await form.getByLabel("Discount code", { exact: true }).fill("");
+  await form.getByLabel("Qty", { exact: true }).fill("100");
+  await form
     .getByRole("button", { name: "Create order", exact: true })
     .click();
-  await expect(dialog).toBeVisible();
+  await expect(form).toBeVisible();
   expect(
     await page.evaluate(
       () =>

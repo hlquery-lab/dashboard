@@ -40,6 +40,7 @@ test("all store pages fit desktop, tablet, mobile, and compact navigation", asyn
   const pages = [
     "Overview",
     "Orders",
+    "Create order",
     "Fulfillment",
     "Products",
     "Inventory",
@@ -58,7 +59,7 @@ test("all store pages fit desktop, tablet, mobile, and compact navigation", asyn
     for (const name of pages) {
       await page.goto("/#" + name);
       await expect(page.locator("h1")).toHaveText(
-        name === "Overview" ? "Dashboard" : name,
+        name === "Overview" ? "Dashboard" : name === "Help" ? "Help center" : name,
       );
       await expect
         .poll(

@@ -122,7 +122,7 @@ const compact = useStorage("hlquery-compact-navigation", false),
   dense = useStorage("hlquery-compact-tables", false),
   dark = useStorage("leopemtn-dark", false);
 const contentWidth = useStorage("hlquery-content-width", 1540),
-  cardRadius = useStorage("hlquery-card-radius", 11);
+  cardRadius = useStorage("hlquery-card-radius", 16);
 const savedName = useStorage("hlquery-store-name", "Everyday Supply");
 const storeName = ref(savedName.value),
   menuOpen = ref(false),
@@ -139,7 +139,6 @@ async function openProfileFromKeyboard() {
   profileAnchor.value?.querySelector("nav button")?.focus();
 }
 const selectedOrder = ref(null),
-  orderCreate = ref(false),
   viewRef = ref(null),
   period = ref("7");
 const toast = ref("");
@@ -195,6 +194,7 @@ onBeforeUnmount(() => {
 const descriptions = {
   Overview: "An open source dashboard for your next project.",
   Orders: "Every order, from checkout to your customer’s door.",
+  "Create order": "Add a customer, choose products, and review your order.",
   Fulfillment: "Paid orders ready for the next step. Pack, ship, and deliver.",
   Products: "Good products deserve a great storefront. Manage yours here.",
   Inventory: "The right stock, right when you need it.",
@@ -225,7 +225,7 @@ const primaryLabel = computed(() =>
 );
 function primaryAction() {
   if (["Overview", "Orders", "Fulfillment"].includes(page.value))
-    orderCreate.value = true;
+    navigate("Create order");
   else viewRef.value?.create();
 }
 const searchOrders = computed(() =>
@@ -237,6 +237,10 @@ const searchOrders = computed(() =>
 const delivered = computed(
   () => state.orders.filter((o) => o.status === "Delivered").length,
 );
+function orderCreated(order) {
+  navigate("Orders");
+  notify(`Order #${order.id.replace("ORD-", "")} created and inventory updated`);
+}
 function saveSettings() {
   const name = storeName.value.trim();
   if (!name) return;
@@ -286,11 +290,11 @@ function saveSettings() {
         <button
           v-if="!compact || menuOpen"
           class="sidebar-create"
-          @click="orderCreate = true"
+          @click="navigate('Create order')"
         >
-          <Plus :size="17" /><span>Create order</span></button
+          <Plus :size="17" /><span>{{ t("createOrder") }}</span></button
         ><a class="back-site" href="https://hlquery.com"
-          ><ExternalLink :size="16" /><span>HLQuery website</span></a
+          ><ExternalLink :size="16" /><span>{{ t("website") }}</span></a
         >
         <div class="sidebar-footer">
           <span class="status-dot"></span><span>Ecommerce demo</span
@@ -315,8 +319,8 @@ function saveSettings() {
             @click="compact = !compact"
           >
             <Menu :size="19" /></button
-          ><span>{{ pageGroups[page] || "Store" }}</span
-          ><ChevronRight :size="13" /><strong>{{ page }}</strong>
+          ><span>{{ page === "Help" ? t("preferences") : pageGroups[page] || "Store" }}</span
+          ><ChevronRight :size="13" /><strong>{{ page === "Help" ? t("help") : page }}</strong>
         </div>
         <div class="topbar-tools">
           <label class="locale-switch" :aria-label="t('language')">
@@ -418,7 +422,7 @@ function saveSettings() {
                     <Palette :size="17" aria-hidden="true" /><span>Appearance</span><ChevronRight :size="14" aria-hidden="true" />
                   </button>
                   <button :aria-current="page === 'Help' ? 'page' : undefined" @click="navigate('Help')">
-                    <CircleHelp :size="17" aria-hidden="true" /><span>Help center</span><ChevronRight :size="14" aria-hidden="true" />
+                    <CircleHelp :size="17" aria-hidden="true" /><span>{{ t("help") }}</span><ChevronRight :size="14" aria-hidden="true" />
                   </button>
                 </div>
                 <div class="profile-popover-store">
@@ -434,17 +438,17 @@ function saveSettings() {
           <div>
             <div class="eyebrow">
               {{ savedName.toUpperCase() }} /
-              {{ page === "Overview" ? "ECOMMERCE" : page.toUpperCase()
-              }}<span class="demo-badge">Demo store</span>
+              {{ page === "Overview" ? "ECOMMERCE" : page === "Help" ? t("help").toUpperCase() : page.toUpperCase()
+              }}<span class="demo-badge">{{ t("demoStore") }}</span>
             </div>
             <h1>
-              {{ page === "Overview" ? "Dashboard" : page === "Help" ? "Help center" : page
+              {{ page === "Overview" ? "Dashboard" : page === "Help" ? t("help") : page
               }}<span
                 v-if="page === 'Overview'"
                 class="commerce-heading-dot"
               ></span>
             </h1>
-            <p>{{ descriptions[page] }}</p>
+            <p>{{ page === "Help" ? t("helpDescription") : descriptions[page] }}</p>
           </div>
           <div class="heading-actions">
             <select
@@ -490,7 +494,12 @@ function saveSettings() {
           :key="page"
           :fulfillment="page === 'Fulfillment'"
           @order="selectedOrder = $event"
-          @create="orderCreate = true"
+          @create="navigate('Create order')"
+        />
+        <OrderEditor
+          v-else-if="page === 'Create order'"
+          @cancel="navigate('Orders')"
+          @created="orderCreated"
         />
         <CatalogView
           v-else-if="['Products', 'Inventory'].includes(page)"
@@ -573,7 +582,7 @@ function saveSettings() {
             {{ savedName }}</span
           ><span>Sample data · USD · {{ dateLabel(demoDate) }}</span
           ><button @click="navigate('Help')">
-            Help center <ArrowUpRight :size="12" />
+            {{ t("help") }} <ArrowUpRight :size="12" />
           </button>
         </footer>
       </main>
@@ -588,13 +597,6 @@ function saveSettings() {
       :order="selectedOrder"
       @close="selectedOrder = null"
       @notify="notify"
-    />
-    <OrderEditor
-      v-model="orderCreate"
-      @created="
-        selectedOrder = $event;
-        notify('Order created and inventory updated');
-      "
     />
     <v-snackbar
       :model-value="!!toast"
