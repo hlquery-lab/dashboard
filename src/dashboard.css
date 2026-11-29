@@ -32,7 +32,7 @@
   gap: 10px;
 }
 .workspace .panel-kicker {
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.12em;
   line-height: 1.6;
   color: var(--muted);
@@ -60,7 +60,7 @@
   color: var(--primary);
   border: 0;
   padding: 4px 9px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   border-radius: 7px;
 }
 .workspace :is(.badge.green, .stat-icon.green) {
@@ -100,7 +100,7 @@
   gap: 15px;
 }
 .workspace .distribution-legend > div {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .table-card .card-header {
   border-bottom: 1px solid var(--line);
@@ -115,7 +115,7 @@
 }
 .workspace .project-info strong,
 .workspace .project-info button {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .workspace .progress-cell > div {
   height: 5px;
@@ -141,11 +141,11 @@
   padding: 17px 24px;
 }
 .workspace .activity-item p {
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.8;
 }
 .workspace .activity-item small {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .next-card {
   padding: 30px;
@@ -188,12 +188,12 @@
 }
 .project-pulse article > span:nth-child(2) {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 .project-pulse strong {
   color: var(--text);
-  font-size: 23px;
+  font-size: 1.4375rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -223,7 +223,7 @@
 }
 .workspace .workspace-view-tabs button {
   min-height: 36px;
-  font-size: 12px;
+  font-size: 0.75rem;
   border-radius: 7px;
   padding-inline: 15px;
 }
@@ -233,7 +233,7 @@
   box-shadow: none;
 }
 .workspace .workspace-view-tabs > span {
-  font-size: 11px;
+  font-size: 0.6875rem;
   padding-inline: 12px;
   color: var(--muted);
 }
@@ -242,11 +242,11 @@
   gap: 12px;
 }
 .workspace .board-intro > span {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.7;
 }
 .workspace .board-intro > span:last-child {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .kanban-board {
   gap: 18px;
@@ -261,10 +261,10 @@
   padding: 2px 6px 18px;
 }
 .workspace .lane-heading h2 {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .lane-count {
-  font-size: 11px;
+  font-size: 0.6875rem;
   padding: 2px 7px;
   border: 0;
 }
@@ -281,44 +281,44 @@
   box-shadow: var(--shadow-float);
 }
 .workspace .kanban-category {
-  font-size: 10px;
+  font-size: 0.625rem;
   padding: 4px 7px;
 }
 .workspace .kanban-card h3 button {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .workspace .kanban-card > p {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .kanban-progress > span,
 .workspace .kanban-progress strong {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .workspace .kanban-card-bottom > span:last-child {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .workspace .kanban-members span {
   width: 27px;
   height: 27px;
-  font-size: 8px;
+  font-size: 0.5rem;
 }
 .workspace .board-move-select .v-field,
 .workspace .board-move-select .v-label {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .board-move-select .v-field {
   background: var(--canvas);
 }
 .workspace .lane-add {
-  font-size: 11px;
+  font-size: 0.6875rem;
   padding: 12px;
 }
 .workspace .lane-empty > span {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .lane-empty small,
 .workspace .board-note {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 /* Calendar and analytics. */
@@ -329,12 +329,12 @@
   padding-block: 22px;
 }
 .workspace .calendar-toolbar h2 {
-  font-size: 21px;
+  font-size: 1.3125rem;
   letter-spacing: -0.04em;
 }
 .workspace .calendar-weekdays span {
   background: var(--canvas);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -352,7 +352,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 .workspace .calendar-day.today .day-number {
@@ -360,7 +360,7 @@
 }
 .workspace .calendar-event {
   width: 100%;
-  font-size: 10px;
+  font-size: 0.625rem;
   border-left: 2px solid currentColor;
   border-radius: 3px;
   padding: 4px 5px;
@@ -369,17 +369,17 @@
   min-width: 49px;
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .workspace .agenda-date strong {
   color: var(--primary);
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 .workspace .agenda-item > div > strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .workspace .agenda-item p {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .module-empty {
   padding: 40px 24px;
@@ -412,13 +412,13 @@
   gap: 10px;
 }
 .workspace .analytics-value strong {
-  font-size: 32px;
+  font-size: 2rem;
 }
 .workspace .panel-footnote {
   border-top: 1px dashed var(--line);
   padding-block: 15px;
   margin: 8px 24px 0;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 /* People have a visual identity and progress tied to their assignments. */
@@ -448,14 +448,14 @@
 }
 .team-banner h2,
 .help-banner h2 {
-  font-size: 22px;
+  font-size: 1.375rem;
   letter-spacing: -0.04em;
   margin: 5px 0;
 }
 .team-banner p,
 .help-banner p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 .team-banner-count {
@@ -465,13 +465,13 @@
   text-align: right;
 }
 .team-banner-count strong {
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
 .team-banner-count span {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .workspace .team-grid {
@@ -535,23 +535,23 @@
   font-weight: 600;
 }
 .workspace .member-card h2 {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 .workspace .member-card p {
   margin: 5px 0 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .member-email {
   display: block;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-bottom: 16px;
 }
 .workspace .member-card .member-assignment {
   margin-top: 22px;
   padding-top: 18px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .member-card .member-assignment strong {
   color: var(--text);
@@ -560,7 +560,7 @@
   margin-top: 14px;
   padding-top: 0;
   border: 0;
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .member-completion strong {
   color: var(--member-color);
@@ -591,7 +591,7 @@
 
 /* Billing, payments, and the workspace timeline. */
 .workspace .billing-notice {
-  font-size: 12px;
+  font-size: 0.75rem;
   border: 1px dashed #1976d32b;
   background: var(--primary-soft);
   color: var(--primary);
@@ -605,17 +605,17 @@
 }
 .workspace .billing-stat p {
   padding-right: 42px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .billing-stat > strong {
   display: block;
-  font-size: clamp(22px, 2vw, 30px);
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
   font-weight: 600;
   letter-spacing: -0.04em;
   margin-top: 19px;
 }
 .workspace .billing-stat > small {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .workspace .billing-table {
   overflow: hidden;
@@ -632,25 +632,25 @@
 }
 .workspace .invoice-link {
   color: var(--primary);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 .workspace .invoice-client strong {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .invoice-client small {
-  font-size: 11px;
+  font-size: 0.6875rem;
   margin-top: 5px;
 }
 .workspace .v-chip {
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 .workspace .v-data-table-footer {
   border-top: 1px solid var(--line);
   padding: 14px 20px;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .payment-balance-card {
   background:
@@ -663,26 +663,26 @@
   background: #ffffff12;
 }
 .workspace .balance-eyebrow {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .workspace .payment-balance-card > p,
 .workspace .balance-bottom {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .balance-bottom button {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .payment-insight {
   padding: 30px;
 }
 .workspace .payment-insight > p {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .payment-insight-label {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .payment-insight-label strong {
-  font-size: 27px;
+  font-size: 1.6875rem;
 }
 .workspace .payment-transaction {
   padding: 24px 26px;
@@ -695,19 +695,19 @@
   height: 44px;
 }
 .workspace .payment-transaction h3 {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .workspace .payment-transaction p {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .transaction-total > strong {
   color: var(--success);
-  font-size: 16px;
+  font-size: 1rem;
 }
 .workspace .transaction-total > span,
 .workspace .payment-sample-note {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .activity-timeline {
   padding-inline: 26px;
@@ -716,19 +716,19 @@
   padding-block: 8px 28px;
 }
 .workspace .timeline-entry h3 {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.7;
 }
 .workspace .timeline-entry p {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 .workspace .timeline-meta {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .timeline-project {
-  font-size: 10px;
+  font-size: 0.625rem;
   background: var(--canvas);
   border: 1px solid var(--line);
   padding: 4px 8px;
@@ -750,11 +750,11 @@
     var(--surface);
 }
 .workspace .activity-aside > p {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.9;
 }
 .workspace .activity-aside-note {
-  font-size: 11px;
+  font-size: 0.6875rem;
   border-top: 1px dashed var(--line);
   padding-top: 20px;
 }
@@ -764,11 +764,11 @@
   padding: 2px 26px 26px;
 }
 .workspace .appearance-body h3 {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .workspace .appearance-body > p,
 .workspace .appearance-preference p {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 .workspace .appearance-preference {
@@ -785,17 +785,17 @@
   padding: 28px;
 }
 .workspace .appearance-aside > p {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .brand-color-swatch {
   background: var(--canvas);
   border: 0;
 }
 .workspace .brand-color-swatch strong {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .brand-color-swatch small {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .help-grid {
   max-width: 960px;
@@ -808,7 +808,7 @@
   padding: 23px 26px;
 }
 .workspace .help-grid summary {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .workspace .help-grid summary svg {
@@ -826,7 +826,7 @@
   color: var(--primary);
 }
 .workspace .help-grid details p {
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.9;
 }
 .workspace :is(.project-dialog, .project-detail-dialog, .invoice-dialog) {
@@ -839,10 +839,10 @@
   padding: 24px 26px;
 }
 .workspace .dialog-title h2 {
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 .workspace .dialog-intro {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -861,10 +861,10 @@
   padding-block: 12px;
 }
 .workspace .invoice-details dt {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace .invoice-details dd {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 .workspace .command-card {
@@ -876,10 +876,10 @@
   padding-block: 13px;
 }
 .workspace .command-results button strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .workspace .command-results button small {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace.dark
   :is(
@@ -901,7 +901,7 @@
     gap: 8px;
   }
   .project-pulse article > span:nth-child(2) {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 }
 @media (max-width: 1000px) {
@@ -917,29 +917,29 @@
     padding-bottom: 18px;
   }
   .workspace .page-heading h1 {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .workspace .page-heading p {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .workspace .card-header {
     padding: 20px 18px 16px;
   }
   .workspace .card-header h2 {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .workspace .stat-card {
     padding: 17px 15px;
   }
   .workspace .stat-middle strong {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .workspace .stat-icon {
     width: 32px;
     height: 32px;
   }
   .workspace .stat-top {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .workspace .project-pulse {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -956,7 +956,7 @@
   }
   .workspace .workspace-view-tabs button {
     flex: 1;
-    font-size: 11px;
+    font-size: 0.6875rem;
     padding-inline: 8px;
   }
   .workspace .workspace-view-tabs > span {
@@ -982,14 +982,14 @@
     gap: 12px;
   }
   .workspace .calendar-toolbar h2 {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .workspace .calendar-day {
     min-height: 80px;
     padding: 4px;
   }
   .workspace .calendar-event {
-    font-size: 8px;
+    font-size: 0.5rem;
     padding: 3px;
   }
   .workspace .day-number {
@@ -1004,7 +1004,7 @@
     flex-wrap: wrap;
   }
   .workspace .analytics-value strong {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   .workspace .team-grid {
     grid-template-columns: 1fr;
@@ -1017,7 +1017,7 @@
   }
   .team-banner h2,
   .help-banner h2 {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .team-banner-icon,
   .help-banner > span {
@@ -1038,7 +1038,7 @@
   }
   .workspace .billing-stat > strong {
     margin-top: 12px;
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   .workspace .billing-table .module-toolbar {
     padding-inline: 18px;
@@ -1067,7 +1067,7 @@
     text-align: left;
   }
   .workspace .transaction-total > strong {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .workspace .activity-timeline {
     padding-inline: 18px;
@@ -1077,7 +1077,7 @@
     gap: 5px;
   }
   .workspace .timeline-entry h3 {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .workspace .appearance-body {
     padding-inline: 18px;
@@ -1086,16 +1086,16 @@
     gap: 10px;
   }
   .workspace .appearance-preference h3 {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .workspace .appearance-preference p {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .workspace .help-grid details {
     padding: 21px 18px;
   }
   .workspace .help-grid summary {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .workspace .revenue-summary {
     padding-inline: 18px;
@@ -1154,12 +1154,12 @@
   padding-bottom: 22px;
   border-bottom: 1px solid #ffffff0b;
 }
-.workspace .sidebar .brand-word { font-size: 23px; font-weight: 700; }
+.workspace .sidebar .brand-word { font-size: 1.4375rem; font-weight: 700; }
 .workspace .sidebar .pro-tag {
   color: #a6a6bb;
   background: #ffffff06;
   border-color: #ffffff0b;
-  font-size: 8px;
+  font-size: 0.5rem;
   letter-spacing: .12em;
   border-radius: 4px;
 }
@@ -1182,8 +1182,8 @@
   color: #afd3ff;
   box-shadow: none;
 }
-.workspace .sidebar .workspace-copy strong { color: var(--sidebar-text); font-size: 11px; font-weight: 600; }
-.workspace .sidebar .workspace-copy small { color: var(--sidebar-muted); font-size: 10px; }
+.workspace .sidebar .workspace-copy strong { color: var(--sidebar-text); font-size: 0.6875rem; font-weight: 600; }
+.workspace .sidebar .workspace-copy small { color: var(--sidebar-muted); font-size: 0.625rem; }
 .workspace .sidebar .sidebar-navigation {
   padding-bottom: 16px;
   scrollbar-color: #58616e transparent;
@@ -1197,14 +1197,14 @@
   border: 1px solid #ffffff0a;
   color: #c3c9d2;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .sidebar .rail-search kbd { color: var(--sidebar-icon); border-color: #ffffff0c; }
 .workspace .sidebar .navigation-section + .navigation-section { margin-top: 26px; }
 .workspace .sidebar .navigation-caption {
   color: var(--sidebar-muted);
   margin: 0 12px 9px;
-  font-size: 9px;
+  font-size: 0.5625rem;
   font-weight: 600;
   letter-spacing: .13em;
 }
@@ -1216,7 +1216,7 @@
   padding-inline: 11px;
   gap: 11px;
   color: var(--sidebar-text);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   border-radius: 7px;
   background: transparent;
@@ -1253,7 +1253,7 @@
 .workspace .sidebar .nav-project-count {
   color: var(--sidebar-muted);
   background: #ffffff06;
-  font-size: 9px;
+  font-size: 0.5625rem;
   border: 1px solid #ffffff08;
   border-radius: 5px;
   height: 18px;
@@ -1275,7 +1275,7 @@
   padding: 7px 10px;
   margin: 2px 0;
   gap: 11px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 450;
   border-radius: 6px;
   background: transparent;
@@ -1304,11 +1304,11 @@
   color: #afd3ff;
   border: 0;
   background: #9dcaff14;
-  font-size: 7px;
+  font-size: 0.4375rem;
   font-weight: 600;
   padding: 3px 5px;
 }
-.workspace .sidebar .nav-badge { color: var(--sidebar-muted); background: #ffffff06; font-size: 7px; padding: 3px 5px; }
+.workspace .sidebar .nav-badge { color: var(--sidebar-muted); background: #ffffff06; font-size: 0.4375rem; padding: 3px 5px; }
 .workspace .sidebar .nav-badge.badge-new { color: #67cbb1; background: #67cbb10e; }
 .workspace .sidebar .rail-pulse {
   margin: 27px 3px 0;
@@ -1317,8 +1317,8 @@
   border-color: #ffffff0a;
   border-radius: 9px;
 }
-.workspace .sidebar .rail-pulse-heading { color: #c3c9d2; font-size: 10px; }
-.workspace .sidebar .rail-pulse-value strong { color: #f5f6f8; font-size: 23px; }
+.workspace .sidebar .rail-pulse-heading { color: #c3c9d2; font-size: 0.625rem; }
+.workspace .sidebar .rail-pulse-value strong { color: #f5f6f8; font-size: 1.4375rem; }
 .workspace .sidebar .rail-pulse-value > span,
 .workspace .sidebar .rail-pulse p { color: var(--sidebar-icon); }
 .workspace .sidebar .rail-pulse-track { height: 3px; }
@@ -1337,15 +1337,15 @@
   border-radius: 7px;
   background: var(--sidebar-raised);
   color: var(--sidebar-text);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   text-align: left;
   transition: background 160ms ease;
 }
 .sidebar-create:hover { background: #404852; }
 .sidebar-create > svg { color: #c3c9d2; }
-.workspace .sidebar .back-site { color: var(--sidebar-muted); font-size: 10px; padding-inline: 12px; margin-block: 7px; }
-.workspace .sidebar .sidebar-footer { color: var(--sidebar-icon); border-color: #ffffff09; font-size: 9px; padding-block: 14px; }
+.workspace .sidebar .back-site { color: var(--sidebar-muted); font-size: 0.625rem; padding-inline: 12px; margin-block: 7px; }
+.workspace .sidebar .sidebar-footer { color: var(--sidebar-icon); border-color: #ffffff09; font-size: 0.5625rem; padding-block: 14px; }
 .workspace.compact .sidebar .brand { margin-inline: 0; padding-bottom: 17px; }
 .workspace.compact .sidebar .sidebar-navigation :is(.nav-group-trigger, .nav-direct-link) { padding: 0; width: 44px; }
 .workspace.compact .sidebar .rail-search { width: 44px; }

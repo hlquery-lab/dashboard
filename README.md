@@ -114,3 +114,15 @@ Set `VITE_LANDING_URL` before building to configure the link back to the public 
 
 - 📖 [HLQuery guides](https://guides.hlquery.com/)
 - 🌐 [HLQuery website](https://www.hlquery.com)
+
+### Page URLs
+
+Dashboard pages use clean paths, such as `/help`, `/orders`, `/orders/new`,
+`/products`, and `/settings`. Navigation supports browser Back/Forward, direct
+links, reloads, and opening links in a new tab. Saved hash links (for example,
+`/#Help`) are automatically replaced with the corresponding clean path.
+
+Production hosting must serve `index.html` for application paths. Vite development
+and preview servers already provide this fallback. With Nginx, use
+`try_files $uri $uri/ /index.html;` inside `location /`, as in
+[`dashcole-dashboard.nginx`](../etc/deploy/dashcole-dashboard.nginx).

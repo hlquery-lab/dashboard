@@ -390,18 +390,18 @@ function addTask() {
 .client-card p,
 .goal-card p,
 .goals-intro p {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   margin: 0 0 8px;
 }
 .productivity-stats strong {
-  font-size: 25px;
+  font-size: 1.5625rem;
   letter-spacing: -0.04em;
   font-weight: 650;
 }
 .productivity-stats small,
 .goal-number small {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--muted);
   font-weight: 450;
 }
@@ -409,7 +409,7 @@ function addTask() {
   overflow: hidden;
 }
 .productivity-pill {
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
   color: var(--primary);
   background: var(--primary-soft);
@@ -439,7 +439,7 @@ function addTask() {
   color: var(--text);
   padding: 11px 13px;
   font: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .productivity-toolbar {
   justify-content: space-between;
@@ -484,10 +484,10 @@ function addTask() {
 }
 .task-row > span {
   flex: 1;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .task-row small {
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--muted);
   padding: 4px 8px;
   border-radius: 5px;
@@ -524,27 +524,27 @@ function addTask() {
   border-radius: 12px;
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 .client-card h2,
 .goal-card h2,
 .goals-intro h2 {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 650;
   margin-bottom: 8px;
 }
 .client-card p strong {
   display: block;
   color: var(--text);
-  font-size: 18px;
+  font-size: 1.125rem;
   margin-top: 8px;
   font-weight: 600;
 }
 .goal-label {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin: 22px 0 9px;
 }
@@ -573,7 +573,7 @@ function addTask() {
   padding-top: 17px;
   border-top: 1px solid var(--line);
   color: var(--primary);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .client-project span {
   flex: 1;
@@ -595,7 +595,7 @@ function addTask() {
   min-height: 44px;
 }
 .goal-number {
-  font-size: 40px;
+  font-size: 2.5rem;
   font-weight: 650;
   letter-spacing: -0.05em;
   margin-top: 27px;
@@ -625,7 +625,7 @@ button:focus-visible {
     gap: 12px;
   }
   .productivity-stats strong {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .client-grid,
   .goals-grid {
@@ -660,7 +660,7 @@ button:focus-visible {
     min-width: 0;
   }
   .productivity-toolbar > .muted {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 }
 </style>

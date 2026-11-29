@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("help center filters guides and opens a workflow from an article", async ({ page }) => {
-  await page.goto("/#Help");
+  await page.goto("/help");
   await expect(page.locator("h1")).toHaveText("Help center");
   await expect(page.locator(".help-topic")).toHaveCount(6);
   await page.getByLabel("Search help articles").fill("restock");
@@ -21,7 +21,7 @@ test("help center filters guides and opens a workflow from an article", async ({
 
 test("help center recovers from empty search and fits small screens in both themes", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
-  await page.goto("/#Help");
+  await page.goto("/help");
   await page.getByLabel("Search help articles").fill("no-such-guide");
   await expect(page.getByText("No guides found")).toBeVisible();
   await page.getByRole("button", { name: "Show all guides" }).click();
@@ -38,7 +38,7 @@ test("help center recovers from empty search and fits small screens in both them
 
 
 test("help search finds FAQ answers and troubleshooting details", async ({ page }) => {
-  await page.goto("/#Help");
+  await page.goto("/help");
   await page.getByLabel("Search help articles").fill("promotional");
   await expect(page.locator(".help-article-row")).toHaveCount(0);
   await expect(page.getByText("No guides found")).toHaveCount(0);
@@ -51,7 +51,7 @@ test("help search finds FAQ answers and troubleshooting details", async ({ page 
   await expect(page.locator(".help-guide-section")).toContainText("If a code does not work");
   await page.getByRole("button", { name: "Open discounts", exact: true }).click();
   await expect(page.locator("h1")).toHaveText("Discounts");
-  await page.goto("/#Help");
+  await page.goto("/help");
   await page.getByLabel("Search help articles").fill("reopen");
   await expect(page.locator(".help-article-row")).toHaveCount(1);
   await page.locator(".help-article-row").click();
@@ -63,7 +63,7 @@ for (const translation of [
   { code: 'fr', title: 'Centre d’aide', hero: 'Comment pouvons-nous vous aider ?', search: 'Rechercher des articles d’aide', topic: 'Paiements et rapports', term: 'reduction', guide: 'Créez et appliquez un code de réduction', detail: 'Si un code ne fonctionne pas', action: 'Ouvrir les réductions', back: 'Retour au centre d’aide', faq: 'Questions fréquentes' },
 ]) {
   test(`help center translates content, search, and open articles in ${translation.code}`, async ({ page }) => {
-    await page.goto('/#Help');
+    await page.goto('/help');
     const selector = page.locator('.locale-switch select');
     await selector.selectOption(translation.code);
     await expect(page.locator('h1')).toHaveText(translation.title);

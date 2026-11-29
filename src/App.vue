@@ -71,6 +71,7 @@ const FinanceView = defineAsyncComponent(
 );
 import { createCommerce } from "./commerce/store.js";
 import { navigationPages, pageGroups } from "./data/navigation.js";
+import { pathForPage, pageForPath } from "./routes.js";
 import { dateLabel, demoDate } from "./commerce/data.js";
 const commerce = createCommerce();
 const { locale, t } = useI18n();
@@ -106,17 +107,27 @@ const aliases = {
   Configuración: "Settings",
   Ayuda: "Help",
 };
-const pageFromHash = () => {
-  let hash;
-  try {
-    hash = decodeURIComponent(location.hash.slice(1));
-  } catch {
-    hash = "Overview";
-  }
-  return aliases[hash] || hash || "Overview";
-};
 const valid = new Set(navigationPages.map((p) => p.page));
-const page = ref(valid.has(pageFromHash()) ? pageFromHash() : "Overview");
+function pageFromLocation() {
+  // Upgrade saved hash links while keeping in-page anchors such as #main.
+  if (location.pathname === "/" && location.hash) {
+    try {
+      const legacy = decodeURIComponent(location.hash.slice(1));
+      const destination = aliases[legacy] || legacy;
+      if (valid.has(destination)) return destination;
+    } catch {
+      // Malformed legacy links fall back to the pathname.
+    }
+  }
+  return pageForPath(location.pathname) || "Overview";
+}
+const page = ref(pageFromLocation());
+function canonicalizeLocation() {
+  const path = pathForPage(page.value);
+  if (location.pathname !== path || (location.pathname === "/" && location.hash !== "#main" && location.hash)) {
+    history.replaceState(null, "", path + location.search);
+  }
+}
 const isAuthPage = computed(() => ["Login 01", "Login 02", "Sign up 01", "Sign up 02"].includes(page.value));
 const compact = useStorage("hlquery-compact-navigation", false),
   dense = useStorage("hlquery-compact-tables", false),
@@ -148,19 +159,27 @@ function notify(message) {
   clearTimeout(timer);
   timer = setTimeout(() => (toast.value = ""), 3500);
 }
-function navigate(value) {
+function navigate(value, event) {
+  if (event) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+  }
   if (!valid.has(value)) return;
   page.value = value;
-  location.hash = value;
+  const path = pathForPage(value);
+  if (location.pathname !== path || location.hash) history.pushState(null, "", path);
   menuOpen.value = false;
   notifications.value = false;
   profileOpen.value = false;
   nextTick(() => document.querySelector("#main")?.focus());
 }
-function hashchange() {
-  const value = pageFromHash();
+function syncLocation() {
+  const value = pageFromLocation();
   page.value = valid.has(value) ? value : "Overview";
+  canonicalizeLocation();
   menuOpen.value = false;
+  notifications.value = false;
+  profileOpen.value = false;
 }
 function keydown(event) {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -181,13 +200,14 @@ watch(
   { immediate: true },
 );
 onMounted(() => {
-  window.addEventListener("hashchange", hashchange);
+  window.addEventListener("popstate", syncLocation);
+  window.addEventListener("hashchange", syncLocation);
   document.addEventListener("keydown", keydown);
-  if (aliases[location.hash.slice(1)])
-    history.replaceState(null, "", `#${page.value}`);
+  canonicalizeLocation();
 });
 onBeforeUnmount(() => {
-  window.removeEventListener("hashchange", hashchange);
+  window.removeEventListener("popstate", syncLocation);
+  window.removeEventListener("hashchange", syncLocation);
   document.removeEventListener("keydown", keydown);
   clearTimeout(timer);
 });
@@ -271,7 +291,7 @@ function saveSettings() {
       @click="menuOpen = false"
     ></button>
     <aside class="sidebar" :class="{ open: menuOpen }">
-      <a href="#Overview" class="brand" @click.prevent="navigate('Overview')"
+      <a href="/" class="brand" @click="navigate('Overview', $event)"
         ><img class="brand-mark" src="/logo.png" alt="" /><span
           class="brand-word"
           >HLQuery<span class="brand-dot">.</span></span
@@ -527,6 +547,7 @@ function saveSettings() {
           @notify="notify"
         />
         <SearchResultsView
+          @navigate="navigate"
           v-else-if="['Search grid', 'Search list'].includes(page)"
           :key="page"
           :page="page"

@@ -36,7 +36,7 @@
     sans-serif;
   --shadow-card: 0 2px 8px #252f4a03, 0 8px 24px #252f4a03;
   font-family: var(--workspace-font);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.6;
   letter-spacing: -0.012em;
   background: var(--canvas);
@@ -67,7 +67,7 @@
 
 .workspace .breadcrumb {
   gap: 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .workspace .topbar .global-search.command-trigger {
@@ -114,13 +114,13 @@
 
 .workspace .page-heading p {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
 
 .workspace .eyebrow {
   margin-bottom: 7px;
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.1em;
   font-weight: 650;
 }
@@ -130,7 +130,7 @@
   border-radius: 5px;
   background: #edf5fd;
   color: #1976d3;
-  font-size: 9px;
+  font-size: 0.5625rem;
   padding: 3px 7px;
 }
 
@@ -144,7 +144,7 @@
   min-height: 40px;
   padding-inline: 16px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   transition:
     transform 0.16s ease,
@@ -192,7 +192,7 @@
 
 .workspace .stat-top {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -208,7 +208,7 @@
 
 .workspace .stat-middle strong {
   color: var(--text);
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 650;
   letter-spacing: -0.04em;
 }
@@ -216,7 +216,7 @@
 .workspace .stat-bottom,
 .workspace .stat-bottom small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .workspace .card-header {
@@ -225,7 +225,7 @@
 
 .workspace .card-header h2 {
   color: var(--text);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
@@ -233,7 +233,7 @@
 .workspace .card-header p {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .workspace .welcome-banner {
@@ -266,7 +266,7 @@
 
 .workspace .overview-tabs button {
   padding-bottom: 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .workspace .stats-grid {
@@ -277,7 +277,7 @@
 .workspace th {
   background: color-mix(in srgb, var(--canvas) 74%, var(--surface));
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.065em;
 }
@@ -348,13 +348,13 @@
   letter-spacing: -0.055em;
 }
 .workspace .sidebar :is(.workspace-copy strong, .upgrade strong) {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 .workspace
   .sidebar
   :is(.workspace-copy small, .upgrade p, .back-site, .sidebar-footer) {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .sidebar .workspace-copy small {
   color: #98a4be;
@@ -364,7 +364,7 @@
   .sidebar-navigation
   :is(.nav-group-trigger, .nav-direct-link) {
   min-height: 44px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 650;
   color: #b8c1d6;
   transition:
@@ -423,7 +423,7 @@
   margin-block: 3px;
   padding-inline: 10px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   transition:
     color 160ms ease,
@@ -514,7 +514,7 @@
 .workspace .sidebar .navigation-caption {
   color: #939fba;
   font-weight: 750;
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.1em;
 }
 .workspace .sidebar .upgrade {
@@ -525,11 +525,11 @@
   min-height: 36px;
 }
 .workspace .topbar .profile-copy strong {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 .workspace .topbar .profile-copy small {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace .icon-button {
   transition:
@@ -541,12 +541,12 @@
   background: var(--primary-soft);
 }
 .workspace .overview-tabs button {
-  font-size: 12px;
+  font-size: 0.75rem;
   padding-inline: 4px;
 }
 .workspace .badge {
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   padding: 5px 9px;
 }
@@ -561,7 +561,7 @@
 }
 .workspace tbody td {
   padding-block: 18px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .workspace.dense tbody td {
   padding-block: 10px;
@@ -571,7 +571,7 @@
 }
 .workspace .table-footer {
   padding: 18px 24px;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .workspace :is(.popover, .profile-menu) {
   border: 1px solid var(--line);
@@ -583,13 +583,13 @@
 }
 .workspace .v-field {
   border-radius: 9px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .workspace .v-field__outline {
   --v-field-border-opacity: 0.18;
 }
 .workspace .v-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .workspace :is(.preferences-panel, .appearance-card, .appearance-aside) {
   box-shadow: var(--shadow-card);
@@ -600,7 +600,7 @@
     var(--surface);
 }
 .workspace .preferences-section-title h2 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.025em;
 }
@@ -634,7 +634,7 @@
   padding-top: 16px;
 }
 .workspace .main-footer {
-  font-size: 11px;
+  font-size: 0.6875rem;
   padding-block: 25px;
 }
 .workspace .button:not(.primary):hover {

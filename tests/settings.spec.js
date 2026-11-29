@@ -3,7 +3,7 @@ import { openPage } from "./helpers.js";
 test("store identity and appearance preferences persist with USD commerce data", async ({
   page,
 }) => {
-  await page.goto("/#Settings");
+  await page.goto("/settings");
   await page.getByLabel("Store name", { exact: true }).fill("North & Oak");
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(page.locator(".page-heading .eyebrow")).toContainText("NORTH & OAK");

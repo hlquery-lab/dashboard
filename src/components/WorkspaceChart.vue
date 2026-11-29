@@ -35,6 +35,8 @@ Chart.register(
   Legend,
 );
 Chart.defaults.font.family = '"Inter Variable", Inter, sans-serif';
+const fontScale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+Chart.defaults.font.size = 12 * fontScale;
 const props = defineProps({
   type: { type: String, default: "line" },
   labels: Array,
@@ -88,7 +90,7 @@ function render() {
             boxWidth: 7,
             boxHeight: 7,
             padding: 22,
-            font: { family: '"Inter Variable", Inter, sans-serif', size: 11 },
+            font: { family: '"Inter Variable", Inter, sans-serif', size: 11 * fontScale },
           },
         },
         tooltip: {
@@ -108,7 +110,7 @@ function render() {
             x: {
               grid: { display: false },
               border: { display: false },
-              ticks: { color: text, font: { size: 11 } },
+              ticks: { color: text, font: { size: 11 * fontScale } },
             },
             y: {
               beginAtZero: true,

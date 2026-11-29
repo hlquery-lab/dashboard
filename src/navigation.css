@@ -57,12 +57,12 @@
   box-shadow: inset 0 1px #ffffff0b;
 }
 .workspace .sidebar .workspace-copy strong {
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 550;
   color: #c8d7e7;
 }
 .workspace .sidebar .workspace-copy small {
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: #617b99;
   margin-top: 4px;
 }
@@ -111,17 +111,17 @@
   box-shadow: inset 0 1px #ffffff10;
 }
 .workspace .sidebar .upgrade strong {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 550;
 }
 .workspace .sidebar .upgrade p {
-  font-size: 10px;
+  font-size: 0.625rem;
   margin: 7px auto 13px;
   max-width: 170px;
 }
 .workspace .sidebar .upgrade button {
   background: linear-gradient(100deg, #2386e5, #1976d3);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 500;
   min-height: 33px;
   border-radius: 7px;
@@ -132,7 +132,7 @@
 }
 .workspace .sidebar .back-site {
   margin-block: 5px;
-  font-size: 10px;
+  font-size: 0.625rem;
   border-radius: 7px;
   transition:
     color 0.16s ease,
@@ -144,7 +144,7 @@
 }
 .workspace .sidebar .sidebar-footer {
   padding-block: 13px;
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: #7d94ae;
   border-color: #ffffff08;
 }
@@ -181,7 +181,7 @@
 }
 .topbar .breadcrumb {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   gap: 11px;
 }
 .topbar .breadcrumb > strong {
@@ -201,7 +201,7 @@
   height: 38px;
   min-width: 235px;
   padding: 0 11px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   border: 1px solid var(--line);
   background: var(--canvas);
@@ -211,7 +211,7 @@
   margin-right: auto;
 }
 .command-trigger kbd {
-  font-size: 9px;
+  font-size: 0.5625rem;
   padding: 3px 5px;
   border-radius: 4px;
   color: var(--muted);
@@ -231,7 +231,7 @@
   max-width: 620px;
 }
 .heading-actions .button {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 550;
   border-radius: 8px;
   min-height: 38px;
@@ -272,7 +272,7 @@
   box-shadow: 0 3px 10px #174e7d07;
 }
 .welcome-kicker {
-  font-size: 9px;
+  font-size: 0.5625rem;
 }
 .welcome-art {
   transform: scale(0.95);
@@ -301,7 +301,7 @@
   padding: 9px 14px;
   color: var(--muted);
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 .workspace-view-tabs button.selected {
@@ -312,10 +312,10 @@
   color: var(--muted);
   margin-left: auto;
   padding-right: 12px;
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .project-title-button {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text);
   text-align: left;
@@ -332,12 +332,12 @@
 }
 .project-detail-client strong {
   display: block;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .project-detail-client small {
   display: block;
   color: #8192a6;
-  font-size: 11px;
+  font-size: 0.6875rem;
   margin-top: 5px;
 }
 .project-detail-dialog .v-card-text {
@@ -345,7 +345,7 @@
 }
 .project-detail-dialog .settings-note {
   color: #8192a6;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .project-detail-dialog .invoice-details {
   margin-bottom: 25px;
@@ -357,7 +357,7 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   margin: 4px 0 20px;
   color: var(--muted);
 }
@@ -369,7 +369,7 @@
   font-weight: 500;
 }
 .board-intro > span:last-child {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .kanban-scroll {
   overflow-x: auto;
@@ -397,7 +397,7 @@
   padding: 2px 4px 17px;
 }
 .lane-heading h2 {
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: -0.01em;
   font-weight: 600;
 }
@@ -418,7 +418,7 @@
 }
 .lane-count {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -448,7 +448,7 @@
   border-radius: 4px;
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: 8px;
+  font-size: 0.5rem;
   font-weight: 500;
 }
 .drag-handle {
@@ -467,7 +467,7 @@
   padding: 0;
   margin: 0;
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.5;
   font-weight: 600;
   text-align: left;
@@ -477,7 +477,7 @@
 }
 .kanban-card > p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.625rem;
   margin-top: 6px;
 }
 .kanban-progress {
@@ -486,12 +486,12 @@
 .kanban-progress > span {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: 0.5rem;
   color: var(--muted);
   margin-bottom: 8px;
 }
 .kanban-progress strong {
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: var(--text);
   font-weight: 500;
 }
@@ -521,7 +521,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 8px;
+  font-size: 0.5rem;
   color: var(--muted);
 }
 .kanban-members {
@@ -533,7 +533,7 @@
   place-items: center;
   height: 24px;
   width: 24px;
-  font-size: 7px;
+  font-size: 0.4375rem;
   color: #4079a5;
   background: #eaf3fc;
   border: 2px solid var(--surface);
@@ -549,7 +549,7 @@
   color: #368e70;
 }
 .board-move-select .v-field {
-  font-size: 9px;
+  font-size: 0.5625rem;
   border-radius: 6px;
 }
 .board-move-select .v-field__input {
@@ -557,7 +557,7 @@
   padding-block: 5px;
 }
 .board-move-select .v-label {
-  font-size: 9px;
+  font-size: 0.5625rem;
 }
 .board-move-select .v-field__outline {
   opacity: 0.4;
@@ -569,7 +569,7 @@
   gap: 7px;
   padding: 9px;
   width: 100%;
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--muted);
   border: 1px dashed #9cafc533;
   border-radius: 7px;
@@ -588,10 +588,10 @@
   color: var(--muted);
 }
 .lane-empty > span {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .lane-empty small {
-  font-size: 8px;
+  font-size: 0.5rem;
   opacity: 0.8;
 }
 .kanban-ghost {
@@ -605,7 +605,7 @@
 .board-note {
   color: var(--muted);
   margin-top: 10px;
-  font-size: 10px;
+  font-size: 0.625rem;
   line-height: 1.7;
 }
 .appearance-layout {
@@ -619,11 +619,11 @@
 }
 .appearance-body h3 {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 .appearance-body > p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 7px;
   line-height: 1.7;
@@ -727,7 +727,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   padding: 13px 6px 5px;
   font-weight: 500;
   color: var(--muted);
@@ -763,7 +763,7 @@
   color: var(--muted);
 }
 .appearance-preference p {
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--muted);
   line-height: 1.7;
   margin-top: 5px;
@@ -790,14 +790,14 @@
   margin-bottom: 25px;
 }
 .appearance-aside h2 {
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1.15;
   letter-spacing: -0.045em;
   font-weight: 600;
   margin-block: 14px;
 }
 .appearance-aside > p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.9;
 }
@@ -819,18 +819,18 @@
 }
 .brand-color-swatch strong {
   display: block;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 550;
 }
 .brand-color-swatch small {
   display: block;
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: var(--muted);
   margin-top: 4px;
   letter-spacing: 0.04em;
 }
 .appearance-aside .appearance-hint {
-  font-size: 10px;
+  font-size: 0.625rem;
   margin-top: 22px;
 }
 .activity-page-layout {
@@ -853,14 +853,14 @@
 }
 .activity-filter-row .v-field {
   border-radius: 7px;
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .activity-filter-row .v-field__input {
   min-height: 35px;
   padding-block: 5px;
 }
 .activity-filter-row .v-label {
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .activity-timeline {
   padding: 5px 24px 22px;
@@ -902,7 +902,7 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: var(--muted);
   margin-bottom: 10px;
 }
@@ -910,13 +910,13 @@
   font-weight: 500;
 }
 .timeline-entry h3 {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.6;
   margin: 0;
 }
 .timeline-entry p {
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--muted);
   line-height: 1.8;
   margin: 6px 0 13px;
@@ -926,7 +926,7 @@
   border: 1px solid var(--line);
   padding: 5px 7px;
   border-radius: 5px;
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: var(--muted);
   background: var(--hover);
 }
@@ -934,7 +934,7 @@
   padding: 27px;
 }
 .activity-aside h2 {
-  font-size: 47px;
+  font-size: 2.9375rem;
   letter-spacing: -0.06em;
   font-weight: 600;
   margin-block: 23px;
@@ -942,21 +942,21 @@
 .activity-aside h2 small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
   margin-top: 5px;
   letter-spacing: 0;
 }
 .activity-aside > p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.9;
 }
 .activity-aside-note {
   margin-top: 25px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: var(--muted);
 }
 .command-dialog {
@@ -985,7 +985,7 @@
   border: 0;
   outline: none !important;
   background: none;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .command-search > button {
   padding: 3px;
@@ -995,13 +995,13 @@
   display: flex;
   justify-content: space-between;
   padding: 19px 23px 12px;
-  font-size: 9px;
+  font-size: 0.5625rem;
   letter-spacing: 0.1em;
   color: #8ca0b5;
   font-weight: 550;
 }
 .command-section-label > span {
-  font-size: 9px;
+  font-size: 0.5625rem;
   letter-spacing: 0;
   font-weight: 400;
 }
@@ -1039,13 +1039,13 @@
 }
 .command-results > button strong {
   display: block;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: rgb(var(--v-theme-on-surface));
   font-weight: 550;
 }
 .command-results > button small {
   display: block;
-  font-size: 10px;
+  font-size: 0.625rem;
   color: #8ca0b5;
   margin-top: 5px;
   line-height: 1.4;
@@ -1053,7 +1053,7 @@
 .command-results > button em {
   margin-left: auto;
   color: #99aabd;
-  font-size: 8px;
+  font-size: 0.5rem;
   font-style: normal;
   padding: 3px 5px;
   border: 1px solid #91abc325;
@@ -1070,7 +1070,7 @@
   padding: 13px 22px;
   border-top: 1px solid #91abc31a;
   color: #94a7bb;
-  font-size: 9px;
+  font-size: 0.5625rem;
 }
 .command-footer > span {
   display: flex;
@@ -1082,7 +1082,7 @@
 }
 .command-footer kbd {
   font: inherit;
-  font-size: 9px;
+  font-size: 0.5625rem;
   border: 1px solid #91abc330;
   border-radius: 3px;
   padding: 2px 4px;
@@ -1093,10 +1093,10 @@
   padding: 35px;
   color: #8ca0b5;
   gap: 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .command-empty p {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .payments-layout {
   display: grid;
@@ -1126,13 +1126,13 @@
 }
 .balance-eyebrow {
   display: block;
-  font-size: 9px;
+  font-size: 0.5625rem;
   letter-spacing: 0.13em;
   color: #b9ddff;
   font-weight: 500;
 }
 .payment-balance-card h2 {
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(1.875rem, 3vw, 2.625rem);
   font-weight: 550;
   letter-spacing: -0.05em;
   margin: 12px 0 8px;
@@ -1142,7 +1142,7 @@
 }
 .payment-balance-card > p {
   color: #b9ddff;
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .balance-bottom {
   display: flex;
@@ -1152,7 +1152,7 @@
   padding-top: 23px;
   margin-top: 27px;
   border-top: 1px solid #ffffff17;
-  font-size: 9px;
+  font-size: 0.5625rem;
   position: relative;
   z-index: 1;
 }
@@ -1164,7 +1164,7 @@
 }
 .balance-bottom button {
   color: #fff;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 500;
 }
 .balance-decoration {
@@ -1184,27 +1184,27 @@
   padding: 28px;
 }
 .payment-insight h2 {
-  font-size: 26px;
+  font-size: 1.625rem;
   line-height: 1.2;
   letter-spacing: -0.04em;
   font-weight: 550;
   margin: 18px 0 13px;
 }
 .payment-insight > p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.8;
 }
 .payment-insight-label {
   display: block;
   margin-top: 25px;
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: var(--muted);
 }
 .payment-insight-label strong {
   display: block;
   margin-top: 8px;
-  font-size: 23px;
+  font-size: 1.4375rem;
   color: var(--text);
   letter-spacing: -0.04em;
   font-weight: 550;
@@ -1227,12 +1227,12 @@
   flex-shrink: 0;
 }
 .payment-transaction h3 {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 550;
   margin: 0 0 7px;
 }
 .payment-transaction p {
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -1245,7 +1245,7 @@
 }
 .transaction-total > strong {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #1f9b78;
   font-weight: 550;
   font-variant-numeric: tabular-nums;
@@ -1253,7 +1253,7 @@
 .transaction-total > span {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 0.5625rem;
   margin-top: 7px;
 }
 .payment-sample-note {
@@ -1261,7 +1261,7 @@
   background: var(--hover);
   border-top: 1px solid var(--line);
   padding: 15px 24px;
-  font-size: 9px;
+  font-size: 0.5625rem;
 }
 .payment-transactions {
   overflow: hidden;
@@ -1385,16 +1385,16 @@
   .workspace-view-tabs button {
     flex: 1;
     justify-content: center;
-    font-size: 10px;
+    font-size: 0.625rem;
     padding-inline: 8px;
     gap: 6px;
   }
   .board-intro {
-    font-size: 10px;
+    font-size: 0.625rem;
     line-height: 1.8;
   }
   .board-intro > span:last-child {
-    font-size: 9px;
+    font-size: 0.5625rem;
   }
   .kanban-board {
     grid-template-columns: repeat(4, 270px);
@@ -1428,10 +1428,10 @@
     gap: 11px;
   }
   .appearance-preference h3 {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .appearance-preference p {
-    font-size: 9px;
+    font-size: 0.5625rem;
   }
   .appearance-pref-icon {
     width: 30px;
@@ -1455,7 +1455,7 @@
     padding-inline: 20px;
   }
   .timeline-entry h3 {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .command-dialog {
     margin-top: 25px !important;
@@ -1465,7 +1465,7 @@
     gap: 10px;
   }
   .command-search input {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .command-results {
     max-height: 57vh;
@@ -1475,12 +1475,12 @@
     gap: 10px;
   }
   .command-results > button small {
-    font-size: 9px;
+    font-size: 0.5625rem;
   }
   .command-footer {
     gap: 10px;
     padding-inline: 18px;
-    font-size: 8px;
+    font-size: 0.5rem;
   }
   .command-footer > svg {
     display: none;
@@ -1492,7 +1492,7 @@
     padding: 25px;
   }
   .payment-balance-card h2 {
-    font-size: 35px;
+    font-size: 2.1875rem;
   }
   .payment-transaction {
     padding: 20px;
@@ -1500,7 +1500,7 @@
     flex-wrap: wrap;
   }
   .payment-transaction p {
-    font-size: 9px;
+    font-size: 0.5625rem;
   }
   .transaction-total {
     width: 100%;
@@ -1509,7 +1509,7 @@
     margin-top: 4px;
   }
   .transaction-total > strong {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .payment-insight {
     padding: 24px;
@@ -1522,16 +1522,16 @@
     font-size: 1.8rem;
   }
   .welcome-kicker {
-    font-size: 8px;
+    font-size: 0.5rem;
   }
   .board-note {
-    font-size: 9px;
+    font-size: 0.5625rem;
   }
   .project-detail-dialog .dialog-title h2 {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .topbar .breadcrumb {
-    font-size: 10px;
+    font-size: 0.625rem;
     gap: 7px;
   }
   .topbar .breadcrumb > span {
@@ -1568,7 +1568,7 @@
   border-radius: 8px;
   background: #ffffff04;
   color: #98a6bd;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .rail-search span {
   flex: 1;
@@ -1576,7 +1576,7 @@
 }
 .rail-search kbd {
   font: inherit;
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: #7d8ba2;
   border: 1px solid #ffffff14;
   padding: 1px 4px;
@@ -1587,7 +1587,7 @@
   color: #e6f3ff;
 }
 .workspace .sidebar .nav-badge {
-  font-size: 8px;
+  font-size: 0.5rem;
   font-weight: 650;
   letter-spacing: 0.04em;
   padding: 3px 5px;
@@ -1613,7 +1613,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .rail-pulse-heading span {
   flex: 1;
@@ -1626,17 +1626,17 @@
 }
 .rail-pulse-value strong {
   color: #e2eeff;
-  font-size: 27px;
+  font-size: 1.6875rem;
   font-weight: 650;
   letter-spacing: -0.04em;
 }
 .rail-pulse-value small {
-  font-size: 14px;
+  font-size: 0.875rem;
   margin-left: 2px;
 }
 .rail-pulse-value > span,
 .rail-pulse p {
-  font-size: 9px;
+  font-size: 0.5625rem;
   color: #8b9eb8;
 }
 .rail-pulse-track {

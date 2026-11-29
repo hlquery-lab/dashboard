@@ -8,7 +8,8 @@
   font-synthesis: none;
   color: #20324a;
   background: #f4f7fb;
-  font-size: 16px;
+  /* Slightly larger type across dashboard views and dialogs. */
+  font-size: 106.25%;
 }
 * {
   box-sizing: border-box;
@@ -147,7 +148,7 @@ h2 {
   height: 34px;
   color: #fff;
   border-radius: 9px;
-  font-size: 27px;
+  font-size: 1.6875rem;
   font-weight: 800;
   line-height: 34px;
   text-align: center;
@@ -400,8 +401,8 @@ h2 {
   transition: border-color .16s, box-shadow .16s;
 }
 .locale-switch:hover { border-color:var(--primary); box-shadow:0 2px 8px #153b5e0b; }
-.locale-flag { font-size:17px; line-height:1; }
-.locale-name { color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.locale-flag { font-size:1.0625rem; line-height:1; }
+.locale-name { color: var(--text); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
 .topbar .locale-switch select {
   position: absolute;
   inset: 0;

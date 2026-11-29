@@ -1,3 +1,4 @@
+import { pathForPage } from "../src/routes.js";
 import { test, expect } from "@playwright/test";
 import { openPage } from "./helpers.js";
 test("ecommerce overview and reporting periods use paid order data", async ({
@@ -57,7 +58,7 @@ test("all store pages fit desktop, tablet, mobile, and compact navigation", asyn
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const name of pages) {
-      await page.goto("/#" + name);
+      await page.goto(pathForPage(name));
       await expect(page.locator("h1")).toHaveText(
         name === "Overview" ? "Dashboard" : name === "Help" ? "Help center" : name,
       );
@@ -73,7 +74,7 @@ test("all store pages fit desktop, tablet, mobile, and compact navigation", asyn
     }
   }
   await page.setViewportSize({ width: 1440, height: 1080 });
-  await page.goto("/#Orders");
+  await page.goto("/orders");
   await page
     .getByRole("button", { name: "Toggle compact navigation", exact: true })
     .click();
@@ -93,7 +94,7 @@ test("all store pages fit desktop, tablet, mobile, and compact navigation", asyn
 test("old project links open their ecommerce destination", async ({ page }) => {
   await page.goto("/#Projects");
   await expect(page.locator("h1")).toHaveText("Orders");
-  await expect(page).toHaveURL(/#Orders$/);
+  await expect(page).toHaveURL(/\/orders$/);
   await page.goto("/#Clients");
   await expect(page.locator("h1")).toHaveText("Customers");
 });

@@ -1,3 +1,4 @@
+import { pathForPage } from "../src/routes.js";
 import { test, expect } from "@playwright/test";
 
 for (const variant of ["Login 01", "Login 02", "Sign up 01", "Sign up 02"]) {
@@ -42,11 +43,11 @@ for (const variant of ["Login 01", "Login 02", "Sign up 01", "Sign up 02"]) {
 test("recovery is clearly a demo and all variants fit a mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const variant of ["Login 01", "Login 02", "Sign up 01", "Sign up 02"]) {
-    await page.goto(`/#${encodeURIComponent(variant)}`);
+    await page.goto(pathForPage(variant));
     await expect(page.locator(".auth-submit")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
-  await page.goto("/#Login%2002");
+  await page.goto("/login/02");
   await page.getByRole("button", { name: "Forgot password?" }).click();
   await page.getByLabel("Email address", { exact: true }).fill("alex@example.com");
   await page.getByRole("button", { name: "Preview password recovery" }).click();

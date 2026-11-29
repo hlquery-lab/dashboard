@@ -25,7 +25,7 @@ test("command search opens ecommerce pages and matching orders", async ({
 test("finance totals and invoice downloads use the same order records", async ({
   page,
 }) => {
-  await page.goto("/#Payments");
+  await page.goto("/payments");
   await expect(page.locator(".c-finance-metrics strong")).toHaveText([
     "$2,233.00",
     "$36.00",
@@ -52,7 +52,7 @@ test("mobile checkout and order details work in dark mode without overflowing", 
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 780 });
-  await page.goto("/#Orders");
+  await page.goto("/orders");
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await page
     .locator(".heading-actions")

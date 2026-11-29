@@ -50,7 +50,7 @@ test("discounted order reserves stock, updates sales, and cancellation restores 
 test("pending order must be paid before packing, shipping, and delivery", async ({
   page,
 }) => {
-  await page.goto("/#Orders");
+  await page.goto("/orders");
   await createOrder(page, { quantity: "1", payment: "Pending" });
   await page.getByRole("button", { name: "#1049", exact: true }).click();
   const detail = page.getByRole("dialog", { name: "Order details" });
@@ -83,7 +83,7 @@ test("pending order must be paid before packing, shipping, and delivery", async 
 test("order search, payment filter, pagination, and CSV export agree", async ({
   page,
 }) => {
-  await page.goto("/#Orders");
+  await page.goto("/orders");
   await page.getByRole("button", { name: "Next page" }).click();
   await expect(page.locator(".c-pagination")).toContainText("9–16 of 16");
   await page.getByLabel("Search orders").fill("Olivia");

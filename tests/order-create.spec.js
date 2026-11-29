@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test('create order opens a real page from the header, sidebar and quick search', async ({ page }) => {
-  await page.goto('/#Orders');
+  await page.goto('/orders');
   await page.locator('.heading-actions').getByRole('button', { name: 'Create order', exact: true }).click();
-  await expect(page).toHaveURL(/#Create(?:%20| )order$/);
+  await expect(page).toHaveURL(/\/orders\/new$/);
   await expect(page.locator('h1')).toHaveText('Create order');
   await expect(page.getByRole('form', { name: 'Create order' })).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -23,7 +23,7 @@ test('create order opens a real page from the header, sidebar and quick search',
 });
 
 test('cancelling the create page leaves orders and stock unchanged and resets the next form', async ({ page }) => {
-  await page.goto('/#Create%20order');
+  await page.goto('/orders/new');
   const before = await page.evaluate(() => localStorage.getItem('hlquery-commerce-v1'));
   const form = page.getByRole('form', { name: 'Create order' });
   await form.getByLabel('Customer', { exact: true }).selectOption('c1');

@@ -3,7 +3,7 @@ import { openPage } from "./helpers.js";
 test("customers share order history and store new profiles", async ({
   page,
 }) => {
-  await page.goto("/#Customers");
+  await page.goto("/customers");
   await page.getByLabel("Search customers").fill("Olivia");
   await expect(page.locator(".c-table tbody tr")).toHaveCount(1);
   await expect(page.locator(".c-table tbody tr")).toContainText("$264.00");
@@ -34,7 +34,7 @@ test("customers share order history and store new profiles", async ({
   await expect(page.locator(".c-table tbody tr")).toContainText("No orders");
 });
 test("discounts can be created, applied, and paused", async ({ page }) => {
-  await page.goto("/#Discounts");
+  await page.goto("/discounts");
   await page
     .getByRole("button", { name: "Create discount", exact: true })
     .click();

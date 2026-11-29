@@ -42,7 +42,7 @@ export default createVuetify({
       workspaceLight: {
         dark: false,
         colors: {
-          primary: "#635bff",
+          primary: "#1976d3",
           background: "#f6f8fc",
           surface: "#ffffff",
           "on-surface": "#182230",
@@ -52,7 +52,7 @@ export default createVuetify({
       workspaceDark: {
         dark: true,
         colors: {
-          primary: "#635bff",
+          primary: "#8cc4f8",
           background: "#111827",
           surface: "#1b2435",
           "on-surface": "#edf2fc",

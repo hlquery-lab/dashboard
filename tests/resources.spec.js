@@ -3,7 +3,7 @@ import { openPage, createOrder } from "./helpers.js";
 test("catalog edits preserve historical order prices and inventory restocks persist", async ({
   page,
 }) => {
-  await page.goto("/#Products");
+  await page.goto("/products");
   await expect(page.locator(".c-product-card")).toHaveCount(8);
   await page
     .getByRole("button", { name: "Edit Everyday Canvas Tote", exact: true })
@@ -40,7 +40,7 @@ test("catalog edits preserve historical order prices and inventory restocks pers
 test("new product supports cents, unique SKU, publication, and list filters", async ({
   page,
 }) => {
-  await page.goto("/#Products");
+  await page.goto("/products");
   await page.getByRole("button", { name: "Add product", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Product editor" });
   await dialog
