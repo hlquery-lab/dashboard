@@ -47,6 +47,7 @@ function download() {
   ]);
   emit("notify", "Financial report exported in USD");
 }
+defineExpose({ exportReport: download });
 </script>
 <template>
   <section class="c-finance-metrics">

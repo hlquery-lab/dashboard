@@ -30,12 +30,19 @@ import {
   Truck,
   CircleHelp,
   Palette,
+  BookOpen,
 } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
 import SidebarNavigation from "./components/SidebarNavigation.vue";
 import CommandPalette from "./components/CommandPalette.vue";
 const SettingsView = defineAsyncComponent(
   () => import("./views/SettingsView.vue"),
+);
+const ApiKeysView = defineAsyncComponent(
+  () => import("./views/ApiKeysView.vue"),
+);
+const MembersView = defineAsyncComponent(
+  () => import("./members/MembersView.vue"),
 );
 const HelpCenterView = defineAsyncComponent(
   () => import("./views/HelpCenterView.vue"),
@@ -71,10 +78,14 @@ const FinanceView = defineAsyncComponent(
 );
 import { createCommerce } from "./commerce/store.js";
 import { navigationPages, pageGroups } from "./data/navigation.js";
+import { memberPages } from "./data/memberPages.js";
+import { useMembers } from "./members/store.js";
 import { pathForPage, pageForPath } from "./routes.js";
 import { dateLabel, demoDate } from "./commerce/data.js";
 const commerce = createCommerce();
+const { state: membersState } = useMembers();
 const { locale, t } = useI18n();
+const docsUrl = import.meta.env.DEV ? "http://localhost:5176/" : "https://docs.hlquery.com/";
 const localeOptions = [
   { code: "en", flag: "🇺🇸", name: "English" },
   { code: "es", flag: "🇪🇸", name: "Español" },
@@ -212,6 +223,7 @@ onBeforeUnmount(() => {
   clearTimeout(timer);
 });
 const descriptions = {
+  ...Object.fromEntries(memberPages.map((item) => [item.page, item.description])),
   Overview: "An open source dashboard for your next project.",
   Orders: "Every order, from checkout to your customer’s door.",
   "Create order": "Add a customer, choose products, and review your order.",
@@ -225,6 +237,7 @@ const descriptions = {
   Payments: "A clear picture of the money coming into your store.",
   Activity: "The latest orders, stock changes, and store updates.",
   Settings: "The details that make this store yours.",
+  "API keys": "Your connections, permissions, and integration settings in one place.",
   Appearance: "A comfortable place to run your business.",
   Help: "Guides and resources to help you run your store.",
   "Login 01": "A simple welcome back. Centered, focused, and ready for your brand.",
@@ -241,7 +254,9 @@ const primaryLabel = computed(() =>
         ? "Add customer"
         : page.value === "Discounts"
           ? "Create discount"
-          : null,
+          : page.value === "API keys"
+            ? "Create API key"
+            : null,
 );
 function primaryAction() {
   if (["Overview", "Orders", "Fulfillment"].includes(page.value))
@@ -313,7 +328,9 @@ function saveSettings() {
           @click="navigate('Create order')"
         >
           <Plus :size="17" /><span>{{ t("createOrder") }}</span></button
-        ><a class="back-site" href="https://hlquery.com"
+        ><a class="back-site docs-site" :href="docsUrl" target="_blank" rel="noopener noreferrer"
+          ><BookOpen :size="16" /><span>{{ t("documentation") }}</span><ExternalLink :size="12" class="docs-site-external" /></a
+        ><a class="back-site" href="https://www.hlquery.com/" target="_blank" rel="noopener noreferrer"
           ><ExternalLink :size="16" /><span>{{ t("website") }}</span></a
         >
         <div class="sidebar-footer">
@@ -493,6 +510,12 @@ function saveSettings() {
             >
               <Download :size="15" />Export</button
             ><button
+              v-else-if="['Invoices', 'Payments'].includes(page)"
+              class="button"
+              @click="viewRef?.exportReport()"
+            >
+              <Download :size="15" />Export</button
+            ><button
               v-if="primaryLabel"
               class="button primary"
               @click="primaryAction"
@@ -541,6 +564,7 @@ function saveSettings() {
         />
         <FinanceView
           v-else-if="['Invoices', 'Payments'].includes(page)"
+          ref="viewRef"
           :key="page"
           :page="page"
           @order="selectedOrder = $event"
@@ -549,8 +573,20 @@ function saveSettings() {
         <SearchResultsView
           @navigate="navigate"
           v-else-if="['Search grid', 'Search list'].includes(page)"
+          :page="page"
+        />
+        <MembersView
+          v-else-if="memberPages.some((item) => item.page === page)"
           :key="page"
           :page="page"
+          :state="membersState"
+          @navigate="navigate"
+          @notify="notify"
+        />
+        <ApiKeysView
+          v-else-if="page === 'API keys'"
+          ref="viewRef"
+          @notify="notify"
         />
         <SettingsView
           v-else-if="page === 'Settings'"

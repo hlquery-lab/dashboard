@@ -9,6 +9,7 @@ const emit = defineEmits(['navigate']);
 const query = ref('');
 const category = ref('all');
 const { locale } = useI18n();
+const docsUrl = import.meta.env.DEV ? 'http://localhost:5176/' : 'https://docs.hlquery.com/';
 const content = computed(() => helpLocales[locale.value] || helpLocales.en);
 const ui = computed(() => content.value.ui);
 const articles = computed(() => content.value.articles);
@@ -85,6 +86,7 @@ function clearFilters() { query.value = ''; category.value = 'all'; }
         </div>
       </section>
       <aside class="help-start"><span class="help-topic-icon"><Rocket :size="21" /></span><div><h3>{{ ui.tourTitle }}</h3><p>{{ ui.tourDescription }}</p></div><button class="button" @click="openArticle(articles[0])">{{ ui.tourAction }} <ArrowUpRight :size="16" /></button></aside>
+      <a class="help-docs-link" :href="docsUrl" target="_blank" rel="noopener noreferrer"><span class="help-docs-icon"><BookOpen :size="19" /></span><span class="help-docs-copy"><strong>{{ ui.docsTitle }}</strong><small>{{ ui.docsDescription }}</small></span><span class="help-docs-action">{{ ui.docsAction }} <ArrowUpRight :size="15" /></span></a>
     </template>
 
     <template v-else>
@@ -140,6 +142,13 @@ function clearFilters() { query.value = ''; category.value = 'all'; }
 .help-article-category { color: var(--primary); font-size: 0.625rem; }
 .help-read-time { white-space: nowrap; font-size: 0.625rem; }
 .help-start { display: flex; align-items: center; gap: 18px; margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--workspace-card-radius, 12px); }
+.help-docs-link { display:flex; align-items:center; gap:16px; margin-top:12px; padding:19px 21px; border:1px solid color-mix(in srgb,var(--primary) 19%,var(--line)); border-radius:var(--workspace-card-radius,12px); background:linear-gradient(110deg,color-mix(in srgb,var(--primary) 7%,var(--surface)),var(--surface)); transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease; }
+.help-docs-link:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--primary) 38%,var(--line)); box-shadow:0 10px 24px #0a25400d; }
+.help-docs-icon { display:grid; width:40px; height:40px; flex:0 0 auto; place-items:center; border-radius:11px; color:var(--primary); background:var(--primary-soft); }
+.help-docs-copy { display:grid; flex:1; gap:4px; min-width:0; }
+.help-docs-copy strong { color:var(--text); font-size:.8rem; font-weight:650; }
+.help-docs-copy small { color:var(--muted); font-size:.7rem; line-height:1.5; }
+.help-docs-action { display:flex; align-items:center; gap:7px; color:var(--primary); font-size:.68rem; font-weight:650; white-space:nowrap; }
 .help-start > div { flex: 1; }
 .help-start h3, .help-empty h3 { font-size: 0.875rem; font-weight: 600; }
 .help-start p, .help-empty p { margin-top: 7px; font-size: 0.75rem; line-height: 1.7; color: var(--muted); }
@@ -187,6 +196,9 @@ function clearFilters() { query.value = ''; category.value = 'all'; }
   .help-article-row { padding: 18px 15px; gap: 12px; }
   .help-start { padding: 20px; }
   .help-start > div { min-width: 160px; }
+  .help-docs-link { align-items:flex-start; flex-wrap:wrap; padding:17px; }
+  .help-docs-copy { flex-basis:calc(100% - 60px); }
+  .help-docs-action { margin-left:56px; }
   .help-guide { padding: 23px 19px; }
   .help-guide-note { padding: 15px; gap: 10px; }
 }

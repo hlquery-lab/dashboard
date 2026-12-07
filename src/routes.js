@@ -1,4 +1,7 @@
+import { memberPages, memberPath } from "./data/memberPages.js";
+
 export const pagePaths = {
+  ...Object.fromEntries(memberPages.map((item) => [item.page, memberPath(item)])),
   Overview: "/",
   Orders: "/orders",
   "Create order": "/orders/new",
@@ -12,6 +15,7 @@ export const pagePaths = {
   Payments: "/payments",
   Activity: "/activity",
   Settings: "/settings",
+  "API keys": "/account/api-keys",
   Appearance: "/appearance",
   Help: "/help",
   "Search grid": "/search/grid",

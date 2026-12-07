@@ -13,6 +13,7 @@ export const helpLocales = {
       empty: 'No guides found', emptyHint: 'Try a different keyword or browse all topics.', allGuides: 'Show all guides',
       quick: 'QUICK ANSWERS', faq: 'Frequently asked questions', answer: 'answer', answers: 'answers', common: 'to common questions', fullGuide: 'Read the full guide',
       tourTitle: 'New here? Start with a quick tour.', tourDescription: 'Get familiar with the workspace and try your first store workflow.', tourAction: 'Read the guide',
+      docsTitle: 'Need the bigger picture?', docsDescription: 'Browse HLQuery docs for product guides, setup, and deeper workflows.', docsAction: 'Explore documentation',
       back: 'Back to help center', steps: 'Follow these steps', note: 'Good to know', related: 'Keep exploring',
     },
     categories: {
@@ -36,6 +37,7 @@ export const helpLocales = {
       empty: 'No se encontraron guías', emptyHint: 'Prueba otra palabra o explora todos los temas.', allGuides: 'Mostrar todas las guías',
       quick: 'RESPUESTAS RÁPIDAS', faq: 'Preguntas frecuentes', answer: 'respuesta', answers: 'respuestas', common: 'a preguntas habituales', fullGuide: 'Leer la guía completa',
       tourTitle: '¿Primera vez aquí? Empieza con un recorrido.', tourDescription: 'Conoce el espacio de trabajo y prueba tu primer proceso en la tienda.', tourAction: 'Leer la guía',
+      docsTitle: '¿Quieres profundizar?', docsDescription: 'Explora la documentación de HLQuery: guías de producto, configuración y flujos de trabajo.', docsAction: 'Ver documentación',
       back: 'Volver al centro de ayuda', steps: 'Sigue estos pasos', note: 'Ten en cuenta', related: 'Sigue explorando',
     },
     categories: {
@@ -59,6 +61,7 @@ export const helpLocales = {
       empty: 'Aucun guide trouvé', emptyHint: 'Essayez un autre mot-clé ou parcourez tous les thèmes.', allGuides: 'Afficher tous les guides',
       quick: 'RÉPONSES RAPIDES', faq: 'Questions fréquentes', answer: 'réponse', answers: 'réponses', common: 'aux questions courantes', fullGuide: 'Lire le guide complet',
       tourTitle: 'Vous débutez ? Commencez par une visite.', tourDescription: 'Découvrez l’espace de travail et essayez votre premier parcours en boutique.', tourAction: 'Lire le guide',
+      docsTitle: 'Envie d’aller plus loin ?', docsDescription: 'Consultez la documentation HLQuery : guides produit, configuration et processus détaillés.', docsAction: 'Explorer la documentation',
       back: 'Retour au centre d’aide', steps: 'Suivez ces étapes', note: 'Bon à savoir', related: 'Continuez à explorer',
     },
     categories: {

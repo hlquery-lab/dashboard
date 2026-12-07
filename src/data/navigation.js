@@ -17,7 +17,9 @@ import {
   LogIn,
   UserPlus,
   Search,
+  KeyRound,
 } from "lucide-vue-next";
+import { memberPages } from "./memberPages.js";
 export const navigation = [
   {
     section: "STORE",
@@ -143,6 +145,15 @@ export const navigation = [
   {
     section: "PREFERENCES",
     items: [
+      {
+        label: "Members & Roles",
+        id: "members-roles",
+        icon: Users,
+        children: [
+          ...memberPages.map((item) => ({ label: item.page, page: item.page, description: item.description, icon: item.family === "roles" ? ShieldCheck : item.family === "connections" ? Settings2 : Users })),
+          { label: "API keys", page: "API keys", icon: KeyRound, description: "Manage demo API keys and webhook settings" },
+        ],
+      },
       {
         label: "Settings",
         id: "settings",

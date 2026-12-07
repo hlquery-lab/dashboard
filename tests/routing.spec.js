@@ -30,7 +30,7 @@ test("every page loads directly through its clean path", async ({ page }) => {
     const response = await page.goto(path);
     expect(response.status()).toBe(200);
     await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await expect(page).toHaveTitle(new RegExp(name === "Overview" ? "^Open Source" : `^${name} ·`));
+    await expect(page).toHaveTitle(`${name === "Overview" ? "" : `${name} · `}Open Source Dashboard · HLQuery`);
     await expect(page.locator("h1")).toBeVisible();
   }
   expect(errors).toEqual([]);

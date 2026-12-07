@@ -142,6 +142,10 @@
   color: #d9ebfd;
   background: #ffffff08;
 }
+.workspace .sidebar .docs-site { color: #b9d3ed; }
+.workspace .sidebar .docs-site:hover { color: #fff; background: #ffffff0d; }
+.workspace .sidebar .docs-site-external { margin-left: auto; opacity: .58; }
+.workspace.compact .sidebar .docs-site-external { display: none; }
 .workspace .sidebar .sidebar-footer {
   padding-block: 13px;
   font-size: 0.5625rem;

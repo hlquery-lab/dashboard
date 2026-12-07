@@ -48,6 +48,25 @@ test("finance totals and invoice downloads use the same order records", async ({
   expect(await downloadText(await invoice)).toContain("Total (USD): $120.00");
 });
 
+for (const section of ["Invoices", "Payments"]) {
+  test(`${section} heading exports the searched and filtered records`, async ({ page }) => {
+    await page.goto(`/${section.toLowerCase()}`);
+    await page.getByLabel("Filter payments").selectOption("Paid");
+    await page.getByLabel(`Search ${section.toLowerCase()}`).fill("ORD-1048");
+    await expect(page.locator(".c-table tbody tr")).toHaveCount(1);
+    const event = page.waitForEvent("download");
+    await page.locator(".heading-actions").getByRole("button", { name: "Export", exact: true }).click();
+    const download = await event;
+    expect(download.suggestedFilename()).toBe(`hlquery-${section.toLowerCase()}.csv`);
+    const text = await downloadText(download);
+    expect(text).toContain('"Amount USD"');
+    expect(text).toContain('"ORD-1048"');
+    expect(text).toContain('"120.00"');
+    expect(text).not.toContain('"ORD-1047"');
+    expect(text).not.toContain('"ORD-1044"');
+  });
+}
+
 test("mobile checkout and order details work in dark mode without overflowing", async ({
   page,
 }) => {

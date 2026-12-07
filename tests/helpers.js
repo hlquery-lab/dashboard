@@ -1,5 +1,9 @@
+import { memberPages } from "../src/data/memberPages.js";
+
 export async function openPage(page, name) {
   const parents = {
+    ...Object.fromEntries(memberPages.map((item) => [item.page, "Members & Roles"])),
+    "API keys": "Members & Roles",
     Orders: "Orders",
     Fulfillment: "Orders",
     Products: "Catalog",
