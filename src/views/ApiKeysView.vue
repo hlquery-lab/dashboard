@@ -1,7 +1,7 @@
 <script setup>
 import { computed, reactive, ref } from "vue";
 import { useStorage } from "@vueuse/core";
-import { KeyRound, Copy, Eye, EyeOff, Search, ShieldCheck, Webhook, X, Plus, BookOpen } from "lucide-vue-next";
+import { KeyRound, Copy, Eye, EyeOff, Search, ShieldCheck, Webhook, X, Plus, BookOpen, Download } from "lucide-vue-next";
 
 const emit = defineEmits(["notify"]);
 const keys = useStorage("hlquery-demo-api-keys", [
@@ -64,6 +64,25 @@ function saveWebhook() {
   savedWebhook.value = { ...webhook, url: webhook.url.trim(), name: webhook.name.trim() };
   emit("notify", "Webhook settings saved. Demo only; no events are sent.");
 }
+function exportCsv() {
+  const safeCell = (value) => {
+    const text = String(value ?? "");
+    const safeText = /^[=+@\-\t\r]/.test(text) ? `'${text}` : text;
+    return `"${safeText.replaceAll('"', '""')}"`;
+  };
+  const rows = [
+    ["Name", "API key (masked)", "Permission", "Created", "Status"],
+    ...filtered.value.map((key) => [key.name, masked(key), key.permission, key.created, keyStatus(key)]),
+  ];
+  const csv = `\uFEFF${rows.map((row) => row.map(safeCell).join(",")).join("\r\n")}`;
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `api-keys-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  emit("notify", `Exported ${filtered.value.length} API keys with tokens masked`);
+}
 defineExpose({ create });
 </script>
 
@@ -81,6 +100,7 @@ defineExpose({ create });
       <div class="c-table-toolbar">
         <label class="c-search"><Search :size="16" /><input v-model="query" aria-label="Search API keys" type="search" placeholder="Search by key name…" /></label>
         <select v-model="status" class="c-select" aria-label="Filter API keys"><option>All statuses</option><option>Active</option><option>Paused</option><option>Revoked</option></select>
+        <button class="button api-export-button" type="button" :disabled="!filtered.length" @click="exportCsv"><Download :size="16" />Export CSV</button>
       </div>
       <div class="c-table-scroll"><table class="c-table api-table"><thead><tr><th>Name</th><th>API key</th><th>Permissions</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody><tr v-for="key in filtered" :key="key.id">
@@ -139,6 +159,8 @@ defineExpose({ create });
 .api-active-count span { font-size: 14px; }
 .api-demo-note { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--muted); margin: 0; }
 .api-demo-note svg { flex-shrink: 0; color: var(--primary); }
+.api-export-button { flex-shrink: 0; white-space: nowrap; }
+.api-export-button:disabled { cursor: not-allowed; opacity: .55; }
 .api-token, .api-row-actions { display: flex; align-items: center; gap: 8px; }
 .api-token code { font-size: 13px; user-select: all; }
 .api-danger { color: #c53f52; }

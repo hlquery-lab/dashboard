@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue";
+import { useStorage } from "@vueuse/core";
 import {
   ArrowUpRight,
   ArrowDownRight,
@@ -25,6 +26,8 @@ const props = defineProps({
 });
 const emit = defineEmits(["navigate", "order"]);
 const { state, paid, lowStock, unfulfilled, product } = useCommerce();
+const salesGoal = useStorage("hlquery-sales-goal", 12000);
+const goalProgress = computed(() => salesGoal.value > 0 ? Math.min(100, (total.value / salesGoal.value) * 100) : 0);
 const dayMs = 86400000;
 const end = new Date(demoDate + "T12:00:00").getTime();
 const within = (order, offset = 0) => {
@@ -233,6 +236,20 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
         ><small>{{ stat.old ? "vs. previous period" : stat.detail }}</small>
       </div>
     </article>
+  </section>
+  <section v-if="!analytics" class="card c-goal-card" aria-label="Sales goal">
+    <div class="c-goal-copy">
+      <span class="panel-kicker">AIM A LITTLE HIGHER</span>
+      <h2>Your sales goal</h2>
+      <p><strong>{{ money(total) }}</strong><span class="c-goal-separator">of</span>{{ money(salesGoal) }} <span class="c-goal-caption">earned in this period</span></p>
+    </div>
+    <div class="c-goal-progress-wrap">
+      <div class="c-goal-progress" role="progressbar" :aria-valuenow="Math.round(goalProgress)" aria-valuemin="0" aria-valuemax="100" :aria-label="`${Math.round(goalProgress)}% of sales goal`">
+        <i :style="{ width: goalProgress + '%' }"></i>
+      </div>
+      <span>{{ Math.round(goalProgress) }}<small>%</small></span>
+    </div>
+    <label class="c-goal-target">Target <span>$</span><input v-model.number="salesGoal" type="number" min="1" step="500" aria-label="Sales goal target in USD" /></label>
   </section>
   <div class="c-dashboard-grid">
     <section class="card c-sales-card">
