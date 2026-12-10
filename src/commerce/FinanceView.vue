@@ -1,4 +1,8 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
+const { locale } = useI18n();
 import { computed, ref } from "vue";
 import {
   Wallet,
@@ -45,7 +49,7 @@ function download() {
       o.channel,
     ]),
   ]);
-  emit("notify", "Financial report exported in USD");
+  emit("notify", copy("Financial report exported in USD"));
 }
 defineExpose({ exportReport: download });
 </script>
@@ -63,30 +67,30 @@ defineExpose({ exportReport: download });
       <span class="c-metric-icon" :class="tone"
         ><component :is="icon" :size="21"
       /></span>
-      <p>{{ label }}</p>
+      <p>{{ copy(label) }}</p>
       <strong>{{ money(value) }}</strong
-      ><small>USD · Sample order data</small>
+      ><small>{{ copy("USD · Sample order data") }}</small>
     </article>
   </section>
   <section class="card">
     <header class="c-panel-heading">
       <div>
         <span class="panel-kicker">{{
-          page === "Invoices" ? "YOUR PAPER TRAIL" : "FOLLOW THE MONEY"
+          copy(page === "Invoices" ? "YOUR PAPER TRAIL" : "FOLLOW THE MONEY")
         }}</span>
         <h2>
-          {{ page === "Invoices" ? "Order invoices" : "Payment activity" }}
+          {{ copy(page === "Invoices" ? "Order invoices" : "Payment activity") }}
         </h2>
         <p>
           {{
-            page === "Invoices"
+            copy(page === "Invoices"
               ? "Download an itemized sample invoice for any order."
-              : "Review payment status and open an order to update it."
+              : "Review payment status and open an order to update it.")
           }}
         </p>
       </div>
       <button class="button" @click="download">
-        <Download :size="15" />Export CSV
+        <Download :size="15" />{{ copy("Export CSV") }}
       </button>
     </header>
     <div class="c-table-toolbar">
@@ -94,26 +98,26 @@ defineExpose({ exportReport: download });
         ><Search :size="16" /><input
           v-model="query"
           type="search"
-          :aria-label="`Search ${page.toLowerCase()}`"
-          placeholder="Search by order or customer…" /></label
-      ><select v-model="filter" class="c-select" aria-label="Filter payments">
-        <option>All payments</option>
-        <option>Paid</option>
-        <option>Pending</option>
-        <option>Refunded</option>
-        <option>Voided</option>
+          :aria-label="copy(page === 'Invoices' ? 'Search invoices' : 'Search payments')"
+          :placeholder="copy(&quot;Search by order or customer…&quot;)" /></label
+      ><select v-model="filter" class="c-select" :aria-label="copy(&quot;Filter payments&quot;)">
+        <option value="All payments">{{ copy("All payments") }}</option>
+        <option value="Paid">{{ copy("Paid") }}</option>
+        <option value="Pending">{{ copy("Pending") }}</option>
+        <option value="Refunded">{{ copy("Refunded") }}</option>
+        <option value="Voided">{{ copy("Voided") }}</option>
       </select>
     </div>
     <div class="c-table-scroll">
       <table class="c-table">
         <thead>
           <tr>
-            <th>Order / invoice</th>
-            <th>Customer</th>
-            <th>Date</th>
-            <th>Payment</th>
-            <th class="c-number">Amount (USD)</th>
-            <th>Action</th>
+            <th>{{ copy("Order / invoice") }}</th>
+            <th>{{ copy("Customer") }}</th>
+            <th>{{ copy("Date") }}</th>
+            <th>{{ copy("Payment") }}</th>
+            <th class="c-number">{{ copy("Amount (USD)") }}</th>
+            <th>{{ copy("Action") }}</th>
           </tr>
         </thead>
         <tbody>
@@ -121,13 +125,13 @@ defineExpose({ exportReport: download });
             <td>
               <button class="c-order-link" @click="emit('order', o)">
                 {{ o.id }}</button
-              ><small>{{ o.channel }}</small>
+              ><small>{{ copy(o.channel) }}</small>
             </td>
             <td>{{ customer(o.customerId)?.name }}</td>
-            <td>{{ dateLabel(o.date) }}</td>
+            <td>{{ dateLabel(o.date, locale) }}</td>
             <td>
               <span class="c-status" :class="o.payment.toLowerCase()"
-                ><i></i>{{ o.payment }}</span
+                ><i></i>{{ copy(o.payment) }}</span
               >
             </td>
             <td class="c-number c-amount">{{ money(orderTotal(o)) }}</td>
@@ -138,14 +142,14 @@ defineExpose({ exportReport: download });
                 :aria-label="`Download invoice ${o.id}`"
                 @click="downloadInvoice(o, customer(o.customerId))"
               >
-                <Download :size="15" />Download</button
+                <Download :size="15" />{{ copy("Download") }}</button
               ><button
                 v-else
                 class="c-text-button"
                 :aria-label="`View payment ${o.id}`"
                 @click="emit('order', o)"
               >
-                Details <ArrowUpRight :size="14" />
+                {{ copy("Details") }} <ArrowUpRight :size="14" />
               </button>
             </td>
           </tr>
@@ -154,12 +158,12 @@ defineExpose({ exportReport: download });
     </div>
     <div v-if="!filtered.length" class="c-empty">
       <Receipt :size="28" />
-      <h3>No records found</h3>
-      <p>Try a different search or payment status.</p>
+      <h3>{{ copy("No records found") }}</h3>
+      <p>{{ copy("Try a different search or payment status.") }}</p>
     </div>
     <div class="c-catalog-footer">
-      <span>{{ filtered.length }} records</span
-      ><span>Demo data. No payment processing, payouts, or tax invoices.</span>
+      <span>{{ filtered.length }} {{ copy("records") }}</span
+      ><span>{{ copy("Demo data. No payment processing, payouts, or tax invoices.") }}</span>
     </div>
   </section>
 </template>

@@ -337,8 +337,8 @@ export const initials = (name) =>
     .map((n) => n[0])
     .slice(0, 2)
     .join("");
-export const dateLabel = (value) =>
-  new Date(value + "T12:00:00").toLocaleDateString("en-US", {
+export const dateLabel = (value, locale = "en-US") =>
+  new Date(value + "T12:00:00").toLocaleDateString(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",

@@ -435,20 +435,9 @@
   .sidebar-navigation
   :is(.direct-active, .nav-submenu .submenu-active) {
   color: #f0f6ff;
-  background: linear-gradient(100deg, #1976d33d, #1976d31c);
+  background: #173959;
   box-shadow: inset 0 0 0 1px #69adff20;
   font-weight: 650;
-}
-.workspace
-  .sidebar
-  .sidebar-navigation
-  :is(.direct-active, .submenu-active)::before {
-  content: "";
-  position: absolute;
-  inset: 11px auto 11px 0;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: #69b2ff;
 }
 .workspace .sidebar .direct-active .nav-icon {
   color: #a9d4ff;

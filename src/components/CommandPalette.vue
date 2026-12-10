@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, ref, watch, nextTick } from "vue";
 import {
   Search,
@@ -14,13 +16,12 @@ const emit = defineEmits(["update:modelValue", "navigate", "order"]);
 const query = ref(""),
   input = ref(null),
   resultsRef = ref(null);
+const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 const results = computed(() => {
-  const term = query.value.trim().toLowerCase();
+  const term = normalize(query.value.trim());
   const pages = navigationPages
     .filter((p) =>
-      `${p.label} ${p.page} ${p.description || ""}`
-        .toLowerCase()
-        .includes(term),
+      normalize(`${p.label} ${p.page} ${p.description || ""} ${copy(p.label)} ${copy(p.description || "")}`).includes(term),
     )
     .map((p) => ({ ...p, kind: "Page" }));
   const orders = term
@@ -36,7 +37,7 @@ const results = computed(() => {
         }))
     : [];
   const rank = (item) => {
-    const label = item.label.toLowerCase();
+    const label = normalize(copy(item.label));
     if (label === term || item.page?.toLowerCase() === term) return 0;
     if (label.startsWith(term)) return 1;
     if (label.split(/\s+/).some((word) => word.startsWith(term))) return 2;
@@ -77,7 +78,7 @@ function moveFocus(event) {
 </script>
 <template>
   <v-dialog
-    aria-label="Store search"
+    :aria-label="copy(&quot;Store search&quot;)"
     :model-value="modelValue"
     max-width="620"
     content-class="command-dialog"
@@ -88,20 +89,20 @@ function moveFocus(event) {
         <Search :size="21" /><input
           ref="input"
           v-model="query"
-          aria-label="Search pages and orders"
-          placeholder="Where would you like to go?"
+          :aria-label="copy(&quot;Search pages and orders&quot;)"
+          :placeholder="copy(&quot;Where would you like to go?&quot;)"
           @keydown.down="focusFirst"
           @keydown.enter.prevent="results[0] && pick(results[0])"
         /><button
-          aria-label="Close search"
+          :aria-label="copy(&quot;Close search&quot;)"
           @click="emit('update:modelValue', false)"
         >
           <X :size="18" />
         </button>
       </div>
       <div class="command-section-label">
-        {{ query ? "SEARCH RESULTS" : "JUMP TO A PAGE"
-        }}<span>{{ results.length }} results</span>
+        {{ copy(query ? "SEARCH RESULTS" : "JUMP TO A PAGE")
+        }}<span>{{ results.length }} {{ copy("results") }}</span>
       </div>
       <div ref="resultsRef" class="command-results" @keydown="moveFocus">
         <button
@@ -112,22 +113,22 @@ function moveFocus(event) {
           <span class="command-result-icon"
             ><component :is="item.icon" :size="18" /></span
           ><span
-            ><strong>{{ item.label }}</strong
-            ><small>{{ item.description }}</small></span
-          ><em>{{ item.kind }}</em
+            ><strong>{{ item.order ? item.label : copy(item.label) }}</strong
+            ><small>{{ item.order ? item.description : copy(item.description) }}</small></span
+          ><em>{{ copy(item.kind) }}</em
           ><CornerDownLeft v-if="i === 0" :size="14" /><ArrowUpRight
             v-else
             :size="14"
           />
         </button>
         <div v-if="!results.length" class="command-empty">
-          <Search :size="24" /><strong>No matches yet.</strong>
-          <p>Try a page name, order, or customer.</p>
+          <Search :size="24" /><strong>{{ copy("No matches yet.") }}</strong>
+          <p>{{ copy("Try a page name, order, or customer.") }}</p>
         </div>
       </div>
       <div class="command-footer">
-        <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span
-        ><span><kbd>↵</kbd> to open</span><span><kbd>esc</kbd> to close</span
+        <span><kbd>↑</kbd><kbd>↓</kbd> {{ copy("to navigate") }}</span
+        ><span><kbd>↵</kbd> {{ copy("to open") }}</span><span><kbd>esc</kbd> {{ copy("to close") }}</span
         ><Command :size="13" /></div></v-card
   ></v-dialog>
 </template>

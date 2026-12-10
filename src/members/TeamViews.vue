@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref, watch } from "vue";
 import {
   Users,
@@ -132,37 +134,36 @@ function viewTeam(team, event) {
       ><span class="members-art-icon"><Users :size="48" /></span
       ><span class="members-art-badge"><Check :size="20" /></span>
     </div>
-    <span class="panel-kicker">GREAT WORK STARTS WITH PEOPLE</span>
-    <h2>A shared space for your next big idea.</h2>
+    <span class="panel-kicker">{{ copy("GREAT WORK STARTS WITH PEOPLE") }}</span>
+    <h2>{{ copy("A shared space for your next big idea.") }}</h2>
     <p>
-      Create a team, bring your people together, and give everyone a clear place
-      to contribute.
+      {{ copy("Create a team, bring your people together, and give everyone a clear place to contribute.") }}
     </p>
     <div class="members-button-row">
       <button class="button primary" @click="openEditor()">
-        <Plus :size="16" />Create new team</button
+        <Plus :size="16" />{{ copy("Create new team") }}</button
       ><a
         class="button"
         :href="pathForPage('Teams')"
         @click="emit('navigate', 'Teams', $event)"
-        >Browse {{ state.teams.length }} teams</a
+        >{{ copy("Browse") }} {{ state.teams.length }} {{ copy("teams") }}</a
       >
     </div>
     <div class="members-feature-grid">
       <div>
         <Users :size="21" />
-        <h3>Bring people together</h3>
-        <p>Group members by the work they share.</p>
+        <h3>{{ copy("Bring people together") }}</h3>
+        <p>{{ copy("Group members by the work they share.") }}</p>
       </div>
       <div>
         <Layers :size="21" />
-        <h3>A place for every project</h3>
-        <p>Organize operations, growth, and support.</p>
+        <h3>{{ copy("A place for every project") }}</h3>
+        <p>{{ copy("Organize operations, growth, and support.") }}</p>
       </div>
       <div>
         <Settings2 :size="21" />
-        <h3>Keep details up to date</h3>
-        <p>Manage names, descriptions, and team status.</p>
+        <h3>{{ copy("Keep details up to date") }}</h3>
+        <p>{{ copy("Manage names, descriptions, and team status.") }}</p>
       </div>
     </div>
   </section>
@@ -171,52 +172,51 @@ function viewTeam(team, event) {
     <div class="members-stats">
       <article class="card">
         <Users :size="21" /><strong>{{ state.teams.length }}</strong
-        ><span>Teams in your workspace</span>
+        ><span>{{ copy("Teams in your workspace") }}</span>
       </article>
       <article class="card">
         <Check :size="21" /><strong>{{
           state.teams.filter((team) => team.active).length
         }}</strong
-        ><span>Active teams</span>
+        ><span>{{ copy("Active teams") }}</span>
       </article>
       <article class="card">
         <Layers :size="21" /><strong>{{ state.members.length }}</strong
-        ><span>Workspace members</span>
+        ><span>{{ copy("Workspace members") }}</span>
       </article>
     </div>
     <section class="card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">BETTER TOGETHER</span>
+          <span class="panel-kicker">{{ copy("BETTER TOGETHER") }}</span>
           <h2>
-            Teams <span class="members-count">{{ state.teams.length }}</span>
+            {{ copy("Teams") }} <span class="members-count">{{ state.teams.length }}</span>
           </h2>
-          <p>Give every group a clear purpose and a place to work.</p>
+          <p>{{ copy("Give every group a clear purpose and a place to work.") }}</p>
         </div>
         <button class="button primary" @click="openEditor()">
-          <Plus :size="16" />Add new team
+          <Plus :size="16" />{{ copy("Add new team") }}
         </button>
       </header>
       <div class="c-table-toolbar">
         <label class="c-search"
           ><Search :size="16" /><input
             v-model="query"
-            aria-label="Search teams"
+            :aria-label="copy(&quot;Search teams&quot;)"
             type="search"
-            placeholder="Search teams…" /></label
+            :placeholder="copy(&quot;Search teams…&quot;)" /></label
         ><label class="members-checkbox"
-          ><input v-model="onlyActive" type="checkbox" />Only active
-          teams</label
+          ><input v-model="onlyActive" type="checkbox" />{{ copy("Only active teams") }}</label
         >
       </div>
       <div class="c-table-scroll">
         <table class="c-table">
           <thead>
             <tr>
-              <th>Team</th>
-              <th>Members</th>
-              <th>Status</th>
-              <th>Actions</th>
+              <th>{{ copy("Team") }}</th>
+              <th>{{ copy("Members") }}</th>
+              <th>{{ copy("Status") }}</th>
+              <th>{{ copy("Actions") }}</th>
             </tr>
           </thead>
           <tbody>
@@ -229,8 +229,8 @@ function viewTeam(team, event) {
                       class="c-order-link"
                       :href="pathForPage('Team Info')"
                       @click="viewTeam(team, $event)"
-                      >{{ team.name }}</a
-                    ><small>{{ team.description }}</small>
+                      >{{ copy(team.name) }}</a
+                    ><small>{{ copy(team.description) }}</small>
                   </div>
                 </div>
               </td>
@@ -242,7 +242,7 @@ function viewTeam(team, event) {
                     class="members-avatar small"
                     :title="member.name"
                     >{{ initials(member.name) }}</span
-                  ><span>{{ members(team.id).length }} members</span>
+                  ><span>{{ members(team.id).length }} {{ copy("members") }}</span>
                 </div>
               </td>
               <td>
@@ -258,7 +258,7 @@ function viewTeam(team, event) {
                   :aria-label="`Edit team ${team.name}`"
                   @click="openEditor(team)"
                 >
-                  Edit team
+                  {{ copy("Edit team") }}
                 </button>
               </td>
             </tr>
@@ -267,12 +267,12 @@ function viewTeam(team, event) {
       </div>
       <div v-if="!filtered.length" class="c-empty">
         <Users :size="28" />
-        <h3>No teams found</h3>
-        <p>Try another search or add a team.</p>
+        <h3>{{ copy("No teams found") }}</h3>
+        <p>{{ copy("Try another search or add a team.") }}</p>
       </div>
       <footer class="c-catalog-footer">
-        <span>{{ filtered.length }} teams</span
-        ><span>Member counts update across all team views.</span>
+        <span>{{ filtered.length }} {{ copy("teams") }}</span
+        ><span>{{ copy("Member counts update across all team views.") }}</span>
       </footer>
     </section>
   </template>
@@ -283,9 +283,9 @@ function viewTeam(team, event) {
         initials(selectedTeam.name)
       }}</span>
       <div>
-        <span class="panel-kicker">TEAM OVERVIEW</span>
-        <h2>{{ selectedTeam.name }}</h2>
-        <p>{{ selectedTeam.description }}</p>
+        <span class="panel-kicker">{{ copy("TEAM OVERVIEW") }}</span>
+        <h2>{{ copy(selectedTeam.name) }}</h2>
+        <p>{{ copy(selectedTeam.description) }}</p>
         <span
           class="c-status"
           :class="selectedTeam.active ? 'paid' : 'draft'"
@@ -293,12 +293,12 @@ function viewTeam(team, event) {
         >
       </div>
       <label class="c-field members-team-picker"
-        >Select team<select
+        >{{ copy("Select team") }}<select
           v-model="state.selectedTeamId"
-          aria-label="Select team"
+          :aria-label="copy(&quot;Select team&quot;)"
         >
           <option v-for="team in state.teams" :key="team.id" :value="team.id">
-            {{ team.name }}
+            {{ copy(team.name) }}
           </option>
         </select></label
       >
@@ -307,9 +307,9 @@ function viewTeam(team, event) {
       <section class="card">
         <header class="c-panel-heading">
           <div>
-            <span class="panel-kicker">THE PEOPLE BEHIND THE WORK</span>
+            <span class="panel-kicker">{{ copy("THE PEOPLE BEHIND THE WORK") }}</span>
             <h2>
-              Team members
+              {{ copy("Team members") }}
               <span class="members-count">{{
                 members(selectedTeam.id).length
               }}</span>
@@ -319,7 +319,7 @@ function viewTeam(team, event) {
             class="button"
             :href="pathForPage('Team Members')"
             @click="emit('navigate', 'Team Members', $event)"
-            >Manage members</a
+            >{{ copy("Manage members") }}</a
           >
         </header>
         <div class="members-list">
@@ -333,54 +333,53 @@ function viewTeam(team, event) {
               <strong>{{ member.name }}</strong
               ><small>{{ member.email }}</small>
             </div>
-            <span class="members-tag">{{ roleName(member.roleId) }}</span>
+            <span class="members-tag">{{ copy(roleName(member.roleId)) }}</span>
           </div>
           <div v-if="!members(selectedTeam.id).length" class="c-empty">
             <Users :size="28" />
-            <h3>Ready for your people</h3>
-            <p>Assign members to this team from the members directory.</p>
+            <h3>{{ copy("Ready for your people") }}</h3>
+            <p>{{ copy("Assign members to this team from the members directory.") }}</p>
           </div>
         </div>
       </section>
       <section class="card">
         <header class="c-panel-heading">
           <div>
-            <span class="panel-kicker">THE DETAILS MATTER</span>
-            <h2>Team settings</h2>
+            <span class="panel-kicker">{{ copy("THE DETAILS MATTER") }}</span>
+            <h2>{{ copy("Team settings") }}</h2>
           </div>
         </header>
         <form class="members-form" @submit.prevent="saveDetails">
           <label class="c-field"
-            >Team name<input
+            >{{ copy("Team name") }}<input
               v-model="details.name"
               required
               maxlength="80" /></label
           ><label class="c-field"
-            >Description<textarea
+            >{{ copy("Description") }}<textarea
               v-model="details.description"
               rows="3"
               maxlength="240"
             ></textarea></label
           ><label class="members-checkbox"
-            ><input v-model="details.active" type="checkbox" />Active
-            team</label
+            ><input v-model="details.active" type="checkbox" />{{ copy("Active team") }}</label
           >
           <p class="members-muted">
-            Archiving a team keeps its members and history.
+            {{ copy("Archiving a team keeps its members and history.") }}
           </p>
           <p v-if="detailsError" class="c-form-error" role="alert">
             {{ detailsError }}
           </p>
           <div>
             <button class="button primary" type="submit">
-              Save team settings
+              {{ copy("Save team settings") }}
             </button>
           </div>
         </form>
       </section>
     </div>
   </template>
-  <v-dialog v-model="editing" max-width="540" aria-label="Team editor"
+  <v-dialog v-model="editing" max-width="540" :aria-label="copy(&quot;Team editor&quot;)"
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
@@ -388,7 +387,7 @@ function viewTeam(team, event) {
           <button
             type="button"
             class="c-icon-button"
-            aria-label="Close team editor"
+            :aria-label="copy(&quot;Close team editor&quot;)"
             @click="editing = false"
           >
             <X :size="20" />
@@ -396,26 +395,26 @@ function viewTeam(team, event) {
         </header>
         <div class="c-dialog-content">
           <label class="c-field"
-            >Team name<input
+            >{{ copy("Team name") }}<input
               v-model="form.name"
               required
               maxlength="80"
-              placeholder="e.g. Product design" /></label
+              :placeholder="copy(&quot;e.g. Product design&quot;)" /></label
           ><label class="c-field"
-            >Description<textarea
+            >{{ copy("Description") }}<textarea
               v-model="form.description"
               maxlength="240"
               rows="3"
-              placeholder="What brings this team together?"
+              :placeholder="copy(&quot;What brings this team together?&quot;)"
             ></textarea></label
           ><label class="members-checkbox"
-            ><input v-model="form.active" type="checkbox" />Active team</label
+            ><input v-model="form.active" type="checkbox" />{{ copy("Active team") }}</label
           >
-          <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-dialog-footer">
           <button type="button" class="button" @click="editing = false">
-            Cancel</button
+            {{ copy("Cancel") }}</button
           ><button type="submit" class="button primary">
             {{ editingId ? "Save team" : "Create team" }}
           </button>

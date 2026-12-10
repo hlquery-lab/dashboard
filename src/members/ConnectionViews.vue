@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref } from "vue";
 import {
   Plug,
@@ -111,12 +113,12 @@ function reset() {
     <section class="card members-section-banner">
       <span class="members-avatar large"><Plug :size="30" /></span>
       <div>
-        <span class="panel-kicker">YOUR TOOLS, WORKING TOGETHER</span>
-        <h2>Make room for your favorite tools.</h2>
-        <p>Explore connection states for your team's everyday workflow.</p>
+        <span class="panel-kicker">{{ copy("YOUR TOOLS, WORKING TOGETHER") }}</span>
+        <h2>{{ copy("Make room for your favorite tools.") }}</h2>
+        <p>{{ copy("Explore connection states for your team's everyday workflow.") }}</p>
       </div>
       <button class="button primary" @click="create">
-        <Plus :size="16" />Add integration
+        <Plus :size="16" />{{ copy("Add integration") }}
       </button>
     </section>
     <section class="card">
@@ -124,21 +126,20 @@ function reset() {
         <label class="c-search"
           ><Search :size="16" /><input
             v-model="query"
-            aria-label="Search integrations"
+            :aria-label="copy(&quot;Search integrations&quot;)"
             type="search"
-            placeholder="Search integrations…" /></label
+            :placeholder="copy(&quot;Search integrations…&quot;)" /></label
         ><select
           v-model="category"
           class="c-select"
-          aria-label="Integration category"
+          :aria-label="copy(&quot;Integration category&quot;)"
         >
-          <option>All categories</option>
-          <option v-for="item in categories" :key="item">
-            {{ item }}
+          <option value="All categories">{{ copy("All categories") }}</option>
+          <option v-for="item in categories" :key="item" :value="item">
+            {{ copy(item) }}
           </option></select
         ><label class="members-checkbox"
-          ><input v-model="onlyConnected" type="checkbox" />Connected
-          only</label
+          ><input v-model="onlyConnected" type="checkbox" />{{ copy("Connected only") }}</label
         >
       </div>
       <div class="members-integrations-grid">
@@ -152,12 +153,12 @@ function reset() {
               item.name.slice(0, 2)
             }}</span
             ><span v-if="item.connected" class="c-status paid"
-              ><Check :size="12" />Demo connected</span
-            ><span v-else class="members-tag">{{ item.category }}</span>
+              ><Check :size="12" />{{ copy("Demo connected") }}</span
+            ><span v-else class="members-tag">{{ copy(item.category) }}</span>
           </div>
-          <h2>{{ item.name }}</h2>
+          <h2>{{ copy(item.name) }}</h2>
           <p>
-            {{ item.description || "A custom integration for your workspace." }}
+            {{ copy(item.description || "A custom integration for your workspace.") }}
           </p>
           <button
             class="button"
@@ -165,20 +166,19 @@ function reset() {
             :aria-label="`${item.connected ? 'Disconnect' : 'Connect'} demo ${item.name}`"
             @click="toggle(item)"
           >
-            {{ item.connected ? "Disconnect demo" : "Connect demo" }}
+            {{ copy(item.connected ? "Disconnect demo" : "Connect demo") }}
           </button>
         </article>
       </div>
       <div v-if="!filtered.length" class="c-empty">
         <Plug :size="28" />
-        <h3>No integrations found</h3>
-        <p>Try another search or category.</p>
+        <h3>{{ copy("No integrations found") }}</h3>
+        <p>{{ copy("Try another search or category.") }}</p>
       </div>
       <footer class="c-catalog-footer">
-        <span>{{ filtered.length }} integrations</span
+        <span>{{ filtered.length }} {{ copy("integrations") }}</span
         ><span
-          >Connection states are simulated. No external services are
-          contacted.</span
+          >{{ copy("Connection states are simulated. No external services are contacted.") }}</span
         >
       </footer>
     </section>
@@ -188,9 +188,9 @@ function reset() {
       <section class="card">
         <header class="c-panel-heading">
           <div>
-            <span class="panel-kicker">STAY IN THE LOOP</span>
-            <h2>Notification channels</h2>
-            <p>Choose where you'd like to receive updates.</p>
+            <span class="panel-kicker">{{ copy("STAY IN THE LOOP") }}</span>
+            <h2>{{ copy("Notification channels") }}</h2>
+            <p>{{ copy("Choose where you'd like to receive updates.") }}</p>
           </div>
           <Bell :size="23" />
         </header>
@@ -204,8 +204,8 @@ function reset() {
               ><component :is="icon" :size="21"
             /></span>
             <div>
-              <strong>{{ label }}</strong>
-              <p>{{ description }}</p>
+              <strong>{{ copy(label) }}</strong>
+              <p>{{ copy(description) }}</p>
             </div>
             <label class="members-switch"
               ><input
@@ -223,10 +223,9 @@ function reset() {
               <strong>Slack</strong>
               <p>
                 {{
-                  state.integrations.find((item) => item.id === "slack")
-                    ?.connected
+                  copy(state.integrations.find((item) => item.id === "slack")?.connected
                     ? "Connected in demo mode"
-                    : "Set up a demo Slack connection"
+                    : "Set up a demo Slack connection")
                 }}
               </p>
             </div>
@@ -234,7 +233,7 @@ function reset() {
               class="c-text-button"
               :href="pathForPage('Integrations')"
               @click="emit('navigate', 'Integrations', $event)"
-              >Manage</a
+              >{{ copy("Manage") }}</a
             >
           </div>
         </div>
@@ -242,23 +241,23 @@ function reset() {
       <section class="card">
         <header class="c-panel-heading">
           <div>
-            <span class="panel-kicker">THE UPDATES THAT MATTER</span>
-            <h2>Workspace alerts</h2>
-            <p>Keep your notifications focused on your work.</p>
+            <span class="panel-kicker">{{ copy("THE UPDATES THAT MATTER") }}</span>
+            <h2>{{ copy("Workspace alerts") }}</h2>
+            <p>{{ copy("Keep your notifications focused on your work.") }}</p>
           </div>
         </header>
         <div class="members-settings-list">
           <div class="members-setting-row">
             <div>
-              <strong>Team-wide alerts</strong>
-              <p>Enable or pause all workspace event preferences.</p>
+              <strong>{{ copy("Team-wide alerts") }}</strong>
+              <p>{{ copy("Enable or pause all workspace event preferences.") }}</p>
             </div>
             <label class="members-switch"
               ><input
                 v-model="preferences.team"
                 type="checkbox"
                 role="switch"
-                aria-label="Team-wide alerts" /><span aria-hidden="true"></span
+                :aria-label="copy(&quot;Team-wide alerts&quot;)" /><span aria-hidden="true"></span
             ></label>
           </div>
           <div
@@ -267,8 +266,8 @@ function reset() {
             class="members-setting-row"
           >
             <div>
-              <strong>{{ label }}</strong>
-              <p>{{ description }}</p>
+              <strong>{{ copy(label) }}</strong>
+              <p>{{ copy(description) }}</p>
             </div>
             <label class="members-switch"
               ><input
@@ -285,44 +284,43 @@ function reset() {
     <section class="card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">AT YOUR PACE</span>
-          <h2>Activity digest</h2>
-          <p>Choose how often you'd like a summary of workspace activity.</p>
+          <span class="panel-kicker">{{ copy("AT YOUR PACE") }}</span>
+          <h2>{{ copy("Activity digest") }}</h2>
+          <p>{{ copy("Choose how often you'd like a summary of workspace activity.") }}</p>
         </div>
         <label class="c-field members-role-picker"
-          >Digest frequency<select
+          >{{ copy("Digest frequency") }}<select
             v-model="preferences.digest"
-            aria-label="Digest frequency"
+            :aria-label="copy(&quot;Digest frequency&quot;)"
           >
-            <option>Daily</option>
-            <option>Weekly</option>
-            <option>Off</option>
+            <option value="Daily">{{ copy("Daily") }}</option>
+            <option value="Weekly">{{ copy("Weekly") }}</option>
+            <option value="Off">{{ copy("Off") }}</option>
           </select></label
         >
       </header>
       <footer class="members-permission-footer">
         <p>
-          Demo preferences only. Email, SMS, Slack, and desktop alerts are not
-          sent.
+          {{ copy("Demo preferences only. Email, SMS, Slack, and desktop alerts are not sent.") }}
         </p>
         <div class="members-button-row">
-          <button class="button" @click="reset">Reset changes</button
+          <button class="button" @click="reset">{{ copy("Reset changes") }}</button
           ><button class="button primary" @click="save">
-            Save preferences
+            {{ copy("Save preferences") }}
           </button>
         </div>
       </footer>
     </section>
   </template>
-  <v-dialog v-model="editing" max-width="520" aria-label="Integration editor"
+  <v-dialog v-model="editing" max-width="520" :aria-label="copy(&quot;Integration editor&quot;)"
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
-          <h2>Add demo integration</h2>
+          <h2>{{ copy("Add demo integration") }}</h2>
           <button
             class="c-icon-button"
             type="button"
-            aria-label="Close integration editor"
+            :aria-label="copy(&quot;Close integration editor&quot;)"
             @click="editing = false"
           >
             <X :size="20" />
@@ -330,31 +328,30 @@ function reset() {
         </header>
         <div class="c-dialog-content">
           <label class="c-field"
-            >Integration name<input
+            >{{ copy("Integration name") }}<input
               v-model="form.name"
               required
               maxlength="60" /></label
           ><label class="c-field"
-            >Integration description<textarea
+            >{{ copy("Integration description") }}<textarea
               v-model="form.description"
               rows="3"
               maxlength="240"
             ></textarea></label
           ><label class="c-field"
-            >Category<select v-model="form.category">
-              <option v-for="item in categories" :key="item">{{ item }}</option>
+            >{{ copy("Category") }}<select v-model="form.category">
+              <option v-for="item in categories" :key="item" :value="item">{{ copy(item) }}</option>
             </select></label
           >
           <p class="c-demo-note">
-            Adds a demo card. Real connections require a backend and service
-            authorization.
+            {{ copy("Adds a demo card. Real connections require a backend and service authorization.") }}
           </p>
-          <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-dialog-footer">
           <button class="button" type="button" @click="editing = false">
-            Cancel</button
-          ><button class="button primary" type="submit">Add integration</button>
+            {{ copy("Cancel") }}</button
+          ><button class="button primary" type="submit">{{ copy("Add integration") }}</button>
         </footer>
       </form></v-card
     ></v-dialog

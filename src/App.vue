@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "./useCopy.js";
+const copy = useCopy();
 import {
   computed,
   defineAsyncComponent,
@@ -166,7 +168,7 @@ const selectedOrder = ref(null),
 const toast = ref("");
 let timer;
 function notify(message) {
-  toast.value = message;
+  toast.value = copy(message);
   clearTimeout(timer);
   timer = setTimeout(() => (toast.value = ""), 3500);
 }
@@ -294,7 +296,7 @@ function saveSettings() {
       '--workspace-card-radius': cardRadius + 'px',
     }"
   >
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{{ copy("Skip to content") }}</a>
     <main v-if="isAuthPage" id="main" tabindex="-1">
       <AuthenticationView :key="page" :page="page" @navigate="navigate" />
     </main>
@@ -302,7 +304,7 @@ function saveSettings() {
     <button
       v-if="menuOpen"
       class="backdrop"
-      aria-label="Close menu"
+      :aria-label="copy(&quot;Close menu&quot;)"
       @click="menuOpen = false"
     ></button>
     <aside class="sidebar" :class="{ open: menuOpen }">
@@ -334,8 +336,8 @@ function saveSettings() {
           ><ExternalLink :size="16" /><span>{{ t("website") }}</span></a
         >
         <div class="sidebar-footer">
-          <span class="status-dot"></span><span>Ecommerce demo</span
-          ><button aria-label="Collapse navigation" @click="compact = !compact">
+          <span class="status-dot"></span><span>{{ copy("Ecommerce demo") }}</span
+          ><button :aria-label="copy(&quot;Collapse navigation&quot;)" @click="compact = !compact">
             <PanelLeftClose :size="17" />
           </button>
         </div>
@@ -346,18 +348,18 @@ function saveSettings() {
         <div class="breadcrumb">
           <button
             class="mobile-menu icon-button"
-            aria-label="Open menu"
+            :aria-label="copy(&quot;Open menu&quot;)"
             @click="menuOpen = true"
           >
             <Menu :size="21" /></button
           ><button
             class="desktop-collapse icon-button"
-            aria-label="Toggle compact navigation"
+            :aria-label="copy(&quot;Toggle compact navigation&quot;)"
             @click="compact = !compact"
           >
             <Menu :size="19" /></button
-          ><span>{{ page === "Help" ? t("preferences") : pageGroups[page] || "Store" }}</span
-          ><ChevronRight :size="13" /><strong>{{ page === "Help" ? t("help") : page }}</strong>
+          ><span>{{ page === "Help" ? t("preferences") : copy(pageGroups[page] || "Store") }}</span
+          ><ChevronRight :size="13" /><strong>{{ page === "Help" ? t("help") : copy(page) }}</strong>
         </div>
         <div class="topbar-tools">
           <label class="locale-switch" :aria-label="t('language')">
@@ -370,7 +372,7 @@ function saveSettings() {
           </label>
           <button
             class="global-search command-trigger"
-            aria-label="Search store"
+            :aria-label="copy(&quot;Search store&quot;)"
             @click="commandOpen = true"
           >
             <Search :size="16" /><span>{{ t('search') }}</span
@@ -378,7 +380,7 @@ function saveSettings() {
           </button>
           <button
             class="icon-button mobile-search"
-            aria-label="Search store"
+            :aria-label="copy(&quot;Search store&quot;)"
             @click="commandOpen = true"
           >
             <Search :size="19" />
@@ -386,7 +388,7 @@ function saveSettings() {
           <button
             class="icon-button"
             :aria-label="
-              dark ? 'Switch to light theme' : 'Switch to dark theme'
+              copy(dark ? 'Switch to light theme' : 'Switch to dark theme')
             "
             @click="dark = !dark"
           >
@@ -395,7 +397,7 @@ function saveSettings() {
           <div class="popover-anchor">
             <button
               class="icon-button notification-button"
-              aria-label="Store notifications"
+              :aria-label="copy(&quot;Store notifications&quot;)"
               :aria-expanded="notifications"
               @click="
                 notifications = !notifications;
@@ -407,17 +409,17 @@ function saveSettings() {
               ></i>
             </button>
             <div v-if="notifications" class="popover commerce-notifications">
-              <strong>Your store needs a little attention</strong
+              <strong>{{ copy("Your store needs a little attention") }}</strong
               ><button @click="navigate('Fulfillment')">
                 <Truck :size="18" /><span
-                  >{{ unfulfilled.length }} orders to fulfill<small
-                    >Review the packing queue</small
+                  >{{ unfulfilled.length }} {{ copy("orders to fulfill") }}<small
+                    >{{ copy("Review the packing queue") }}</small
                   ></span
                 ><ChevronRight :size="14" /></button
               ><button @click="navigate('Inventory')">
                 <Package :size="18" /><span
-                  >{{ lowStock.length }} products running low<small
-                    >Review inventory levels</small
+                  >{{ lowStock.length }} {{ copy("products running low") }}<small
+                    >{{ copy("Review inventory levels") }}</small
                   ></span
                 ><ChevronRight :size="14" />
               </button>
@@ -430,7 +432,7 @@ function saveSettings() {
             <button
               ref="profileTrigger"
               class="profile"
-              aria-label="Store account"
+              :aria-label="copy(&quot;Store account&quot;)"
               :aria-expanded="profileOpen"
               aria-controls="store-account-navigation"
               @keydown.down.prevent="openProfileFromKeyboard"
@@ -441,22 +443,22 @@ function saveSettings() {
             >
               <span class="avatar profile-avatar" aria-hidden="true">JW</span
               ><span class="profile-copy"
-                ><strong>James Wilson</strong><small>Store owner</small></span
+                ><strong>James Wilson</strong><small>{{ copy("Store owner") }}</small></span
               ><ChevronDown :size="14" aria-hidden="true" />
             </button>
             <Transition name="account-popover">
               <nav v-if="profileOpen" id="store-account-navigation"
-                class="popover profile-popover" aria-label="Store account navigation">
+                class="popover profile-popover" :aria-label="copy(&quot;Store account navigation&quot;)">
                 <div class="profile-popover-user">
                   <span class="avatar profile-avatar" aria-hidden="true">JW</span>
-                  <div><strong>James Wilson</strong><small>Store owner</small></div>
+                  <div><strong>James Wilson</strong><small>{{ copy("Store owner") }}</small></div>
                 </div>
                 <div class="profile-popover-links">
                   <button :aria-current="page === 'Settings' ? 'page' : undefined" @click="navigate('Settings')">
-                    <Settings2 :size="17" aria-hidden="true" /><span>Store settings</span><ChevronRight :size="14" aria-hidden="true" />
+                    <Settings2 :size="17" aria-hidden="true" /><span>{{ copy("Store settings") }}</span><ChevronRight :size="14" aria-hidden="true" />
                   </button>
                   <button :aria-current="page === 'Appearance' ? 'page' : undefined" @click="navigate('Appearance')">
-                    <Palette :size="17" aria-hidden="true" /><span>Appearance</span><ChevronRight :size="14" aria-hidden="true" />
+                    <Palette :size="17" aria-hidden="true" /><span>{{ copy("Appearance") }}</span><ChevronRight :size="14" aria-hidden="true" />
                   </button>
                   <button :aria-current="page === 'Help' ? 'page' : undefined" @click="navigate('Help')">
                     <CircleHelp :size="17" aria-hidden="true" /><span>{{ t("help") }}</span><ChevronRight :size="14" aria-hidden="true" />
@@ -475,27 +477,27 @@ function saveSettings() {
           <div>
             <div class="eyebrow">
               {{ savedName.toUpperCase() }} /
-              {{ page === "Overview" ? "ECOMMERCE" : page === "Help" ? t("help").toUpperCase() : page.toUpperCase()
+              {{ (page === "Overview" ? copy("ECOMMERCE") : page === "Help" ? t("help") : copy(page)).toUpperCase()
               }}<span class="demo-badge">{{ t("demoStore") }}</span>
             </div>
             <h1>
-              {{ page === "Overview" ? "Dashboard" : page === "Help" ? t("help") : page
+              {{ page === "Overview" ? copy("Dashboard") : page === "Help" ? t("help") : copy(page)
               }}<span
                 v-if="page === 'Overview'"
                 class="commerce-heading-dot"
               ></span>
             </h1>
-            <p>{{ page === "Help" ? t("helpDescription") : descriptions[page] }}</p>
+            <p>{{ page === "Help" ? t("helpDescription") : copy(descriptions[page]) }}</p>
           </div>
           <div class="heading-actions">
             <select
               v-if="['Overview', 'Analytics'].includes(page)"
               v-model="period"
               class="c-select"
-              aria-label="Reporting period"
+              :aria-label="copy(&quot;Reporting period&quot;)"
             >
-              <option value="7">Last 7 days</option>
-              <option value="30">Last 30 days</option></select
+              <option value="7">{{ copy("Last 7 days") }}</option>
+              <option value="30">{{ copy("Last 30 days") }}</option></select
             ><button
               v-if="
                 ['Overview', 'Orders', 'Analytics', 'Fulfillment'].includes(
@@ -505,22 +507,22 @@ function saveSettings() {
               class="button"
               @click="
                 commerce.exportOrders();
-                notify('Orders exported in USD');
+                notify(copy('Orders exported in USD'));
               "
             >
-              <Download :size="15" />Export</button
+              <Download :size="15" />{{ copy("Export") }}</button
             ><button
               v-else-if="['Invoices', 'Payments'].includes(page)"
               class="button"
               @click="viewRef?.exportReport()"
             >
-              <Download :size="15" />Export</button
+              <Download :size="15" />{{ copy("Export") }}</button
             ><button
               v-if="primaryLabel"
               class="button primary"
               @click="primaryAction"
             >
-              <Plus :size="16" />{{ primaryLabel }}
+              <Plus :size="16" />{{ copy(primaryLabel) }}
             </button>
           </div>
         </div>
@@ -618,18 +620,18 @@ function saveSettings() {
         <section v-else-if="page === 'Activity'" class="card c-activity">
           <div class="c-panel-heading">
             <div>
-              <span class="panel-kicker">STORE TIMELINE</span>
-              <h2>Every little update, together.</h2>
+              <span class="panel-kicker">{{ copy("STORE TIMELINE") }}</span>
+              <h2>{{ copy("Every little update, together.") }}</h2>
             </div>
-            <span class="c-badge">{{ state.activity.length }} updates</span>
+            <span class="c-badge">{{ state.activity.length }} {{ copy("updates") }}</span>
           </div>
           <article v-for="entry in state.activity" :key="entry.id">
             <span class="c-activity-icon"><Check :size="16" /></span>
             <div>
-              <h3>{{ entry.title }}</h3>
-              <p>{{ entry.detail }}</p>
+              <h3>{{ copy(entry.title) }}</h3>
+              <p>{{ copy(entry.detail).split(" · ").map((part) => copy(part)).join(" · ") }}</p>
             </div>
-            <time :datetime="entry.date">{{ dateLabel(entry.date) }}</time>
+            <time :datetime="entry.date">{{ dateLabel(entry.date, locale) }}</time>
           </article>
         </section>
         <HelpCenterView v-else @navigate="navigate" />
@@ -637,7 +639,7 @@ function saveSettings() {
           <span
             >© 2026 HLQuery <span class="c-footer-divider">/</span>
             {{ savedName }}</span
-          ><span>Sample data · USD · {{ dateLabel(demoDate) }}</span
+          ><span>{{ copy("Sample data · USD ·") }} {{ dateLabel(demoDate, locale) }}</span
           ><button @click="navigate('Help')">
             {{ t("help") }} <ArrowUpRight :size="12" />
           </button>
@@ -664,9 +666,9 @@ function saveSettings() {
       }}<template #actions
         ><v-btn
           variant="text"
-          aria-label="Dismiss notification"
+          :aria-label="copy(&quot;Dismiss notification&quot;)"
           @click="toast = ''"
-          >Close</v-btn
+          >{{ copy("Close") }}</v-btn
         ></template
       ></v-snackbar
     >

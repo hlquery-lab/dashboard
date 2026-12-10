@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed } from "vue";
 import {
   Settings2,
@@ -39,14 +41,14 @@ const completion = computed(() =>
 </script>
 
 <template>
-  <section class="preferences-layout" aria-label="Store settings">
+  <section class="preferences-layout" :aria-label="copy(&quot;Store settings&quot;)">
     <div class="preferences-main">
       <div class="preferences-banner">
         <span class="preferences-banner-icon"><Settings2 :size="24" /></span>
         <div>
-          <span class="panel-kicker">YOUR SPACE, YOUR RULES</span>
-          <h2>A store that fits you.</h2>
-          <p>Fine-tune the details. Find your flow.</p>
+          <span class="panel-kicker">{{ copy("YOUR SPACE, YOUR RULES") }}</span>
+          <h2>{{ copy("A store that fits you.") }}</h2>
+          <p>{{ copy("Fine-tune the details. Find your flow.") }}</p>
         </div>
         <Sparkles :size="32" class="preferences-sparkle" aria-hidden="true" />
       </div>
@@ -54,13 +56,13 @@ const completion = computed(() =>
         <header class="preferences-section-title">
           <span class="preferences-icon"><Settings2 :size="19" /></span>
           <div>
-            <h2>Store details</h2>
-            <p>A familiar name for your everyday work.</p>
+            <h2>{{ copy("Store details") }}</h2>
+            <p>{{ copy("A familiar name for your everyday work.") }}</p>
           </div>
           <span class="preferences-step">01</span>
         </header>
         <label class="preferences-name"
-          >Store name<input
+          >{{ copy("Store name") }}<input
             :value="name"
             required
             maxlength="40"
@@ -68,16 +70,16 @@ const completion = computed(() =>
             @input="emit('update:name', $event.target.value)"
         /></label>
         <div class="preferences-save">
-          <span><Check :size="14" /> Stored in this browser</span
-          ><button class="button primary" type="submit">Save changes</button>
+          <span><Check :size="14" /> {{ copy("Stored in this browser") }}</span
+          ><button class="button primary" type="submit">{{ copy("Save changes") }}</button>
         </div>
       </form>
       <article class="card preferences-panel">
         <header class="preferences-section-title">
           <span class="preferences-icon"><SlidersHorizontal :size="19" /></span>
           <div>
-            <h2>Layout &amp; comfort</h2>
-            <p>A little more space, a little more focus.</p>
+            <h2>{{ copy("Layout & comfort") }}</h2>
+            <p>{{ copy("A little more space, a little more focus.") }}</p>
           </div>
           <span class="preferences-step">02</span>
         </header>
@@ -114,12 +116,12 @@ const completion = computed(() =>
           :key="control.id"
         >
           <div class="preferences-slider-title">
-            <label :for="control.id">{{ control.label }}</label
+            <label :for="control.id">{{ copy(control.label) }}</label
             ><output :for="control.id"
               >{{ control.value }}<small>{{ control.unit }}</small></output
             >
           </div>
-          <p>{{ control.detail }}</p>
+          <p>{{ copy(control.detail) }}</p>
           <input
             :id="control.id"
             type="range"
@@ -133,19 +135,19 @@ const completion = computed(() =>
             @input="emit(control.event, Number($event.target.value))"
           />
           <div class="preferences-range-labels">
-            <span>{{ control.start }}</span
-            ><span>{{ control.end }}</span>
+            <span>{{ copy(control.start) }}</span
+            ><span>{{ copy(control.end) }}</span>
           </div>
         </div>
         <div class="preferences-toggle">
           <span class="preferences-toggle-icon"><Rows3 :size="19" /></span>
           <div>
-            <h3>Compact tables</h3>
-            <p>More rows, less scrolling.</p>
+            <h3>{{ copy("Compact tables") }}</h3>
+            <p>{{ copy("More rows, less scrolling.") }}</p>
           </div>
           <v-switch
             :model-value="dense"
-            aria-label="Compact tables"
+            :aria-label="copy(&quot;Compact tables&quot;)"
             color="primary"
             hide-details
             inset
@@ -155,12 +157,12 @@ const completion = computed(() =>
         <div class="preferences-toggle">
           <span class="preferences-toggle-icon"><PanelLeft :size="19" /></span>
           <div>
-            <h3>Compact navigation</h3>
-            <p>Give your content more room.</p>
+            <h3>{{ copy("Compact navigation") }}</h3>
+            <p>{{ copy("Give your content more room.") }}</p>
           </div>
           <v-switch
             :model-value="compact"
-            aria-label="Compact navigation"
+            :aria-label="copy(&quot;Compact navigation&quot;)"
             color="primary"
             hide-details
             inset
@@ -168,7 +170,7 @@ const completion = computed(() =>
           />
         </div>
         <p class="preferences-footnote">
-          Layout changes apply instantly and stay in this browser.
+          {{ copy("Layout changes apply instantly and stay in this browser.") }}
         </p>
       </article>
     </div>
@@ -177,8 +179,8 @@ const completion = computed(() =>
         <div class="preferences-section-title">
           <span class="preferences-icon"><Sun :size="19" /></span>
           <div>
-            <h2>Set the mood</h2>
-            <p>Your favorite way to work.</p>
+            <h2>{{ copy("Set the mood") }}</h2>
+            <p>{{ copy("Your favorite way to work.") }}</p>
           </div>
         </div>
         <div class="preferences-theme-options">
@@ -210,34 +212,33 @@ const completion = computed(() =>
           </button>
         </div>
         <button class="preferences-link" @click="emit('appearance')">
-          Explore appearance <ArrowUpRight :size="15" />
+          {{ copy("Explore appearance") }} <ArrowUpRight :size="15" />
         </button>
       </article>
       <article class="card preferences-panel preferences-snapshot">
-        <span class="panel-kicker">STORE SNAPSHOT</span>
-        <h2>Small steps. Real progress.</h2>
-        <p>Your store activity at a glance.</p>
+        <span class="panel-kicker">{{ copy("STORE SNAPSHOT") }}</span>
+        <h2>{{ copy("Small steps. Real progress.") }}</h2>
+        <p>{{ copy("Your store activity at a glance.") }}</p>
         <div class="preferences-stats">
           <div>
             <strong>{{ orderCount }}</strong
-            ><span>Total orders</span>
+            ><span>{{ copy("Total orders") }}</span>
           </div>
           <div>
             <strong>{{ deliveredCount }}</strong
-            ><span>Delivered</span>
+            ><span>{{ copy("Delivered") }}</span>
           </div>
         </div>
         <div class="preferences-meter-label">
-          <span>Orders delivered</span><strong>{{ completion }}%</strong>
+          <span>{{ copy("Orders delivered") }}</span><strong>{{ completion }}%</strong>
         </div>
-        <progress :value="completion" max="100" aria-label="Orders delivered">
+        <progress :value="completion" max="100" :aria-label="copy(&quot;Orders delivered&quot;)">
           {{ completion }}%
         </progress>
         <div class="preferences-tip">
           <Sparkles :size="18" />
           <p>
-            Make room for your next great idea. Every delivered order is a step
-            forward.
+            {{ copy("Make room for your next great idea. Every delivered order is a step forward.") }}
           </p>
         </div>
       </article>

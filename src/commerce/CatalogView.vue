@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref } from "vue";
 import {
   Search,
@@ -125,28 +127,26 @@ defineExpose({ create });
     <article>
       <span class="c-summary-icon"><Package :size="20" /></span>
       <div>
-        <span>Products</span><strong>{{ state.products.length }}</strong>
+        <span>{{ copy("Products") }}</span><strong>{{ state.products.length }}</strong>
       </div>
       <small
-        >{{ state.products.filter((p) => p.status === "Active").length }} active
-        listings</small
+        >{{ state.products.filter((p) => p.status === "Active").length }} {{ copy("active listings") }}</small
       >
     </article>
     <article>
       <span class="c-summary-icon green"><Boxes :size="20" /></span>
       <div>
-        <span>Units in stock</span><strong>{{ totalUnits }}</strong>
+        <span>{{ copy("Units in stock") }}</span><strong>{{ totalUnits }}</strong>
       </div>
-      <small>Across your catalog</small>
+      <small>{{ copy("Across your catalog") }}</small>
     </article>
     <article>
       <span class="c-summary-icon amber"><AlertTriangle :size="20" /></span>
       <div>
-        <span>Low stock</span><strong>{{ low }}</strong>
+        <span>{{ copy("Low stock") }}</span><strong>{{ low }}</strong>
       </div>
       <small
-        >{{ state.products.filter((p) => p.stock === 0).length }} out of
-        stock</small
+        >{{ state.products.filter((p) => p.stock === 0).length }} {{ copy("out of stock") }}</small
       >
     </article>
   </section>
@@ -156,52 +156,52 @@ defineExpose({ create });
         ><Search :size="16" /><input
           v-model="query"
           type="search"
-          aria-label="Search products"
-          placeholder="Search products or SKU…" /></label
+          :aria-label="copy(&quot;Search products&quot;)"
+          :placeholder="copy(&quot;Search products or SKU…&quot;)" /></label
       ><select
         v-model="category"
         class="c-select"
-        aria-label="Product category"
+        :aria-label="copy(&quot;Product category&quot;)"
       >
-        <option>All categories</option>
+        <option value="All categories">{{ copy("All categories") }}</option>
         <option v-for="c in categories" :key="c">{{ c }}</option></select
       ><select
         v-if="inventory"
         v-model="stockFilter"
         class="c-select"
-        aria-label="Stock level"
+        :aria-label="copy(&quot;Stock level&quot;)"
       >
-        <option>All stock</option>
-        <option>Low stock</option>
-        <option>Out of stock</option>
-        <option>In stock</option></select
+        <option value="All stock">{{ copy("All stock") }}</option>
+        <option value="Low stock">{{ copy("Low stock") }}</option>
+        <option value="Out of stock">{{ copy("Out of stock") }}</option>
+        <option value="In stock">{{ copy("In stock") }}</option></select
       ><select
         v-else
         v-model="status"
         class="c-select"
-        aria-label="Product status"
+        :aria-label="copy(&quot;Product status&quot;)"
       >
-        <option>All statuses</option>
-        <option>Active</option>
-        <option>Draft</option>
-        <option>Archived</option></select
+        <option value="All statuses">{{ copy("All statuses") }}</option>
+        <option value="Active">{{ copy("Active") }}</option>
+        <option value="Draft">{{ copy("Draft") }}</option>
+        <option value="Archived">{{ copy("Archived") }}</option></select
       ><button
         class="c-icon-button"
-        aria-label="Export products"
+        :aria-label="copy(&quot;Export products&quot;)"
         @click="exportProducts"
       >
         <Download :size="17" />
       </button>
       <div v-if="!inventory" class="c-view-switch">
         <button
-          aria-label="Grid view"
+          :aria-label="copy(&quot;Grid view&quot;)"
           :aria-pressed="grid"
           :class="{ active: grid }"
           @click="grid = true"
         >
           <LayoutGrid :size="16" /></button
         ><button
-          aria-label="List view"
+          :aria-label="copy(&quot;List view&quot;)"
           :aria-pressed="!grid"
           :class="{ active: !grid }"
           @click="grid = false"
@@ -214,18 +214,18 @@ defineExpose({ create });
       <article v-for="p in filtered" :key="p.id" class="c-product-card">
         <button
           class="c-product-visual"
-          :aria-label="`Edit ${p.name}`"
+          :aria-label="`${copy('Edit')} ${p.name}`"
           @click="edit(p)"
         >
           <span class="c-status" :class="p.status.toLowerCase()">{{
-            p.status
+            copy(p.status)
           }}</span
           ><ProductArt :product="p" /><span class="c-product-edit"
             ><Pencil :size="14"
           /></span>
         </button>
         <div class="c-product-info">
-          <span class="c-product-category">{{ p.category }}</span
+          <span class="c-product-category">{{ copy(p.category) }}</span
           ><button class="c-product-name" @click="edit(p)">{{ p.name }}</button
           ><span class="c-product-sku">{{ p.sku }}</span>
           <div class="c-product-bottom">
@@ -247,7 +247,7 @@ defineExpose({ create });
       <table class="c-table">
         <thead>
           <tr>
-            <th>Product</th>
+            <th>{{ copy("Product") }}</th>
             <th>SKU</th>
             <th>{{ inventory ? "Stock level" : "Status" }}</th>
             <th class="c-number">
@@ -256,7 +256,7 @@ defineExpose({ create });
             <th class="c-number">
               {{ inventory ? "Cost (USD)" : "Units sold" }}
             </th>
-            <th>Action</th>
+            <th>{{ copy("Action") }}</th>
           </tr>
         </thead>
         <tbody>
@@ -265,7 +265,7 @@ defineExpose({ create });
               <button class="c-product-cell" @click="edit(p)">
                 <ProductArt :product="p" /><span
                   ><strong>{{ p.name }}</strong
-                  ><small>{{ p.category }}</small></span
+                  ><small>{{ copy(p.category) }}</small></span
                 >
               </button>
             </td>
@@ -303,17 +303,17 @@ defineExpose({ create });
               <button
                 v-if="inventory"
                 class="c-text-button"
-                :aria-label="`Restock ${p.name}`"
+                :aria-label="`${copy('Restock')} ${p.name}`"
                 @click="openRestock(p)"
               >
-                <Plus :size="14" />Restock</button
+                <Plus :size="14" />{{ copy("Restock") }}</button
               ><button
                 v-else
                 class="c-text-button"
-                :aria-label="`Edit ${p.name}`"
+                :aria-label="`${copy('Edit')} ${p.name}`"
                 @click="edit(p)"
               >
-                <Pencil :size="14" />Edit
+                <Pencil :size="14" />{{ copy("Edit") }}
               </button>
             </td>
           </tr>
@@ -322,32 +322,32 @@ defineExpose({ create });
     </div>
     <div v-if="!filtered.length" class="c-empty">
       <Package :size="28" />
-      <h3>No products found</h3>
-      <p>Try another search or add your first product.</p>
-      <button class="button primary" @click="create">Add product</button>
+      <h3>{{ copy("No products found") }}</h3>
+      <p>{{ copy("Try another search or add your first product.") }}</p>
+      <button class="button primary" @click="create">{{ copy("Add product") }}</button>
     </div>
     <div class="c-catalog-footer">
-      <span>{{ filtered.length }} products</span
+      <span>{{ filtered.length }} {{ copy("products") }}</span
       ><span>{{
-        inventory
+        copy(inventory
           ? "Stock is reserved when an order is created."
-          : "All prices in USD. Draft and archived products cannot be ordered."
+          : "All prices in USD. Draft and archived products cannot be ordered.")
       }}</span>
     </div>
   </section>
-  <v-dialog v-model="editing" max-width="720" aria-label="Product editor"
+  <v-dialog v-model="editing" max-width="720" :aria-label="copy(&quot;Product editor&quot;)"
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
           <div>
-            <span class="panel-kicker">YOUR PRODUCT CATALOG</span>
-            <h2>{{ form.id ? "Edit product" : "Add product" }}</h2>
-            <p>The details behind a customer favorite.</p>
+            <span class="panel-kicker">{{ copy("YOUR PRODUCT CATALOG") }}</span>
+            <h2>{{ copy(form.id ? "Edit product" : "Add product") }}</h2>
+            <p>{{ copy("The details behind a customer favorite.") }}</p>
           </div>
           <button
             type="button"
             class="c-icon-button"
-            aria-label="Close product editor"
+            :aria-label="copy(&quot;Close product editor&quot;)"
             @click="editing = false"
           >
             <X :size="20" />
@@ -358,7 +358,7 @@ defineExpose({ create });
             <ProductArt :product="form" />
             <div>
               <label class="c-field"
-                >Product name<input v-model="form.name" required maxlength="80"
+                >{{ copy("Product name") }}<input v-model="form.name" required maxlength="80"
               /></label>
               <div class="c-form-grid">
                 <label class="c-field"
@@ -367,7 +367,7 @@ defineExpose({ create });
                     required
                     maxlength="32" /></label
                 ><label class="c-field"
-                  >Category<select v-model="form.category">
+                  >{{ copy("Category") }}<select v-model="form.category">
                     <option v-for="c in categories" :key="c">{{ c }}</option>
                   </select></label
                 >
@@ -375,7 +375,7 @@ defineExpose({ create });
             </div>
           </div>
           <label class="c-field"
-            >Description<textarea
+            >{{ copy("Description") }}<textarea
               v-model="form.description"
               rows="2"
               maxlength="500"
@@ -383,7 +383,7 @@ defineExpose({ create });
           </label>
           <div class="c-form-grid c-three-columns">
             <label class="c-field"
-              >Price (USD)<input
+              >{{ copy("Price (USD)") }}<input
                 v-model.number="form.price"
                 type="number"
                 min="0.01"
@@ -391,7 +391,7 @@ defineExpose({ create });
                 step="0.01"
                 required /></label
             ><label class="c-field"
-              >Cost (USD)<input
+              >{{ copy("Cost (USD)") }}<input
                 v-model.number="form.cost"
                 type="number"
                 min="0"
@@ -399,7 +399,7 @@ defineExpose({ create });
                 step="0.01"
                 required /></label
             ><label class="c-field"
-              >Stock quantity<input
+              >{{ copy("Stock quantity") }}<input
                 v-model.number="form.stock"
                 type="number"
                 min="0"
@@ -410,13 +410,13 @@ defineExpose({ create });
           </div>
           <div class="c-form-grid">
             <label class="c-field"
-              >Publication status<select v-model="form.status">
-                <option>Active</option>
-                <option>Draft</option>
-                <option>Archived</option>
+              >{{ copy("Publication status") }}<select v-model="form.status">
+                <option value="Active">{{ copy("Active") }}</option>
+                <option value="Draft">{{ copy("Draft") }}</option>
+                <option value="Archived">{{ copy("Archived") }}</option>
               </select></label
             ><label class="c-field"
-              >Product illustration<select v-model="form.art">
+              >{{ copy("Product illustration") }}<select v-model="form.art">
                 <option
                   v-for="art in [
                     'bag',
@@ -437,18 +437,17 @@ defineExpose({ create });
             >
           </div>
           <label class="c-field c-color-field"
-            >Product color<input v-model="form.color" type="color"
+            >{{ copy("Product color") }}<input v-model="form.color" type="color"
           /></label>
           <p class="c-demo-note">
-            Illustrations represent demo products. Publishing makes a stocked
-            product available for new orders.
+            {{ copy("Illustrations represent demo products. Publishing makes a stocked product available for new orders.") }}
           </p>
-          <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-dialog-footer">
           <button type="button" class="button" @click="editing = false">
-            Cancel</button
-          ><button type="submit" class="button primary">Save product</button>
+            {{ copy("Cancel") }}</button
+          ><button type="submit" class="button primary">{{ copy("Save product") }}</button>
         </footer>
       </form></v-card
     ></v-dialog
@@ -456,19 +455,19 @@ defineExpose({ create });
   <v-dialog
     :model-value="!!restockProduct"
     max-width="440"
-    aria-label="Restock product"
+    :aria-label="copy(&quot;Restock product&quot;)"
     @update:model-value="!$event && (restockProduct = null)"
     ><v-card v-if="restockProduct" class="c-dialog"
       ><form @submit.prevent="saveStock">
         <header class="c-dialog-heading">
           <div>
-            <span class="panel-kicker">INVENTORY</span>
-            <h2>Restock product</h2>
+            <span class="panel-kicker">{{ copy("INVENTORY") }}</span>
+            <h2>{{ copy("Restock product") }}</h2>
           </div>
           <button
             type="button"
             class="c-icon-button"
-            aria-label="Close restock"
+            :aria-label="copy(&quot;Close restock&quot;)"
             @click="restockProduct = null"
           >
             <X :size="20" />
@@ -479,12 +478,12 @@ defineExpose({ create });
             <ProductArt :product="restockProduct" /><span
               ><strong>{{ restockProduct.name }}</strong
               ><small
-                >{{ restockProduct.stock }} units currently available</small
+                >{{ restockProduct.stock }} {{ copy("units currently available") }}</small
               ></span
             >
           </div>
           <label class="c-field"
-            >Units to add<input
+            >{{ copy("Units to add") }}<input
               v-model.number="quantity"
               type="number"
               min="1"
@@ -493,8 +492,8 @@ defineExpose({ create });
               required
           /></label>
           <p class="c-empty-note">
-            New stock level:
-            {{ restockProduct.stock + Number(quantity || 0) }} units
+            {{ copy("New stock level:") }}
+            {{ restockProduct.stock + Number(quantity || 0) }} {{ copy("units") }}
           </p>
           <p v-if="stockError" class="c-form-error" role="alert">
             {{ stockError }}
@@ -502,8 +501,8 @@ defineExpose({ create });
         </div>
         <footer class="c-dialog-footer">
           <button type="button" class="button" @click="restockProduct = null">
-            Cancel</button
-          ><button type="submit" class="button primary">Add stock</button>
+            {{ copy("Cancel") }}</button
+          ><button type="submit" class="button primary">{{ copy("Add stock") }}</button>
         </footer>
       </form></v-card
     ></v-dialog

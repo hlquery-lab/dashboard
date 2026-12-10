@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref, watch } from "vue";
 import { ShieldCheck, Plus, X, Users, Check, Search } from "lucide-vue-next";
 import { modules, actions, makePermissions } from "./store.js";
@@ -135,12 +137,12 @@ function savePermissions() {
     <section class="card members-section-banner">
       <span class="members-avatar large"><ShieldCheck :size="30" /></span>
       <div>
-        <span class="panel-kicker">ACCESS WITH PURPOSE</span>
-        <h2>The right role for every person.</h2>
-        <p>Build clear responsibilities with reusable workspace roles.</p>
+        <span class="panel-kicker">{{ copy("ACCESS WITH PURPOSE") }}</span>
+        <h2>{{ copy("The right role for every person.") }}</h2>
+        <p>{{ copy("Build clear responsibilities with reusable workspace roles.") }}</p>
       </div>
       <button class="button primary" @click="openEditor()">
-        <Plus :size="16" />Create role
+        <Plus :size="16" />{{ copy("Create role") }}
       </button>
     </section>
     <div class="members-role-grid">
@@ -151,14 +153,14 @@ function savePermissions() {
       >
         <div class="members-role-heading">
           <span class="members-avatar"><ShieldCheck :size="22" /></span
-          ><span class="members-tag">{{ assigned(role) }} members</span>
+          ><span class="members-tag">{{ assigned(role) }} {{ copy("members") }}</span>
         </div>
-        <h2>{{ role.name }}</h2>
+        <h2>{{ copy(role.name) }}</h2>
         <p>{{ role.description || "A custom role for your workspace." }}</p>
         <strong class="members-role-count"
           >{{ count(role) }}
           <span
-            >of {{ modules.length * actions.length }} permissions</span
+            >{{ copy("of") }} {{ modules.length * actions.length }} {{ copy("permissions") }}</span
           ></strong
         >
         <ul class="members-role-summary">
@@ -167,7 +169,7 @@ function savePermissions() {
               v-else
               class="members-muted"
               >—</span
-            >{{ module
+            >{{ copy(module)
             }}<small
               >{{
                 Object.values(role.permissions[module]).filter(Boolean).length
@@ -190,20 +192,20 @@ function savePermissions() {
             :aria-label="`Edit role ${role.name}`"
             @click="openEditor(role)"
           >
-            Edit role
+            {{ copy("Edit role") }}
           </button>
         </div>
         <p
           v-if="role.id === 'owner'"
           class="members-muted members-role-footnote"
         >
-          Protected role · Full workspace access
+          {{ copy("Protected role · Full workspace access") }}
         </p>
         <p
           v-else-if="role.id === 'viewer'"
           class="members-muted members-role-footnote"
         >
-          Default role for new members
+          {{ copy("Default role for new members") }}
         </p>
         <button
           v-else
@@ -225,20 +227,19 @@ function savePermissions() {
   <section v-else class="card">
     <header class="c-panel-heading">
       <div>
-        <span class="panel-kicker">CONTROL THE DETAILS</span>
-        <h2>Role permissions</h2>
+        <span class="panel-kicker">{{ copy("CONTROL THE DETAILS") }}</span>
+        <h2>{{ copy("Role permissions") }}</h2>
         <p>
-          Both layouts edit the same permissions. Save changes to apply them to
-          demo records.
+          {{ copy("Both layouts edit the same permissions. Save changes to apply them to demo records.") }}
         </p>
       </div>
       <label class="c-field members-role-picker"
-        >Select role<select
+        >{{ copy("Select role") }}<select
           v-model="selectedId"
-          aria-label="Select permission role"
+          :aria-label="copy(&quot;Select permission role&quot;)"
         >
           <option v-for="role in state.roles" :key="role.id" :value="role.id">
-            {{ role.name }}
+            {{ copy(role.name) }}
           </option>
         </select></label
       >
@@ -252,52 +253,52 @@ function savePermissions() {
         </div>
       </div>
       <span class="members-tag"
-        ><Users :size="14" />{{ assigned(selectedRole) }} members</span
+        ><Users :size="14" />{{ assigned(selectedRole) }} {{ copy("members") }}</span
       >
     </div>
     <div class="c-table-toolbar">
       <label class="c-search"
         ><Search :size="16" /><input
           v-model="query"
-          aria-label="Search permission modules"
+          :aria-label="copy(&quot;Search permission modules&quot;)"
           type="search"
-          placeholder="Find a module…"
+          :placeholder="copy(&quot;Find a module…&quot;)"
       /></label>
-      <nav class="members-layout-links" aria-label="Permission layout">
+      <nav class="members-layout-links" :aria-label="copy(&quot;Permission layout&quot;)">
         <a
           :href="pathForPage('Permissions - Toggler')"
           :aria-current="page === 'Permissions - Toggler' ? 'page' : undefined"
           @click="emit('navigate', 'Permissions - Toggler', $event)"
-          >Switches</a
+          >{{ copy("Switches") }}</a
         ><a
           :href="pathForPage('Permissions - Check')"
           :aria-current="page === 'Permissions - Check' ? 'page' : undefined"
           @click="emit('navigate', 'Permissions - Check', $event)"
-          >Checkboxes</a
+          >{{ copy("Checkboxes") }}</a
         >
       </nav>
     </div>
     <p v-if="selectedRole.id === 'owner'" class="members-import-warning">
-      The Owner role always has full access and cannot be changed.
+      {{ copy("The Owner role always has full access and cannot be changed.") }}
     </p>
     <div class="c-table-scroll">
       <table class="c-table members-permission-table">
         <thead>
           <tr>
-            <th>Workspace module</th>
-            <th v-for="action in actions" :key="action">{{ action }}</th>
-            <th>All permissions</th>
+            <th>{{ copy("Workspace module") }}</th>
+            <th v-for="action in actions" :key="action">{{ copy(action) }}</th>
+            <th>{{ copy("All permissions") }}</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="module in visibleModules" :key="module">
             <td>
-              <strong>{{ module }}</strong
+              <strong>{{ copy(module) }}</strong
               ><small
                 >{{
                   Object.values(draft[module]).filter(Boolean).length
                 }}
-                permissions enabled</small
+                {{ copy("permissions enabled") }}</small
               >
             </td>
             <td v-for="action in actions" :key="action">
@@ -341,12 +342,12 @@ function savePermissions() {
     </div>
     <div v-if="!visibleModules.length" class="c-empty">
       <Search :size="28" />
-      <h3>No modules found</h3>
-      <p>Try another module name.</p>
+      <h3>{{ copy("No modules found") }}</h3>
+      <p>{{ copy("Try another module name.") }}</p>
     </div>
     <footer class="members-permission-footer">
       <p>
-        Creating, updating, or deleting records also requires View permission.
+        {{ copy("Creating, updating, or deleting records also requires View permission.") }}
       </p>
       <div class="members-button-row">
         <button
@@ -354,18 +355,18 @@ function savePermissions() {
           :disabled="selectedRole.id === 'owner'"
           @click="draft = clone(selectedRole.permissions)"
         >
-          Reset changes</button
+          {{ copy("Reset changes") }}</button
         ><button
           class="button primary"
           :disabled="selectedRole.id === 'owner'"
           @click="savePermissions"
         >
-          Save permissions
+          {{ copy("Save permissions") }}
         </button>
       </div>
     </footer>
   </section>
-  <v-dialog v-model="editing" max-width="520" aria-label="Role editor"
+  <v-dialog v-model="editing" max-width="520" :aria-label="copy(&quot;Role editor&quot;)"
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
@@ -373,7 +374,7 @@ function savePermissions() {
           <button
             type="button"
             class="c-icon-button"
-            aria-label="Close role editor"
+            :aria-label="copy(&quot;Close role editor&quot;)"
             @click="editing = false"
           >
             <X :size="20" />
@@ -381,31 +382,31 @@ function savePermissions() {
         </header>
         <div class="c-dialog-content">
           <label class="c-field"
-            >Role name<input
+            >{{ copy("Role name") }}<input
               v-model="form.name"
               required
               maxlength="60"
-              placeholder="e.g. Content editor" /></label
+              :placeholder="copy(&quot;e.g. Content editor&quot;)" /></label
           ><label class="c-field"
-            >Role description<textarea
+            >{{ copy("Role description") }}<textarea
               v-model="form.description"
               maxlength="200"
               rows="3"
             ></textarea></label
           ><label v-if="!editingId" class="c-field"
-            >Starting permissions<select v-model="form.preset">
-              <option>Read only</option>
-              <option>No access</option>
+            >{{ copy("Starting permissions") }}<select v-model="form.preset">
+              <option value="Read only">{{ copy("Read only") }}</option>
+              <option value="No access">{{ copy("No access") }}</option>
             </select></label
           >
           <p class="c-demo-note">
-            Fine-tune access in Permissions after saving this role.
+            {{ copy("Fine-tune access in Permissions after saving this role.") }}
           </p>
-          <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-dialog-footer">
           <button type="button" class="button" @click="editing = false">
-            Cancel</button
+            {{ copy("Cancel") }}</button
           ><button type="submit" class="button primary">
             {{ editingId ? "Save role" : "Create role" }}
           </button>
@@ -416,23 +417,23 @@ function savePermissions() {
   <v-dialog
     :model-value="!!removing"
     max-width="460"
-    aria-label="Delete role"
+    :aria-label="copy(&quot;Delete role&quot;)"
     @update:model-value="
       (value) => {
         if (!value) removing = null;
       }
     "
     ><v-card v-if="removing" class="c-dialog"
-      ><header class="c-dialog-heading"><h2>Delete unused role?</h2></header>
+      ><header class="c-dialog-heading"><h2>{{ copy("Delete unused role?") }}</h2></header>
       <div class="c-dialog-content">
         <p>
-          Delete <strong>{{ removing.name }}</strong
-          >? This role has no assigned members.
+          {{ copy("Delete") }} <strong>{{ removing.name }}</strong
+          >{{ copy("? This role has no assigned members.") }}
         </p>
       </div>
       <footer class="c-dialog-footer">
-        <button class="button" @click="removing = null">Cancel</button
-        ><button class="button primary" @click="remove">Delete role</button>
+        <button class="button" @click="removing = null">{{ copy("Cancel") }}</button
+        ><button class="button primary" @click="remove">{{ copy("Delete role") }}</button>
       </footer></v-card
     ></v-dialog
   >

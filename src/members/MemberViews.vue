@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref, watch } from "vue";
 import {
   Users,
@@ -202,77 +204,76 @@ const tone = (member) =>
       ><span class="members-art-icon"><UserPlus :size="48" /></span
       ><span class="members-art-badge"><Check :size="20" /></span>
     </div>
-    <span class="panel-kicker">MAKE ROOM FOR GREAT PEOPLE</span>
-    <h2>Good things happen together.</h2>
+    <span class="panel-kicker">{{ copy("MAKE ROOM FOR GREAT PEOPLE") }}</span>
+    <h2>{{ copy("Good things happen together.") }}</h2>
     <p>
-      Invite a teammate, choose their role, and give them a place in your
-      workspace.
+      {{ copy("Invite a teammate, choose their role, and give them a place in your workspace.") }}
     </p>
     <div class="members-button-row">
       <button class="button primary" @click="openEditor()">
-        <UserPlus :size="16" />Invite member</button
+        <UserPlus :size="16" />{{ copy("Invite member") }}</button
       ><a
         class="button"
         :href="pathForPage('Import Members')"
         @click="emit('navigate', 'Import Members', $event)"
-        ><Upload :size="16" />Import from CSV</a
+        ><Upload :size="16" />{{ copy("Import from CSV") }}</a
       >
     </div>
     <div class="members-feature-grid">
       <div>
         <Mail :size="21" />
-        <h3>A simple invitation</h3>
-        <p>Save a demo invitation with an email and a name.</p>
+        <h3>{{ copy("A simple invitation") }}</h3>
+        <p>{{ copy("Save a demo invitation with an email and a name.") }}</p>
       </div>
       <div>
         <ShieldCheck :size="21" />
-        <h3>The right access</h3>
-        <p>Assign a role that fits their responsibilities.</p>
+        <h3>{{ copy("The right access") }}</h3>
+        <p>{{ copy("Assign a role that fits their responsibilities.") }}</p>
       </div>
       <div>
         <Users :size="21" />
-        <h3>Find their team</h3>
-        <p>Keep people connected to the work they share.</p>
+        <h3>{{ copy("Find their team") }}</h3>
+        <p>{{ copy("Keep people connected to the work they share.") }}</p>
       </div>
     </div>
     <a
       class="c-text-button"
       :href="pathForPage('Team Members')"
       @click="emit('navigate', 'Team Members', $event)"
-      >View {{ state.members.length }} workspace members</a
+      >{{ copy("View") }} {{ state.members.length }} {{ copy("workspace members") }}</a
     >
   </section>
   <template v-else>
     <div class="members-stats">
       <article class="card">
         <Users :size="21" /><strong>{{ state.members.length }}</strong
-        ><span>Workspace members</span>
+        ><span>{{ copy("Workspace members") }}</span>
       </article>
       <article class="card">
         <Check :size="21" /><strong>{{
           state.members.filter((member) => member.status === "Active").length
         }}</strong
-        ><span>Active members</span>
+        ><span>{{ copy("Active members") }}</span>
       </article>
       <article class="card">
         <Mail :size="21" /><strong>{{
           state.members.filter((member) => member.status === "Invited").length
         }}</strong
-        ><span>Pending invitations</span>
+        ><span>{{ copy("Pending invitations") }}</span>
       </article>
     </div>
     <section class="card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">YOUR PEOPLE, ALL HERE</span>
-          <h2>Team members</h2>
-          <p>Manage demo invitations, roles, and team assignments.</p>
+          <span class="panel-kicker">{{ copy("YOUR PEOPLE, ALL HERE") }}</span>
+          <h2>{{ copy("Team members") }}</h2>
+          <p>{{ copy("Manage demo invitations, roles, and team assignments.") }}</p>
         </div>
         <div class="members-button-row">
           <button class="button" @click="download">
-            <Download :size="15" />Export CSV</button
+            <Download :size="15" />{{ copy("Export CSV") }}</button
           ><button class="button primary" @click="openEditor()">
-            <UserPlus :size="15" />Invite member
+            <UserPlus :size="15" />{{ copy("Invite member") }}
           </button>
         </div>
       </header>
@@ -280,45 +281,45 @@ const tone = (member) =>
         <label class="c-search"
           ><Search :size="16" /><input
             v-model="query"
-            aria-label="Search members"
+            :aria-label="copy(&quot;Search members&quot;)"
             type="search"
-            placeholder="Search by name or email…" /></label
+            :placeholder="copy(&quot;Search by name or email…&quot;)" /></label
         ><select
           v-model="status"
           class="c-select"
-          aria-label="Filter member status"
+          :aria-label="copy(&quot;Filter member status&quot;)"
         >
-          <option>All statuses</option>
-          <option>Active</option>
-          <option>Invited</option>
-          <option>Suspended</option></select
+          <option value="All statuses">{{ copy("All statuses") }}</option>
+          <option value="Active">{{ copy("Active") }}</option>
+          <option value="Invited">{{ copy("Invited") }}</option>
+          <option value="Suspended">{{ copy("Suspended") }}</option></select
         ><select
           v-model="roleFilter"
           class="c-select"
-          aria-label="Filter member role"
+          :aria-label="copy(&quot;Filter member role&quot;)"
         >
-          <option value="">All roles</option>
+          <option value="">{{ copy("All roles") }}</option>
           <option v-for="role in state.roles" :key="role.id" :value="role.id">
-            {{ role.name }}
+            {{ copy(role.name) }}
           </option></select
         ><select
           v-model="teamFilter"
           class="c-select"
-          aria-label="Filter member team"
+          :aria-label="copy(&quot;Filter member team&quot;)"
         >
-          <option value="">All teams</option>
+          <option value="">{{ copy("All teams") }}</option>
           <option v-for="team in state.teams" :key="team.id" :value="team.id">
-            {{ team.name }}
+            {{ copy(team.name) }}
           </option>
         </select>
       </div>
       <div class="members-view-bar">
-        <span>{{ filtered.length }} members</span>
-        <nav aria-label="Member layout">
+        <span>{{ filtered.length }} {{ copy("members") }}</span>
+        <nav :aria-label="copy(&quot;Member layout&quot;)">
           <a
             :href="pathForPage('Team Members')"
             :aria-current="page === 'Team Members' ? 'page' : undefined"
-            aria-label="Members grid view"
+            :aria-label="copy(&quot;Members grid view&quot;)"
             @click="emit('navigate', 'Team Members', $event)"
             ><LayoutGrid :size="17" /></a
           ><a
@@ -326,7 +327,7 @@ const tone = (member) =>
             :aria-current="
               page === 'Team Members (DataTables)' ? 'page' : undefined
             "
-            aria-label="Members table view"
+            :aria-label="copy(&quot;Members table view&quot;)"
             @click="emit('navigate', 'Team Members (DataTables)', $event)"
             ><List :size="17"
           /></a>
@@ -341,10 +342,10 @@ const tone = (member) =>
           <span class="members-avatar large">{{ initials(member.name) }}</span>
           <h3>{{ member.name }}</h3>
           <p>{{ member.email }}</p>
-          <span class="members-tag">{{ roleName(member.roleId) }}</span>
+          <span class="members-tag">{{ copy(roleName(member.roleId)) }}</span>
           <p>{{ teamName(member.teamId) }}</p>
           <span class="c-status" :class="tone(member)">{{
-            member.status
+            copy(member.status)
           }}</span>
           <div class="members-card-actions" v-if="member.roleId !== 'owner'">
             <button
@@ -352,17 +353,17 @@ const tone = (member) =>
               :aria-label="`Edit member ${member.name}`"
               @click="openEditor(member)"
             >
-              Edit member</button
+              {{ copy("Edit member") }}</button
             ><button
               class="c-text-button members-danger"
               :aria-label="`Remove member ${member.name}`"
               @click="removing = member"
             >
-              Remove
+              {{ copy("Remove") }}
             </button>
           </div>
           <div v-else class="members-card-actions members-muted">
-            <ShieldCheck :size="15" />Workspace owner
+            <ShieldCheck :size="15" />{{ copy("Workspace owner") }}
           </div>
         </article>
       </div>
@@ -380,7 +381,7 @@ const tone = (member) =>
                 "
               >
                 <button class="members-sort" @click="sortBy('name')">
-                  Member {{ sort === "name" ? (descending ? "↓" : "↑") : "" }}
+                  {{ copy("Member") }} {{ sort === "name" ? (descending ? "↓" : "↑") : "" }}
                 </button>
               </th>
               <th
@@ -393,11 +394,11 @@ const tone = (member) =>
                 "
               >
                 <button class="members-sort" @click="sortBy('role')">
-                  Role {{ sort === "role" ? (descending ? "↓" : "↑") : "" }}
+                  {{ copy("Role") }} {{ sort === "role" ? (descending ? "↓" : "↑") : "" }}
                 </button>
               </th>
-              <th>Team</th>
-              <th>Status</th>
+              <th>{{ copy("Team") }}</th>
+              <th>{{ copy("Status") }}</th>
               <th
                 :aria-sort="
                   sort === 'joined'
@@ -408,10 +409,10 @@ const tone = (member) =>
                 "
               >
                 <button class="members-sort" @click="sortBy('joined')">
-                  Joined {{ sort === "joined" ? (descending ? "↓" : "↑") : "" }}
+                  {{ copy("Joined") }} {{ sort === "joined" ? (descending ? "↓" : "↑") : "" }}
                 </button>
               </th>
-              <th>Actions</th>
+              <th>{{ copy("Actions") }}</th>
             </tr>
           </thead>
           <tbody>
@@ -428,12 +429,12 @@ const tone = (member) =>
                 </div>
               </td>
               <td>
-                <span class="members-tag">{{ roleName(member.roleId) }}</span>
+                <span class="members-tag">{{ copy(roleName(member.roleId)) }}</span>
               </td>
               <td>{{ teamName(member.teamId) }}</td>
               <td>
                 <span class="c-status" :class="tone(member)">{{
-                  member.status
+                  copy(member.status)
                 }}</span>
               </td>
               <td>{{ member.joined }}</td>
@@ -447,16 +448,16 @@ const tone = (member) =>
                     :aria-label="`Edit member ${member.name}`"
                     @click="openEditor(member)"
                   >
-                    Edit</button
+                    {{ copy("Edit") }}</button
                   ><button
                     class="c-text-button members-danger"
                     :aria-label="`Remove member ${member.name}`"
                     @click="removing = member"
                   >
-                    Remove
+                    {{ copy("Remove") }}
                   </button>
                 </div>
-                <span v-else class="members-muted">Protected owner</span>
+                <span v-else class="members-muted">{{ copy("Protected owner") }}</span>
               </td>
             </tr>
           </tbody>
@@ -464,43 +465,43 @@ const tone = (member) =>
       </div>
       <div v-if="!filtered.length" class="c-empty">
         <Users :size="28" />
-        <h3>No members found</h3>
-        <p>Try another name, email, or filter.</p>
+        <h3>{{ copy("No members found") }}</h3>
+        <p>{{ copy("Try another name, email, or filter.") }}</p>
       </div>
       <footer class="members-pagination">
         <label
-          >Show<select
+          >{{ copy("Show") }}<select
             v-model.number="perPage"
             class="c-select"
-            aria-label="Members per page"
+            :aria-label="copy(&quot;Members per page&quot;)"
           >
             <option :value="5">5</option>
             <option :value="10">10</option>
             <option :value="25">25</option></select
-          >per page</label
+          >{{ copy("per page") }}</label
         >
         <div>
           <button
             class="button"
             :disabled="pageNumber === 1"
-            aria-label="Previous members page"
+            :aria-label="copy(&quot;Previous members page&quot;)"
             @click="pageNumber--"
           >
-            Previous</button
+            {{ copy("Previous") }}</button
           ><span>{{ pageNumber }} / {{ pages }}</span
           ><button
             class="button"
             :disabled="pageNumber >= pages"
-            aria-label="Next members page"
+            :aria-label="copy(&quot;Next members page&quot;)"
             @click="pageNumber++"
           >
-            Next
+            {{ copy("Next") }}
           </button>
         </div>
       </footer>
     </section>
   </template>
-  <v-dialog v-model="editing" max-width="560" aria-label="Member editor"
+  <v-dialog v-model="editing" max-width="560" :aria-label="copy(&quot;Member editor&quot;)"
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
@@ -508,7 +509,7 @@ const tone = (member) =>
           <button
             type="button"
             class="c-icon-button"
-            aria-label="Close member editor"
+            :aria-label="copy(&quot;Close member editor&quot;)"
             @click="editing = false"
           >
             <X :size="20" />
@@ -516,12 +517,12 @@ const tone = (member) =>
         </header>
         <div class="c-dialog-content">
           <label class="c-field"
-            >Full name<input
+            >{{ copy("Full name") }}<input
               v-model="form.name"
               required
               maxlength="80" /></label
           ><label class="c-field"
-            >Email address<input
+            >{{ copy("Email address") }}<input
               v-model="form.email"
               required
               type="email"
@@ -529,7 +530,7 @@ const tone = (member) =>
           /></label>
           <div class="c-form-grid">
             <label class="c-field"
-              >Member role<select v-model="form.roleId">
+              >{{ copy("Member role") }}<select v-model="form.roleId">
                 <option
                   v-for="role in state.roles.filter(
                     (role) => role.id !== 'owner',
@@ -537,38 +538,37 @@ const tone = (member) =>
                   :key="role.id"
                   :value="role.id"
                 >
-                  {{ role.name }}
+                  {{ copy(role.name) }}
                 </option>
               </select></label
             ><label class="c-field"
-              >Member team<select v-model="form.teamId">
-                <option value="">No team</option>
+              >{{ copy("Member team") }}<select v-model="form.teamId">
+                <option value="">{{ copy("No team") }}</option>
                 <option
                   v-for="team in state.teams"
                   :key="team.id"
                   :value="team.id"
                 >
-                  {{ team.name }}{{ team.active ? "" : " (archived)" }}
+                  {{ copy(team.name) }}{{ team.active ? "" : " (archived)" }}
                 </option>
               </select></label
             >
           </div>
           <label v-if="editingId" class="c-field"
-            >Member status<select v-model="form.status">
-              <option>Active</option>
-              <option>Invited</option>
-              <option>Suspended</option>
+            >{{ copy("Member status") }}<select v-model="form.status">
+              <option value="Active">{{ copy("Active") }}</option>
+              <option value="Invited">{{ copy("Invited") }}</option>
+              <option value="Suspended">{{ copy("Suspended") }}</option>
             </select></label
           >
           <p class="c-demo-note">
-            Demo only. Invitations and status changes do not send email or
-            change real access.
+            {{ copy("Demo only. Invitations and status changes do not send email or change real access.") }}
           </p>
-          <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-dialog-footer">
           <button class="button" type="button" @click="editing = false">
-            Cancel</button
+            {{ copy("Cancel") }}</button
           ><button class="button primary" type="submit">
             {{ editingId ? "Save member" : "Save invitation" }}
           </button>
@@ -579,23 +579,22 @@ const tone = (member) =>
   <v-dialog
     :model-value="!!removing"
     max-width="460"
-    aria-label="Remove member"
+    :aria-label="copy(&quot;Remove member&quot;)"
     @update:model-value="
       (value) => {
         if (!value) removing = null;
       }
     "
     ><v-card v-if="removing" class="c-dialog"
-      ><header class="c-dialog-heading"><h2>Remove member?</h2></header>
+      ><header class="c-dialog-heading"><h2>{{ copy("Remove member?") }}</h2></header>
       <div class="c-dialog-content">
         <p>
-          Remove <strong>{{ removing.name }}</strong> from the demo workspace
-          and their team?
+          {{ copy("Remove") }} <strong>{{ removing.name }}</strong> {{ copy("from the demo workspace and their team?") }}
         </p>
       </div>
       <footer class="c-dialog-footer">
-        <button class="button" @click="removing = null">Cancel</button
-        ><button class="button primary" @click="remove">Remove member</button>
+        <button class="button" @click="removing = null">{{ copy("Cancel") }}</button
+        ><button class="button primary" @click="remove">{{ copy("Remove member") }}</button>
       </footer></v-card
     ></v-dialog
   >

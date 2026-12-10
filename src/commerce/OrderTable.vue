@@ -1,4 +1,8 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
+const { locale } = useI18n();
 import { useCommerce } from "./store.js";
 import { money } from "../utils/currency.js";
 import { orderTotal, dateLabel, initials } from "./data.js";
@@ -12,13 +16,13 @@ const { customer } = useCommerce();
     <table class="c-table c-orders-table">
       <thead>
         <tr>
-          <th>Order</th>
-          <th>Customer</th>
-          <th>Date</th>
-          <th>Payment</th>
-          <th>Fulfillment</th>
+          <th>{{ copy("Order") }}</th>
+          <th>{{ copy("Customer") }}</th>
+          <th>{{ copy("Date") }}</th>
+          <th>{{ copy("Payment") }}</th>
+          <th>{{ copy("Fulfillment") }}</th>
           <th class="c-number">Total</th>
-          <th><span class="sr-only">Details</span></th>
+          <th><span class="sr-only">{{ copy("Details") }}</span></th>
         </tr>
       </thead>
       <tbody>
@@ -30,7 +34,7 @@ const { customer } = useCommerce();
               >{{
                 order.items.reduce((s, i) => s + i.quantity, 0)
               }}
-              items</small
+              {{ copy("items") }}</small
             >
           </td>
           <td>
@@ -44,22 +48,22 @@ const { customer } = useCommerce();
               >
             </div>
           </td>
-          <td>{{ dateLabel(order.date) }}</td>
+          <td>{{ dateLabel(order.date, locale) }}</td>
           <td>
             <span class="c-status" :class="order.payment.toLowerCase()"
-              ><i></i>{{ order.payment }}</span
+              ><i></i>{{ copy(order.payment) }}</span
             >
           </td>
           <td>
             <span class="c-status" :class="order.status.toLowerCase()">{{
-              order.status
+              copy(order.status)
             }}</span>
           </td>
           <td class="c-number c-amount">{{ money(orderTotal(order)) }}</td>
           <td>
             <button
               class="c-icon-button"
-              :aria-label="`View order ${order.id}`"
+              :aria-label="`${copy('View order')} ${order.id}`"
               @click="$emit('order', order)"
             >
               <ArrowUpRight :size="16" />
@@ -71,7 +75,7 @@ const { customer } = useCommerce();
   </div>
   <div v-if="!orders.length" class="c-empty">
     <ShoppingBag :size="28" />
-    <h3>No orders to show</h3>
-    <p>Try a different search or filter.</p>
+    <h3>{{ copy("No orders to show") }}</h3>
+    <p>{{ copy("Try a different search or filter.") }}</p>
   </div>
 </template>

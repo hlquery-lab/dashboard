@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, ref, watch } from "vue";
 import {
   Search,
@@ -70,7 +72,7 @@ watch(pages, (value) => (page.value = Math.min(page.value, value)));
     >
       <span class="c-summary-icon"><component :is="icon" :size="20" /></span>
       <div>
-        <span>{{ label }}</span
+        <span>{{ copy(label) }}</span
         ><strong>{{
           base.filter((o) => !status || o.status === status).length
         }}</strong>
@@ -78,7 +80,7 @@ watch(pages, (value) => (page.value = Math.min(page.value, value)));
     </article>
   </section>
   <section class="card c-order-list">
-    <div class="c-filter-tabs" aria-label="Filter by fulfillment">
+    <div class="c-filter-tabs" :aria-label="copy(&quot;Filter by fulfillment&quot;)">
       <button
         v-for="status in filters"
         :key="status"
@@ -86,7 +88,7 @@ watch(pages, (value) => (page.value = Math.min(page.value, value)));
         :aria-pressed="filter === status"
         @click="filter = status"
       >
-        {{ status
+        {{ copy(status)
         }}<span>{{
           base.filter((o) => status === "All orders" || o.status === status)
             .length
@@ -98,37 +100,37 @@ watch(pages, (value) => (page.value = Math.min(page.value, value)));
         ><Search :size="16" /><input
           v-model="query"
           type="search"
-          aria-label="Search orders"
-          placeholder="Search orders or customers…" /></label
+          :aria-label="copy(&quot;Search orders&quot;)"
+          :placeholder="copy(&quot;Search orders or customers…&quot;)" /></label
       ><select
         v-if="!fulfillment"
         v-model="payment"
         class="c-select"
-        aria-label="Payment status"
+        :aria-label="copy(&quot;Payment status&quot;)"
       >
-        <option>All payments</option>
-        <option>Paid</option>
-        <option>Pending</option>
-        <option>Refunded</option>
-        <option>Voided</option></select
+        <option value="All payments">{{ copy("All payments") }}</option>
+        <option value="Paid">{{ copy("Paid") }}</option>
+        <option value="Pending">{{ copy("Pending") }}</option>
+        <option value="Refunded">{{ copy("Refunded") }}</option>
+        <option value="Voided">{{ copy("Voided") }}</option></select
       ><button class="button c-export-button" @click="exportOrders(filtered)">
-        <Download :size="15" />Export filtered
+        <Download :size="15" />{{ copy("Export filtered") }}
       </button>
     </div>
     <OrderTable :orders="rows" @order="$emit('order', $event)" />
     <div v-if="!base.length" class="c-empty">
       <h3>
-        {{ fulfillment ? "All caught up!" : "Your first order starts here." }}
+        {{ copy(fulfillment ? "All caught up!" : "Your first order starts here.") }}
       </h3>
       <p>
         {{
-          fulfillment
+          copy(fulfillment
             ? "No paid orders are waiting for fulfillment."
-            : "Create an order to see it here."
+            : "Create an order to see it here.")
         }}
       </p>
       <button class="button primary" @click="$emit('create')">
-        Create order
+        {{ copy("Create order") }}
       </button>
     </div>
     <div class="c-pagination">
@@ -136,19 +138,19 @@ watch(pages, (value) => (page.value = Math.min(page.value, value)));
         >{{ filtered.length ? (page - 1) * 8 + 1 : 0 }}–{{
           Math.min(page * 8, filtered.length)
         }}
-        of {{ filtered.length }} orders</span
+        {{ copy("of") }} {{ filtered.length }} {{ copy("orders") }}</span
       >
       <div>
         <button
           :disabled="page <= 1"
-          aria-label="Previous page"
+          :aria-label="copy(&quot;Previous page&quot;)"
           @click="page--"
         >
           <ChevronLeft :size="16" /></button
         ><span>{{ page }} / {{ pages }}</span
         ><button
           :disabled="page >= pages"
-          aria-label="Next page"
+          :aria-label="copy(&quot;Next page&quot;)"
           @click="page++"
         >
           <ChevronRight :size="16" />

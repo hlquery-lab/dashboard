@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref } from "vue";
 import { useStorage } from "@vueuse/core";
 import { KeyRound, Copy, Eye, EyeOff, Search, ShieldCheck, Webhook, X, Plus, BookOpen, Download } from "lucide-vue-next";
@@ -39,7 +41,7 @@ function submit() {
   editing.value = false;
   emit("notify", "Demo API key created");
 }
-async function copy(key) {
+async function copyToken(key) {
   try {
     await navigator.clipboard.writeText(key.token);
     emit("notify", "Demo API key copied");
@@ -90,61 +92,61 @@ defineExpose({ create });
   <div class="api-page">
     <section class="api-intro card">
       <span class="api-intro-icon"><KeyRound :size="28" /></span>
-      <div><span class="panel-kicker">CONNECTED TO YOUR WORKFLOW</span><h2>A key for every connection.</h2><p>Manage access for your storefront, reports, and integrations.</p></div>
-      <div class="api-active-count"><strong>{{ activeCount }}</strong><span>active demo keys</span></div>
+      <div><span class="panel-kicker">{{ copy("CONNECTED TO YOUR WORKFLOW") }}</span><h2>{{ copy("A key for every connection.") }}</h2><p>{{ copy("Manage access for your storefront, reports, and integrations.") }}</p></div>
+      <div class="api-active-count"><strong>{{ activeCount }}</strong><span>{{ copy("active demo keys") }}</span></div>
     </section>
-    <p class="api-demo-note"><ShieldCheck :size="18" />Demo keys and settings are stored in this browser. They do not grant API access or send webhook events.</p>
+    <p class="api-demo-note"><ShieldCheck :size="18" />{{ copy("Demo keys and settings are stored in this browser. They do not grant API access or send webhook events.") }}</p>
 
-    <section class="card" aria-label="Project API keys">
-      <header class="c-panel-heading"><div><span class="panel-kicker">ACCESS MANAGEMENT</span><h2>Project API keys</h2><p>Keep each integration separate with its own key and permissions.</p></div><button class="button" @click="create"><Plus :size="16" />Create API key</button></header>
+    <section class="card" :aria-label="copy(&quot;Project API keys&quot;)">
+      <header class="c-panel-heading"><div><span class="panel-kicker">{{ copy("ACCESS MANAGEMENT") }}</span><h2>{{ copy("Project API keys") }}</h2><p>{{ copy("Keep each integration separate with its own key and permissions.") }}</p></div><button class="button" @click="create"><Plus :size="16" />{{ copy("Create API key") }}</button></header>
       <div class="c-table-toolbar">
-        <label class="c-search"><Search :size="16" /><input v-model="query" aria-label="Search API keys" type="search" placeholder="Search by key name…" /></label>
-        <select v-model="status" class="c-select" aria-label="Filter API keys"><option>All statuses</option><option>Active</option><option>Paused</option><option>Revoked</option></select>
-        <button class="button api-export-button" type="button" :disabled="!filtered.length" @click="exportCsv"><Download :size="16" />Export CSV</button>
+        <label class="c-search"><Search :size="16" /><input v-model="query" :aria-label="copy(&quot;Search API keys&quot;)" type="search" :placeholder="copy(&quot;Search by key name…&quot;)" /></label>
+        <select v-model="status" class="c-select" :aria-label="copy(&quot;Filter API keys&quot;)"><option value="All statuses">{{ copy("All statuses") }}</option><option value="Active">{{ copy("Active") }}</option><option value="Paused">{{ copy("Paused") }}</option><option value="Revoked">{{ copy("Revoked") }}</option></select>
+        <button class="button api-export-button" type="button" :disabled="!filtered.length" @click="exportCsv"><Download :size="16" />{{ copy("Export CSV") }}</button>
       </div>
-      <div class="c-table-scroll"><table class="c-table api-table"><thead><tr><th>Name</th><th>API key</th><th>Permissions</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead>
+      <div class="c-table-scroll"><table class="c-table api-table"><thead><tr><th>{{ copy("Name") }}</th><th>{{ copy("API key") }}</th><th>{{ copy("Permissions") }}</th><th>{{ copy("Created") }}</th><th>{{ copy("Status") }}</th><th>{{ copy("Actions") }}</th></tr></thead>
         <tbody><tr v-for="key in filtered" :key="key.id">
           <td><strong>{{ key.name }}</strong></td>
-          <td><div class="api-token"><code>{{ revealed.includes(key.id) && !key.revoked ? key.token : masked(key) }}</code><template v-if="!key.revoked"><button class="c-icon-button" :aria-label="`${revealed.includes(key.id) ? 'Hide' : 'Reveal'} key ${key.name}`" @click="revealed.includes(key.id) ? revealed = revealed.filter((id) => id !== key.id) : revealed.push(key.id)"><component :is="revealed.includes(key.id) ? EyeOff : Eye" :size="16" /></button><button class="c-icon-button" :aria-label="`Copy key ${key.name}`" @click="copy(key)"><Copy :size="16" /></button></template></div></td>
-          <td>{{ key.permission }}</td><td>{{ key.created }}</td>
-          <td><span class="c-status" :class="key.revoked ? 'refunded' : key.active ? 'paid' : 'draft'">{{ keyStatus(key) }}</span></td>
-          <td><div v-if="!key.revoked" class="api-row-actions"><button class="c-text-button" :aria-label="`${key.active ? 'Pause' : 'Activate'} ${key.name}`" @click="toggle(key)">{{ key.active ? 'Pause' : 'Activate' }}</button><button class="c-text-button api-danger" :aria-label="`Revoke ${key.name}`" @click="revoking = key">Revoke</button></div><span v-else class="api-muted">Access removed</span></td>
+          <td><div class="api-token"><code>{{ revealed.includes(key.id) && !key.revoked ? key.token : masked(key) }}</code><template v-if="!key.revoked"><button class="c-icon-button" :aria-label="`${revealed.includes(key.id) ? 'Hide' : 'Reveal'} key ${key.name}`" @click="revealed.includes(key.id) ? revealed = revealed.filter((id) => id !== key.id) : revealed.push(key.id)"><component :is="revealed.includes(key.id) ? EyeOff : Eye" :size="16" /></button><button class="c-icon-button" :aria-label="`Copy key ${key.name}`" @click="copyToken(key)"><Copy :size="16" /></button></template></div></td>
+          <td>{{ copy(key.permission) }}</td><td>{{ key.created }}</td>
+          <td><span class="c-status" :class="key.revoked ? 'refunded' : key.active ? 'paid' : 'draft'">{{ copy(keyStatus(key)) }}</span></td>
+          <td><div v-if="!key.revoked" class="api-row-actions"><button class="c-text-button" :aria-label="`${key.active ? 'Pause' : 'Activate'} ${key.name}`" @click="toggle(key)">{{ copy(key.active ? 'Pause' : 'Activate') }}</button><button class="c-text-button api-danger" :aria-label="`Revoke ${key.name}`" @click="revoking = key">{{ copy("Revoke") }}</button></div><span v-else class="api-muted">{{ copy("Access removed") }}</span></td>
         </tr></tbody>
       </table></div>
-      <div v-if="!filtered.length" class="c-empty"><KeyRound :size="28" /><h3>No API keys found</h3><p>Try another search or create a new demo key.</p></div>
-      <footer class="c-catalog-footer"><span>{{ filtered.length }} keys</span><span>All keys use the demo_hlq_ prefix.</span></footer>
+      <div v-if="!filtered.length" class="c-empty"><KeyRound :size="28" /><h3>{{ copy("No API keys found") }}</h3><p>{{ copy("Try another search or create a new demo key.") }}</p></div>
+      <footer class="c-catalog-footer"><span>{{ filtered.length }} {{ copy("keys") }}</span><span>{{ copy("All keys use the demo_hlq_ prefix.") }}</span></footer>
     </section>
 
     <div class="api-bottom-grid">
       <section class="card">
-        <header class="c-panel-heading"><div><span class="panel-kicker">KEEP YOUR TOOLS IN SYNC</span><h2>Webhooks</h2><p>Prepare event notifications for your integrations.</p></div><Webhook :size="23" /></header>
+        <header class="c-panel-heading"><div><span class="panel-kicker">{{ copy("KEEP YOUR TOOLS IN SYNC") }}</span><h2>Webhooks</h2><p>{{ copy("Prepare event notifications for your integrations.") }}</p></div><Webhook :size="23" /></header>
         <form class="api-webhook-form" @submit.prevent="saveWebhook">
-          <label class="c-field">Webhook name<input v-model="webhook.name" required maxlength="80" placeholder="e.g. Order notifications" /></label>
-          <label class="c-field">Endpoint URL<input v-model="webhook.url" required type="url" pattern="https://.+" title="Use an HTTPS URL" placeholder="https://example.com/webhooks" /></label>
-          <label class="c-field">Event type<select v-model="webhook.event"><option value="order.created">Order created</option><option value="order.paid">Order paid</option><option value="order.fulfilled">Order fulfilled</option><option value="inventory.updated">Inventory updated</option></select></label>
-          <label class="api-checkbox"><input v-model="webhook.enabled" type="checkbox" />Enable webhook configuration</label>
-          <div><button class="button primary" type="submit">Save changes</button></div>
+          <label class="c-field">{{ copy("Webhook name") }}<input v-model="webhook.name" required maxlength="80" :placeholder="copy(&quot;e.g. Order notifications&quot;)" /></label>
+          <label class="c-field">{{ copy("Endpoint URL") }}<input v-model="webhook.url" required type="url" pattern="https://.+" :title="copy(&quot;Use an HTTPS URL&quot;)" placeholder="https://example.com/webhooks" /></label>
+          <label class="c-field">{{ copy("Event type") }}<select v-model="webhook.event"><option value="order.created">{{ copy("Order created") }}</option><option value="order.paid">{{ copy("Order paid") }}</option><option value="order.fulfilled">{{ copy("Order fulfilled") }}</option><option value="inventory.updated">{{ copy("Inventory updated") }}</option></select></label>
+          <label class="api-checkbox"><input v-model="webhook.enabled" type="checkbox" />{{ copy("Enable webhook configuration") }}</label>
+          <div><button class="button primary" type="submit">{{ copy("Save changes") }}</button></div>
         </form>
       </section>
       <section class="card api-guide">
-        <header class="c-panel-heading"><div><span class="panel-kicker">A LITTLE GUIDANCE</span><h2>Working with API keys</h2></div><BookOpen :size="23" /></header>
+        <header class="c-panel-heading"><div><span class="panel-kicker">{{ copy("A LITTLE GUIDANCE") }}</span><h2>{{ copy("Working with API keys") }}</h2></div><BookOpen :size="23" /></header>
         <div class="api-guide-content">
-          <details open><summary>Can I use these keys in my application?</summary><p>These are sample keys for exploring the dashboard. A connected API and server authentication are needed for real integrations.</p></details>
-          <details><summary>Which permission should I choose?</summary><p>Read only represents access to reports and records. Read and write represents access to create or update records. Choose the smallest scope your integration needs.</p></details>
-          <details><summary>What happens when I revoke a key?</summary><p>The demo marks it as revoked and removes its copy and activation controls. Create a new key to replace it.</p></details>
-          <details><summary>Are webhook events delivered?</summary><p>No events are sent in this demo. The form saves your endpoint and selected event in this browser so you can explore the setup.</p></details>
+          <details open><summary>{{ copy("Can I use these keys in my application?") }}</summary><p>{{ copy("These are sample keys for exploring the dashboard. A connected API and server authentication are needed for real integrations.") }}</p></details>
+          <details><summary>{{ copy("Which permission should I choose?") }}</summary><p>{{ copy("Read only represents access to reports and records. Read and write represents access to create or update records. Choose the smallest scope your integration needs.") }}</p></details>
+          <details><summary>{{ copy("What happens when I revoke a key?") }}</summary><p>{{ copy("The demo marks it as revoked and removes its copy and activation controls. Create a new key to replace it.") }}</p></details>
+          <details><summary>{{ copy("Are webhook events delivered?") }}</summary><p>{{ copy("No events are sent in this demo. The form saves your endpoint and selected event in this browser so you can explore the setup.") }}</p></details>
         </div>
       </section>
     </div>
   </div>
 
-  <v-dialog v-model="editing" max-width="520" aria-label="Create API key"><v-card class="c-dialog"><form @submit.prevent="submit">
-    <header class="c-dialog-heading"><div><span class="panel-kicker">NEW CONNECTION</span><h2>Create API key</h2></div><button class="c-icon-button" type="button" aria-label="Close API key editor" @click="editing = false"><X :size="20" /></button></header>
-    <div class="c-dialog-content"><label class="c-field">Key name<input v-model="form.name" required maxlength="80" pattern=".*\S.*" placeholder="e.g. Reporting integration" /></label><label class="c-field">Permissions<select v-model="form.permission"><option>Read only</option><option>Read and write</option></select></label><p class="c-demo-note">This creates a sample key stored in your browser. It does not provide access to a live API.</p></div>
-    <footer class="c-dialog-footer"><button class="button" type="button" @click="editing = false">Cancel</button><button class="button primary" type="submit">Create key</button></footer>
+  <v-dialog v-model="editing" max-width="520" :aria-label="copy(&quot;Create API key&quot;)"><v-card class="c-dialog"><form @submit.prevent="submit">
+    <header class="c-dialog-heading"><div><span class="panel-kicker">{{ copy("NEW CONNECTION") }}</span><h2>{{ copy("Create API key") }}</h2></div><button class="c-icon-button" type="button" :aria-label="copy(&quot;Close API key editor&quot;)" @click="editing = false"><X :size="20" /></button></header>
+    <div class="c-dialog-content"><label class="c-field">{{ copy("Key name") }}<input v-model="form.name" required maxlength="80" pattern=".*\S.*" :placeholder="copy(&quot;e.g. Reporting integration&quot;)" /></label><label class="c-field">{{ copy("Permissions") }}<select v-model="form.permission"><option value="Read only">{{ copy("Read only") }}</option><option value="Read and write">{{ copy("Read and write") }}</option></select></label><p class="c-demo-note">{{ copy("This creates a sample key stored in your browser. It does not provide access to a live API.") }}</p></div>
+    <footer class="c-dialog-footer"><button class="button" type="button" @click="editing = false">{{ copy("Cancel") }}</button><button class="button primary" type="submit">{{ copy("Create key") }}</button></footer>
   </form></v-card></v-dialog>
-  <v-dialog :model-value="!!revoking" max-width="460" aria-label="Revoke API key" @update:model-value="(value) => { if (!value) revoking = null; }"><v-card v-if="revoking" class="c-dialog">
-    <header class="c-dialog-heading"><h2>Revoke API key?</h2></header><div class="c-dialog-content"><p>Revoke <strong>{{ revoking.name }}</strong>? This demo key cannot be reactivated.</p></div><footer class="c-dialog-footer"><button class="button" @click="revoking = null">Cancel</button><button class="button primary" @click="revoke">Revoke key</button></footer>
+  <v-dialog :model-value="!!revoking" max-width="460" :aria-label="copy(&quot;Revoke API key&quot;)" @update:model-value="(value) => { if (!value) revoking = null; }"><v-card v-if="revoking" class="c-dialog">
+    <header class="c-dialog-heading"><h2>{{ copy("Revoke API key?") }}</h2></header><div class="c-dialog-content"><p>{{ copy("Revoke") }} <strong>{{ revoking.name }}</strong>{{ copy("? This demo key cannot be reactivated.") }}</p></div><footer class="c-dialog-footer"><button class="button" @click="revoking = null">{{ copy("Cancel") }}</button><button class="button primary" @click="revoke">{{ copy("Revoke key") }}</button></footer>
   </v-card></v-dialog>
 </template>
 

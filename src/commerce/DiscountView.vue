@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref } from "vue";
 import { TicketPercent, Plus, X, Search, ArrowUpRight } from "lucide-vue-next";
 import { useCommerce } from "./store.js";
@@ -43,16 +45,15 @@ defineExpose({ create });
   <section class="c-discount-banner">
     <span class="c-discount-banner-icon"><TicketPercent :size="30" /></span>
     <div>
-      <span class="panel-kicker">GIVE THEM A REASON TO COME BACK</span>
-      <h2>A good offer goes a long way.</h2>
+      <span class="panel-kicker">{{ copy("GIVE THEM A REASON TO COME BACK") }}</span>
+      <h2>{{ copy("A good offer goes a long way.") }}</h2>
       <p>
-        Create percentage discounts for your customers. Apply an active code
-        when creating an order.
+        {{ copy("Create percentage discounts for your customers. Apply an active code when creating an order.") }}
       </p>
     </div>
     <div>
       <strong>{{ state.discounts.filter((d) => d.active).length }}</strong
-      ><span>active promotions</span>
+      ><span>{{ copy("active promotions") }}</span>
     </div>
   </section>
   <section class="card">
@@ -60,21 +61,21 @@ defineExpose({ create });
       <label class="c-search"
         ><Search :size="16" /><input
           v-model="query"
-          aria-label="Search discounts"
+          :aria-label="copy(&quot;Search discounts&quot;)"
           type="search"
-          placeholder="Search discount codes…" /></label
-      ><span class="c-empty-note">One code per order · USD minimums</span>
+          :placeholder="copy(&quot;Search discount codes…&quot;)" /></label
+      ><span class="c-empty-note">{{ copy("One code per order · USD minimums") }}</span>
     </div>
     <div class="c-table-scroll">
       <table class="c-table">
         <thead>
           <tr>
-            <th>Discount code</th>
-            <th>Offer</th>
-            <th>Minimum order</th>
-            <th>Uses</th>
-            <th>Status</th>
-            <th>Action</th>
+            <th>{{ copy("Discount code") }}</th>
+            <th>{{ copy("Offer") }}</th>
+            <th>{{ copy("Minimum order") }}</th>
+            <th>{{ copy("Uses") }}</th>
+            <th>{{ copy("Status") }}</th>
+            <th>{{ copy("Action") }}</th>
           </tr>
         </thead>
         <tbody>
@@ -84,12 +85,12 @@ defineExpose({ create });
                 ><TicketPercent :size="16" />{{ d.code }}</span
               >
             </td>
-            <td class="c-amount">{{ d.percent }}% off</td>
-            <td>{{ d.minimum ? money(d.minimum) : "No minimum" }}</td>
-            <td>{{ usage(d.code) }} orders</td>
+            <td class="c-amount">{{ d.percent }}{{ copy("% off") }}</td>
+            <td>{{ d.minimum ? money(d.minimum) : copy("No minimum") }}</td>
+            <td>{{ usage(d.code) }} {{ copy("orders") }}</td>
             <td>
               <span class="c-status" :class="d.active ? 'paid' : 'draft'">{{
-                d.active ? "Active" : "Paused"
+                copy(d.active ? "Active" : "Paused")
               }}</span>
             </td>
             <td>
@@ -98,7 +99,7 @@ defineExpose({ create });
                 :aria-label="`${d.active ? 'Pause' : 'Activate'} ${d.code}`"
                 @click="toggle(d)"
               >
-                {{ d.active ? "Pause" : "Activate" }}
+                {{ copy(d.active ? "Pause" : "Activate") }}
               </button>
             </td>
           </tr>
@@ -107,23 +108,23 @@ defineExpose({ create });
     </div>
     <div v-if="!filtered.length" class="c-empty">
       <TicketPercent :size="28" />
-      <h3>No discounts found</h3>
-      <p>Create a new code to give customers a little extra.</p>
-      <button class="button primary" @click="create">Create discount</button>
+      <h3>{{ copy("No discounts found") }}</h3>
+      <p>{{ copy("Create a new code to give customers a little extra.") }}</p>
+      <button class="button primary" @click="create">{{ copy("Create discount") }}</button>
     </div>
   </section>
-  <v-dialog v-model="editing" max-width="520" aria-label="Create discount"
+  <v-dialog v-model="editing" max-width="520" :aria-label="copy(&quot;Create discount&quot;)"
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
           <div>
-            <span class="panel-kicker">A LITTLE SOMETHING EXTRA</span>
-            <h2>Create discount</h2>
+            <span class="panel-kicker">{{ copy("A LITTLE SOMETHING EXTRA") }}</span>
+            <h2>{{ copy("Create discount") }}</h2>
           </div>
           <button
             type="button"
             class="c-icon-button"
-            aria-label="Close discount editor"
+            :aria-label="copy(&quot;Close discount editor&quot;)"
             @click="editing = false"
           >
             <X :size="20" />
@@ -131,17 +132,17 @@ defineExpose({ create });
         </header>
         <div class="c-dialog-content">
           <label class="c-field"
-            >Discount code<input
+            >{{ copy("Discount code") }}<input
               v-model="form.code"
               required
               minlength="3"
               maxlength="24"
               pattern="[A-Za-z0-9_-]{3,24}"
-              placeholder="e.g. HELLO20"
+              :placeholder="copy(&quot;e.g. HELLO20&quot;)"
           /></label>
           <div class="c-form-grid">
             <label class="c-field"
-              >Percentage off<input
+              >{{ copy("Percentage off") }}<input
                 v-model.number="form.percent"
                 required
                 type="number"
@@ -149,7 +150,7 @@ defineExpose({ create });
                 max="100"
                 step="1" /></label
             ><label class="c-field"
-              >Minimum order (USD)<input
+              >{{ copy("Minimum order (USD)") }}<input
                 v-model.number="form.minimum"
                 required
                 type="number"
@@ -160,7 +161,7 @@ defineExpose({ create });
           </div>
           <div class="c-discount-preview">
             <TicketPercent :size="24" /><strong
-              >{{ form.percent || 0 }}% off</strong
+              >{{ form.percent || 0 }}{{ copy("% off") }}</strong
             ><span>{{
               form.minimum
                 ? "on orders from " + money(form.minimum)
@@ -168,15 +169,14 @@ defineExpose({ create });
             }}</span>
           </div>
           <p class="c-demo-note">
-            This code becomes active immediately. It applies to the product
-            subtotal before shipping.
+            {{ copy("This code becomes active immediately. It applies to the product subtotal before shipping.") }}
           </p>
-          <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-dialog-footer">
           <button type="button" class="button" @click="editing = false">
-            Cancel</button
-          ><button type="submit" class="button primary">Create discount</button>
+            {{ copy("Cancel") }}</button
+          ><button type="submit" class="button primary">{{ copy("Create discount") }}</button>
         </footer>
       </form></v-card
     ></v-dialog

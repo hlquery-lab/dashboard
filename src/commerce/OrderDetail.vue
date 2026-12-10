@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, ref, watch } from "vue";
 import {
   X,
@@ -55,18 +57,18 @@ function action(value) {
   <v-dialog
     :model-value="!!order"
     max-width="780"
-    aria-label="Order details"
+    :aria-label="copy(&quot;Order details&quot;)"
     @update:model-value="!$event && emit('close')"
     ><v-card v-if="order" class="c-dialog"
       ><header class="c-dialog-heading">
         <div>
-          <span class="panel-kicker">ORDER DETAILS</span>
+          <span class="panel-kicker">{{ copy("ORDER DETAILS") }}</span>
           <h2>#{{ order.id.replace("ORD-", "") }}</h2>
-          <p>{{ dateLabel(order.date) }} · {{ order.channel }}</p>
+          <p>{{ dateLabel(order.date) }} · {{ copy(order.channel) }}</p>
         </div>
         <button
           class="c-icon-button"
-          aria-label="Close order details"
+          :aria-label="copy(&quot;Close order details&quot;)"
           @click="emit('close')"
         >
           <X :size="20" />
@@ -75,16 +77,16 @@ function action(value) {
       <div class="c-dialog-content">
         <div class="c-detail-status">
           <span class="c-status" :class="order.payment.toLowerCase()"
-            ><i></i>{{ order.payment }}</span
+            ><i></i>{{ copy(order.payment) }}</span
           ><span class="c-status" :class="order.status.toLowerCase()">{{
-            order.status
+            copy(order.status)
           }}</span
-          ><span>All amounts in USD</span>
+          ><span>{{ copy("All amounts in USD") }}</span>
         </div>
         <div
           v-if="order.status !== 'Cancelled'"
           class="c-fulfillment-steps"
-          aria-label="Fulfillment progress"
+          :aria-label="copy(&quot;Fulfillment progress&quot;)"
         >
           <span
             v-for="(step, i) in steps"
@@ -95,7 +97,7 @@ function action(value) {
                 v-if="steps.indexOf(order.status) > i"
                 :size="12"
               /><template v-else>{{ i + 1 }}</template></i
-            >{{ step }}</span
+            >{{ copy(step) }}</span
           >
         </div>
         <div class="c-detail-items">
@@ -110,7 +112,7 @@ function action(value) {
         </div>
         <dl class="c-order-totals">
           <div>
-            <dt>Subtotal</dt>
+            <dt>{{ copy("Subtotal") }}</dt>
             <dd>
               {{
                 money(order.items.reduce((s, l) => s + l.price * l.quantity, 0))
@@ -119,58 +121,56 @@ function action(value) {
           </div>
           <div>
             <dt>
-              Discount
+              {{ copy("Discount") }}
               <small v-if="order.discountCode">{{ order.discountCode }}</small>
             </dt>
             <dd>−{{ money(order.discount) }}</dd>
           </div>
           <div>
-            <dt>Shipping</dt>
-            <dd>{{ order.shipping ? money(order.shipping) : "Free" }}</dd>
+            <dt>{{ copy("Shipping") }}</dt>
+            <dd>{{ order.shipping ? money(order.shipping) : copy("Free") }}</dd>
           </div>
           <div class="c-total-row">
-            <dt>Total (USD)</dt>
+            <dt>{{ copy("Total (USD)") }}</dt>
             <dd>{{ money(orderTotal(order)) }}</dd>
           </div>
         </dl>
         <div class="c-detail-columns">
           <section>
-            <span class="panel-kicker">CUSTOMER</span>
+            <span class="panel-kicker">{{ copy("CUSTOMER") }}</span>
             <h3>{{ person?.name }}</h3>
             <p><Mail :size="14" />{{ person?.email }}</p>
             <p>
               <MapPin :size="14" />{{
                 person?.address ||
                 [person?.city, person?.country].filter(Boolean).join(", ") ||
-                "No address provided"
+                copy("No address provided")
               }}
             </p>
           </section>
           <section>
-            <span class="panel-kicker">ORDER NOTE</span>
-            <p>{{ order.note || "No note added to this order." }}</p>
+            <span class="panel-kicker">{{ copy("ORDER NOTE") }}</span>
+            <p>{{ order.note || copy("No note added to this order.") }}</p>
             <span class="c-demo-note"
-              >Demo order. Payment and shipping actions update this browser
-              only.</span
+              >{{ copy("Demo order. Payment and shipping actions update this browser only.") }}</span
             >
           </section>
         </div>
-        <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+        <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         <div v-if="confirmCancel" class="c-cancel-confirm">
           <p>
-            Cancel this order? Stock will be restored. A paid order will be
-            marked refunded in this demo.
+            {{ copy("Cancel this order? Stock will be restored. A paid order will be marked refunded in this demo.") }}
           </p>
           <button class="button c-danger-button" @click="action('cancel')">
-            Confirm cancellation</button
+            {{ copy("Confirm cancellation") }}</button
           ><button class="button" @click="confirmCancel = false">
-            Keep order
+            {{ copy("Keep order") }}
           </button>
         </div>
       </div>
       <footer class="c-dialog-footer">
         <button class="button" @click="downloadInvoice(order, person)">
-          <Download :size="15" />Invoice</button
+          <Download :size="15" />{{ copy("Invoice") }}</button
         ><button
           v-if="
             ['Unfulfilled', 'Processing'].includes(order.status) &&
@@ -179,15 +179,15 @@ function action(value) {
           class="c-text-button c-danger"
           @click="confirmCancel = true"
         >
-          Cancel order</button
+          {{ copy("Cancel order") }}</button
         ><button
           v-if="nextAction"
           class="button primary"
           @click="action(nextAction[0])"
         >
-          {{ nextAction[1] }}<ArrowRight :size="15" /></button
+          {{ copy(nextAction[1]) }}<ArrowRight :size="15" /></button
         ><button v-else class="button primary" @click="emit('close')">
-          Done
+          {{ copy("Done") }}
         </button>
       </footer></v-card
     ></v-dialog

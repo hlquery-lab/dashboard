@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, reactive, ref } from "vue";
 import {
   Search,
@@ -97,27 +99,27 @@ defineExpose({ create });
     <article>
       <span class="c-summary-icon"><Users :size="20" /></span>
       <div>
-        <span>Total customers</span
+        <span>{{ copy("Total customers") }}</span
         ><strong>{{ state.customers.length }}</strong>
       </div>
-      <small>Your growing community</small>
+      <small>{{ copy("Your growing community") }}</small>
     </article>
     <article>
       <span class="c-summary-icon green"><UserRoundCheck :size="20" /></span>
       <div>
-        <span>Returning customers</span><strong>{{ returning.length }}</strong>
+        <span>{{ copy("Returning customers") }}</span><strong>{{ returning.length }}</strong>
       </div>
-      <small>More than one order</small>
+      <small>{{ copy("More than one order") }}</small>
     </article>
     <article>
       <span class="c-summary-icon amber"><Wallet :size="20" /></span>
       <div>
-        <span>Customer lifetime sales</span
+        <span>{{ copy("Customer lifetime sales") }}</span
         ><strong>{{
           money(state.customers.reduce((s, c) => s + spend(c.id), 0))
         }}</strong>
       </div>
-      <small>Paid orders · USD</small>
+      <small>{{ copy("Paid orders · USD") }}</small>
     </article>
   </section>
   <section class="card">
@@ -126,27 +128,27 @@ defineExpose({ create });
         ><Search :size="16" /><input
           v-model="query"
           type="search"
-          aria-label="Search customers"
-          placeholder="Search customers or email…" /></label
-      ><select v-model="filter" class="c-select" aria-label="Customer segment">
-        <option>All customers</option>
-        <option>Returning</option>
-        <option>First-time</option>
-        <option>No orders</option></select
+          :aria-label="copy(&quot;Search customers&quot;)"
+          :placeholder="copy(&quot;Search customers or email…&quot;)" /></label
+      ><select v-model="filter" class="c-select" :aria-label="copy(&quot;Customer segment&quot;)">
+        <option value="All customers">{{ copy("All customers") }}</option>
+        <option value="Returning">{{ copy("Returning") }}</option>
+        <option value="First-time">{{ copy("First-time") }}</option>
+        <option value="No orders">{{ copy("No orders") }}</option></select
       ><button class="button" @click="download">
-        <Download :size="15" />Export customers
+        <Download :size="15" />{{ copy("Export customers") }}
       </button>
     </div>
     <div class="c-table-scroll">
       <table class="c-table">
         <thead>
           <tr>
-            <th>Customer</th>
-            <th>Location</th>
-            <th>Segment</th>
-            <th class="c-number">Orders</th>
-            <th class="c-number">Total spent (USD)</th>
-            <th><span class="sr-only">Details</span></th>
+            <th>{{ copy("Customer") }}</th>
+            <th>{{ copy("Location") }}</th>
+            <th>{{ copy("Segment") }}</th>
+            <th class="c-number">{{ copy("Orders") }}</th>
+            <th class="c-number">{{ copy("Total spent (USD)") }}</th>
+            <th><span class="sr-only">{{ copy("Details") }}</span></th>
           </tr>
         </thead>
         <tbody>
@@ -168,11 +170,11 @@ defineExpose({ create });
                 class="c-status"
                 :class="orders(c.id).length > 1 ? 'paid' : 'draft'"
                 >{{
-                  orders(c.id).length > 1
+                  copy(orders(c.id).length > 1
                     ? "Returning"
                     : orders(c.id).length === 1
                       ? "First-time"
-                      : "No orders"
+                      : "No orders")
                 }}</span
               >
             </td>
@@ -181,7 +183,7 @@ defineExpose({ create });
             <td>
               <button
                 class="c-icon-button"
-                :aria-label="`View customer ${c.name}`"
+                :aria-label="`${copy('View customer')} ${c.name}`"
                 @click="selected = c"
               >
                 <ArrowUpRight :size="16" />
@@ -193,18 +195,18 @@ defineExpose({ create });
     </div>
     <div v-if="!filtered.length" class="c-empty">
       <Users :size="28" />
-      <h3>No customers found</h3>
-      <p>Try another search or add a customer.</p>
+      <h3>{{ copy("No customers found") }}</h3>
+      <p>{{ copy("Try another search or add a customer.") }}</p>
     </div>
     <div class="c-catalog-footer">
-      <span>{{ filtered.length }} customers</span
-      ><span>Cancelled orders are excluded from customer totals.</span>
+      <span>{{ filtered.length }} {{ copy("customers") }}</span
+      ><span>{{ copy("Cancelled orders are excluded from customer totals.") }}</span>
     </div>
   </section>
   <v-dialog
     :model-value="!!selected"
     max-width="850"
-    aria-label="Customer details"
+    :aria-label="copy(&quot;Customer details&quot;)"
     @update:model-value="!$event && (selected = null)"
     ><v-card v-if="selected" class="c-dialog"
       ><header class="c-dialog-heading">
@@ -213,14 +215,14 @@ defineExpose({ create });
             initials(selected.name)
           }}</span>
           <div>
-            <span class="panel-kicker">CUSTOMER PROFILE</span>
+            <span class="panel-kicker">{{ copy("CUSTOMER PROFILE") }}</span>
             <h2>{{ selected.name }}</h2>
             <p>{{ selected.email }}</p>
           </div>
         </div>
         <button
           class="c-icon-button"
-          aria-label="Close customer details"
+          :aria-label="copy(&quot;Close customer details&quot;)"
           @click="selected = null"
         >
           <X :size="20" />
@@ -229,21 +231,21 @@ defineExpose({ create });
       <div class="c-dialog-content">
         <div class="c-customer-profile">
           <div>
-            <span>Total spent</span
+            <span>{{ copy("Total spent") }}</span
             ><strong>{{ money(spend(selected.id)) }}</strong>
           </div>
           <div>
-            <span>Orders</span><strong>{{ orders(selected.id).length }}</strong>
+            <span>{{ copy("Orders") }}</span><strong>{{ orders(selected.id).length }}</strong>
           </div>
           <div>
-            <span>Location</span
+            <span>{{ copy("Location") }}</span
             ><strong>{{ selected.city || "Not provided" }}</strong>
           </div>
         </div>
         <p class="c-address">
           <MapPin :size="15" />{{ selected.address || "No address provided" }}
         </p>
-        <h3 class="c-section-title">Order history</h3>
+        <h3 class="c-section-title">{{ copy("Order history") }}</h3>
       </div>
       <OrderTable
         :orders="state.orders.filter((o) => o.customerId === selected.id)"
@@ -251,23 +253,23 @@ defineExpose({ create });
       />
       <footer class="c-dialog-footer">
         <button class="button" @click="edit">
-          <Pencil :size="15" />Edit customer</button
-        ><button class="button primary" @click="selected = null">Done</button>
+          <Pencil :size="15" />{{ copy("Edit customer") }}</button
+        ><button class="button primary" @click="selected = null">{{ copy("Done") }}</button>
       </footer></v-card
     ></v-dialog
   >
-  <v-dialog v-model="editing" max-width="600" aria-label="Customer editor"
+  <v-dialog v-model="editing" max-width="600" :aria-label="copy(&quot;Customer editor&quot;)"
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
           <div>
-            <span class="panel-kicker">YOUR CUSTOMER COMMUNITY</span>
-            <h2>{{ form.id ? "Edit customer" : "Add customer" }}</h2>
+            <span class="panel-kicker">{{ copy("YOUR CUSTOMER COMMUNITY") }}</span>
+            <h2>{{ copy(form.id ? "Edit customer" : "Add customer") }}</h2>
           </div>
           <button
             type="button"
             class="c-icon-button"
-            aria-label="Close customer editor"
+            :aria-label="copy(&quot;Close customer editor&quot;)"
             @click="editing = false"
           >
             <X :size="20" />
@@ -275,12 +277,12 @@ defineExpose({ create });
         </header>
         <div class="c-dialog-content">
           <label class="c-field"
-            >Customer name<input
+            >{{ copy("Customer name") }}<input
               v-model="form.name"
               required
               maxlength="80" /></label
           ><label class="c-field"
-            >Email<input
+            >{{ copy("Email") }}<input
               v-model="form.email"
               type="email"
               required
@@ -288,27 +290,27 @@ defineExpose({ create });
           /></label>
           <div class="c-form-grid">
             <label class="c-field"
-              >City<input v-model="form.city" maxlength="80" /></label
+              >{{ copy("City") }}<input v-model="form.city" maxlength="80" /></label
             ><label class="c-field"
-              >Country<input v-model="form.country" maxlength="80"
+              >{{ copy("Country") }}<input v-model="form.country" maxlength="80"
             /></label>
           </div>
           <label class="c-field"
-            >Shipping address<textarea
+            >{{ copy("Shipping address") }}<textarea
               v-model="form.address"
               rows="2"
               maxlength="250"
             ></textarea>
           </label>
           <p class="c-demo-note">
-            Customer details are stored in this browser. No email is sent.
+            {{ copy("Customer details are stored in this browser. No email is sent.") }}
           </p>
-          <p v-if="error" class="c-form-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="c-form-error" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-dialog-footer">
           <button type="button" class="button" @click="editing = false">
-            Cancel</button
-          ><button type="submit" class="button primary">Save customer</button>
+            {{ copy("Cancel") }}</button
+          ><button type="submit" class="button primary">{{ copy("Save customer") }}</button>
         </footer>
       </form></v-card
     ></v-dialog

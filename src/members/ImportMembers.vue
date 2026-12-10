@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, ref } from "vue";
 import {
   Upload,
@@ -111,44 +113,44 @@ function importMembers() {
     <section class="card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">A WARM WELCOME, AT SCALE</span>
-          <h2>Import members</h2>
-          <p>Upload, review, then add your team to the demo workspace.</p>
+          <span class="panel-kicker">{{ copy("A WARM WELCOME, AT SCALE") }}</span>
+          <h2>{{ copy("Import members") }}</h2>
+          <p>{{ copy("Upload, review, then add your team to the demo workspace.") }}</p>
         </div>
         <Upload :size="24" />
       </header>
       <div class="members-form">
         <label class="members-upload"
-          ><FileSpreadsheet :size="36" /><strong>Choose your members CSV</strong
-          ><span>Up to 500 members · Maximum 1 MB</span
+          ><FileSpreadsheet :size="36" /><strong>{{ copy("Choose your members CSV") }}</strong
+          ><span>{{ copy("Up to 500 members · Maximum 1 MB") }}</span
           ><input
             type="file"
             accept=".csv,text/csv"
-            aria-label="Upload members CSV"
+            :aria-label="copy(&quot;Upload members CSV&quot;)"
             :disabled="loading"
             @change="readFile"
         /></label>
-        <p v-if="loading" role="status">Reading CSV…</p>
-        <p v-if="filename" class="members-muted">Selected: {{ filename }}</p>
+        <p v-if="loading" role="status">{{ copy("Reading CSV…") }}</p>
+        <p v-if="filename" class="members-muted">{{ copy("Selected:") }} {{ filename }}</p>
         <p v-if="error" class="c-form-error" role="alert">
-          <AlertCircle :size="16" />{{ error }}
+          <AlertCircle :size="16" />{{ copy(error) }}
         </p>
         <div v-if="imported" class="members-import-success" role="status">
           <Check :size="24" />
           <div>
-            <strong>{{ imported }} members imported</strong>
-            <p>Saved as demo invitations. No email was sent.</p>
+            <strong>{{ imported }} {{ copy("members imported") }}</strong>
+            <p>{{ copy("Saved as demo invitations. No email was sent.") }}</p>
             <a
               class="c-text-button"
               :href="pathForPage('Team Members (DataTables)')"
               @click="emit('navigate', 'Team Members (DataTables)', $event)"
-              >View imported members</a
+              >{{ copy("View imported members") }}</a
             >
           </div>
         </div>
         <div class="members-button-row">
           <button class="button" @click="template">
-            <Download :size="15" />Download CSV template
+            <Download :size="15" />{{ copy("Download CSV template") }}
           </button>
         </div>
       </div>
@@ -156,35 +158,34 @@ function importMembers() {
     <aside class="card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">BEFORE YOU UPLOAD</span>
-          <h2>A simple format</h2>
+          <span class="panel-kicker">{{ copy("BEFORE YOU UPLOAD") }}</span>
+          <h2>{{ copy("A simple format") }}</h2>
         </div>
       </header>
       <div class="members-form">
         <p class="members-muted">
-          Use one row per person with these column headers:
+          {{ copy("Use one row per person with these column headers:") }}
         </p>
         <dl class="members-import-fields">
           <div>
             <dt>name</dt>
-            <dd>Required · Full name, up to 80 characters.</dd>
+            <dd>{{ copy("Required · Full name, up to 80 characters.") }}</dd>
           </div>
           <div>
             <dt>email</dt>
-            <dd>Required · A unique email for each member.</dd>
+            <dd>{{ copy("Required · A unique email for each member.") }}</dd>
           </div>
           <div>
             <dt>role</dt>
-            <dd>Optional · An existing role name. Defaults to Viewer.</dd>
+            <dd>{{ copy("Optional · An existing role name. Defaults to Viewer.") }}</dd>
           </div>
           <div>
             <dt>team</dt>
-            <dd>Optional · An existing team name.</dd>
+            <dd>{{ copy("Optional · An existing team name.") }}</dd>
           </div>
         </dl>
         <p class="members-muted">
-          Duplicate emails, unknown teams, and invalid roles must be corrected
-          before import. The Owner role cannot be imported.
+          {{ copy("Duplicate emails, unknown teams, and invalid roles must be corrected before import. The Owner role cannot be imported.") }}
         </p>
       </div>
     </aside>
@@ -192,31 +193,30 @@ function importMembers() {
   <section v-if="records.length" class="card">
     <header class="c-panel-heading">
       <div>
-        <span class="panel-kicker">CHECK BEFORE ADDING</span>
-        <h2>Import preview</h2>
-        <p>{{ records.length }} rows · {{ invalid }} with errors</p>
+        <span class="panel-kicker">{{ copy("CHECK BEFORE ADDING") }}</span>
+        <h2>{{ copy("Import preview") }}</h2>
+        <p>{{ records.length }} {{ copy("rows ·") }} {{ invalid }} {{ copy("with errors") }}</p>
       </div>
       <button
         class="button primary"
         :disabled="invalid > 0 || loading"
         @click="importMembers"
       >
-        Import {{ records.length }} members
+        {{ copy("Import") }} {{ records.length }} {{ copy("members") }}
       </button>
     </header>
     <p v-if="invalid" class="members-import-warning" role="alert">
-      Correct the highlighted rows in your CSV and upload it again. Nothing has
-      been imported.
+      {{ copy("Correct the highlighted rows in your CSV and upload it again. Nothing has been imported.") }}
     </p>
     <div class="c-table-scroll">
       <table class="c-table">
         <thead>
           <tr>
-            <th>CSV row</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role / team</th>
-            <th>Validation</th>
+            <th>{{ copy("CSV row") }}</th>
+            <th>{{ copy("Name") }}</th>
+            <th>{{ copy("Email") }}</th>
+            <th>{{ copy("Role / team") }}</th>
+            <th>{{ copy("Validation") }}</th>
           </tr>
         </thead>
         <tbody>
@@ -225,12 +225,12 @@ function importMembers() {
             <td>{{ record.name }}</td>
             <td>{{ record.email }}</td>
             <td>
-              {{ record.roleName || "Unknown role"
+              {{ copy(record.roleName || "Unknown role")
               }}<small>{{ record.teamName }}</small>
             </td>
             <td>
               <span v-if="!record.errors.length" class="c-status paid"
-                >Ready</span
+                >{{ copy("Ready") }}</span
               ><span v-else class="members-danger">{{
                 record.errors.join("; ")
               }}</span>

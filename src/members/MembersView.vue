@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed } from "vue";
 import { ShieldCheck } from "lucide-vue-next";
 import { memberPages } from "../data/memberPages.js";
@@ -26,19 +28,18 @@ const active = (tab) =>
 </script>
 <template>
   <div class="members-page">
-    <nav class="members-tabs" aria-label="Members and roles sections">
+    <nav class="members-tabs" :aria-label="copy(&quot;Members and roles sections&quot;)">
       <a
         v-for="[label, tab] in tabs"
         :key="tab"
         :href="pathForPage(label)"
         :aria-current="active(tab) ? 'page' : undefined"
         @click="emit('navigate', label, $event)"
-        >{{ label === "Team Members" ? "Members" : label }}</a
+        >{{ copy(label === "Team Members" ? "Members" : label) }}</a
       >
     </nav>
     <p class="members-demo-note">
-      <ShieldCheck :size="17" />Demo workspace. Changes are saved in this
-      browser; invitations, access rules, and connections are simulated.
+      <ShieldCheck :size="17" />{{ copy("Demo workspace. Changes are saved in this browser; invitations, access rules, and connections are simulated.") }}
     </p>
     <TeamViews
       v-if="family === 'teams'"

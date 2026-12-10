@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { pathForPage } from "../routes.js";
 import { computed, ref } from "vue";
 import { ArrowLeft, Eye, EyeOff, Check, ShieldCheck, Layers, Mail } from "lucide-vue-next";
@@ -17,11 +19,11 @@ const complete = ref(false);
 const reset = ref(false);
 const errors = computed(() => {
   const result = {};
-  if (signup.value && !reset.value && !name.value.trim()) result.name = "Enter your full name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) result.email = "Enter a valid email address.";
+  if (signup.value && !reset.value && !name.value.trim()) result.name = copy("Enter your full name.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) result.email = copy("Enter a valid email address.");
   if (!reset.value) {
-    if (password.value.length < 8) result.password = "Use at least 8 characters.";
-    if (signup.value && confirmation.value !== password.value) result.confirmation = "Your passwords don’t match.";
+    if (password.value.length < 8) result.password = copy("Use at least 8 characters.");
+    if (signup.value && confirmation.value !== password.value) result.confirmation = copy("Your passwords don’t match.");
   }
   return result;
 });
@@ -45,27 +47,27 @@ function toggleReset() {
 </script>
 
 <template>
-  <section class="auth-showcase" aria-label="Authentication demo">
+  <section class="auth-showcase" :aria-label="copy(&quot;Authentication demo&quot;)">
     <div class="auth-preview-bar">
-      <div><a class="auth-back" href="/" @click="emit('navigate', 'Overview', $event)"><ArrowLeft :size="16" />Back to dashboard</a><span class="auth-preview-layout">{{ props.page }}</span></div>
-      <span>Demo only · No account is created</span>
+      <div><a class="auth-back" href="/" @click="emit('navigate', 'Overview', $event)"><ArrowLeft :size="16" />{{ copy("Back to dashboard") }}</a><span class="auth-preview-layout">{{ copy(props.page) }}</span></div>
+      <span>{{ copy("Demo only · No account is created") }}</span>
     </div>
     <div class="auth-stage" :class="{ 'auth-stage-split': split }">
       <aside v-if="split" class="auth-story">
         <div class="auth-brand"><span><Layers :size="20" /></span>HLQuery</div>
         <div class="auth-story-content">
-          <span class="auth-story-kicker">A LITTLE LESS BUSY. A LOT MORE POSSIBLE.</span>
-          <h2>Your next chapter<br />starts here.</h2>
-          <p>Bring your ideas, your people, and your business together. We’ll make room for what’s next.</p>
+          <span class="auth-story-kicker">{{ copy("A LITTLE LESS BUSY. A LOT MORE POSSIBLE.") }}</span>
+          <h2>{{ copy("Your next chapter") }}<br />{{ copy("starts here.") }}</h2>
+          <p>{{ copy("Bring your ideas, your people, and your business together. We’ll make room for what’s next.") }}</p>
           <div class="auth-story-art" aria-hidden="true">
-            <div class="auth-art-top"><span><Layers :size="16" /> Your business, in sync</span><span class="auth-art-live">Live overview</span></div>
-            <div class="auth-art-revenue"><div><small>Total revenue</small><strong>$24,680<span>.00</span></strong></div><span>+18.6%</span></div>
+            <div class="auth-art-top"><span><Layers :size="16" /> {{ copy("Your business, in sync") }}</span><span class="auth-art-live">{{ copy("Live overview") }}</span></div>
+            <div class="auth-art-revenue"><div><small>{{ copy("Total revenue") }}</small><strong>$24,680<span>.00</span></strong></div><span>+18.6%</span></div>
             <div class="auth-art-chart"><i v-for="(height, index) in [28, 42, 35, 57, 46, 67, 56, 78, 65, 89, 82, 100]" :key="index" :style="{ height: height + '%' }"></i></div>
-            <div class="auth-art-bottom"><span>This month</span><span>Growing, together.</span></div>
+            <div class="auth-art-bottom"><span>{{ copy("This month") }}</span><span>{{ copy("Growing, together.") }}</span></div>
           </div>
-          <div class="auth-story-benefits"><span><Check :size="15" /> Thoughtfully designed</span><span><Check :size="15" /> Built around you</span></div>
+          <div class="auth-story-benefits"><span><Check :size="15" /> {{ copy("Thoughtfully designed") }}</span><span><Check :size="15" /> {{ copy("Built around you") }}</span></div>
         </div>
-        <p class="auth-story-footer">Good things start with a simple hello.</p>
+        <p class="auth-story-footer">{{ copy("Good things start with a simple hello.") }}</p>
       </aside>
 
       <div class="auth-form-panel">
@@ -74,55 +76,55 @@ function toggleReset() {
           <template v-if="complete">
             <div class="auth-success" role="status" aria-live="polite">
               <span class="auth-success-icon"><Mail v-if="reset" :size="26" /><Check v-else :size="28" /></span>
-              <span class="auth-form-kicker">PREVIEW COMPLETE</span>
-              <h1>{{ reset ? 'Recovery preview ready.' : signup ? 'A great first step.' : 'Welcome back.' }}</h1>
-              <p>{{ reset ? 'This is how a recovery confirmation would look. No email was sent.' : 'Your form passed validation. This showcase doesn’t create accounts or start a session.' }}</p>
-              <button class="auth-submit" type="button" @click="startAgain">Try the form again</button>
-              <button class="auth-text-button" type="button" @click="emit('navigate', 'Overview')">Explore the dashboard</button>
+              <span class="auth-form-kicker">{{ copy("PREVIEW COMPLETE") }}</span>
+              <h1>{{ reset ? copy('Recovery preview ready.') : signup ? copy('A great first step.') : copy('Welcome back.') }}</h1>
+              <p>{{ reset ? copy('This is how a recovery confirmation would look. No email was sent.') : copy('Your form passed validation. This showcase doesn’t create accounts or start a session.') }}</p>
+              <button class="auth-submit" type="button" @click="startAgain">{{ copy("Try the form again") }}</button>
+              <button class="auth-text-button" type="button" @click="emit('navigate', 'Overview')">{{ copy("Explore the dashboard") }}</button>
             </div>
           </template>
           <template v-else>
-            <span class="auth-form-kicker">{{ reset ? 'LET’S GET YOU BACK IN' : signup ? 'SOMETHING GOOD STARTS HERE' : 'YOUR WORKSPACE IS WAITING' }}</span>
-            <h1>{{ reset ? 'Forgot your password?' : signup ? 'Create your account' : 'Welcome back' }}</h1>
-            <p class="auth-intro">{{ reset ? 'Enter your email to preview the recovery flow.' : signup ? 'A fresh start for your next big idea.' : 'A familiar place. A fresh start to your day.' }}</p>
+            <span class="auth-form-kicker">{{ reset ? copy('LET’S GET YOU BACK IN') : signup ? copy('SOMETHING GOOD STARTS HERE') : copy('YOUR WORKSPACE IS WAITING') }}</span>
+            <h1>{{ reset ? copy('Forgot your password?') : signup ? copy('Create your account') : copy('Welcome back') }}</h1>
+            <p class="auth-intro">{{ reset ? copy('Enter your email to preview the recovery flow.') : signup ? copy('A fresh start for your next big idea.') : copy('A familiar place. A fresh start to your day.') }}</p>
 
             <form novalidate @submit.prevent="submit">
               <div v-if="signup && !reset" class="auth-field">
-                <label for="auth-name">Full name</label>
+                <label for="auth-name">{{ copy("Full name") }}</label>
                 <input id="auth-name" v-model="name" autocomplete="name" placeholder="Alex Morgan" required :aria-invalid="submitted && !!errors.name" :aria-describedby="submitted && errors.name ? 'auth-name-error' : undefined" />
                 <p v-if="submitted && errors.name" id="auth-name-error" class="auth-error" role="alert">{{ errors.name }}</p>
               </div>
               <div class="auth-field">
-                <label for="auth-email">Email address</label>
+                <label for="auth-email">{{ copy("Email address") }}</label>
                 <input id="auth-email" v-model="email" type="email" autocomplete="email" placeholder="you@example.com" required :aria-invalid="submitted && !!errors.email" :aria-describedby="submitted && errors.email ? 'auth-email-error' : undefined" />
                 <p v-if="submitted && errors.email" id="auth-email-error" class="auth-error" role="alert">{{ errors.email }}</p>
               </div>
               <template v-if="!reset">
                 <div class="auth-field">
-                  <div class="auth-label-row"><label for="auth-password">Password</label><button v-if="!signup" type="button" class="auth-text-button" @click="toggleReset">Forgot password?</button></div>
+                  <div class="auth-label-row"><label for="auth-password">{{ copy("Password") }}</label><button v-if="!signup" type="button" class="auth-text-button" @click="toggleReset">{{ copy("Forgot password?") }}</button></div>
                   <div class="auth-password">
-                    <input id="auth-password" v-model="password" :type="showPassword ? 'text' : 'password'" :autocomplete="signup ? 'new-password' : 'current-password'" placeholder="At least 8 characters" minlength="8" required :aria-invalid="submitted && !!errors.password" :aria-describedby="submitted && errors.password ? 'auth-password-error' : undefined" />
-                    <button type="button" :aria-label="showPassword ? 'Hide password' : 'Show password'" :aria-pressed="showPassword" @click="showPassword = !showPassword"><EyeOff v-if="showPassword" :size="18" /><Eye v-else :size="18" /></button>
+                    <input id="auth-password" v-model="password" :type="showPassword ? 'text' : 'password'" :autocomplete="signup ? 'new-password' : 'current-password'" :placeholder="copy(&quot;At least 8 characters&quot;)" minlength="8" required :aria-invalid="submitted && !!errors.password" :aria-describedby="submitted && errors.password ? 'auth-password-error' : undefined" />
+                    <button type="button" :aria-label="showPassword ? copy('Hide password') : copy('Show password')" :aria-pressed="showPassword" @click="showPassword = !showPassword"><EyeOff v-if="showPassword" :size="18" /><Eye v-else :size="18" /></button>
                   </div>
                   <p v-if="submitted && errors.password" id="auth-password-error" class="auth-error" role="alert">{{ errors.password }}</p>
                 </div>
                 <div v-if="signup" class="auth-field">
-                  <label for="auth-confirmation">Confirm password</label>
-                  <input id="auth-confirmation" v-model="confirmation" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Re-enter your password" required :aria-invalid="submitted && !!errors.confirmation" :aria-describedby="submitted && errors.confirmation ? 'auth-confirmation-error' : undefined" />
+                  <label for="auth-confirmation">{{ copy("Confirm password") }}</label>
+                  <input id="auth-confirmation" v-model="confirmation" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" :placeholder="copy(&quot;Re-enter your password&quot;)" required :aria-invalid="submitted && !!errors.confirmation" :aria-describedby="submitted && errors.confirmation ? 'auth-confirmation-error' : undefined" />
                   <p v-if="submitted && errors.confirmation" id="auth-confirmation-error" class="auth-error" role="alert">{{ errors.confirmation }}</p>
                 </div>
               </template>
-              <button class="auth-submit" type="submit">{{ reset ? 'Preview password recovery' : signup ? 'Create account' : 'Sign in' }}</button>
+              <button class="auth-submit" type="submit">{{ reset ? copy('Preview password recovery') : signup ? copy('Create account') : copy('Sign in') }}</button>
             </form>
-            <div class="auth-demo-note"><ShieldCheck :size="16" /><span>Try it with sample details. Nothing is sent or saved.</span></div>
-            <p class="auth-switch" v-if="reset"><button type="button" class="auth-text-button" @click="toggleReset">Back to sign in</button></p>
+            <div class="auth-demo-note"><ShieldCheck :size="16" /><span>{{ copy("Try it with sample details. Nothing is sent or saved.") }}</span></div>
+            <p class="auth-switch" v-if="reset"><button type="button" class="auth-text-button" @click="toggleReset">{{ copy("Back to sign in") }}</button></p>
             <p class="auth-switch" v-else>
-              <span>{{ signup ? 'Already have an account?' : 'New to HLQuery?' }}</span>
-              <a :href="pathForPage(`${signup ? 'Login' : 'Sign up'} ${split ? '02' : '01'}`)" @click="emit('navigate', `${signup ? 'Login' : 'Sign up'} ${split ? '02' : '01'}`, $event)">{{ signup ? 'Sign in' : 'Create a business account' }}</a>
+              <span>{{ signup ? copy('Already have an account?') : copy('New to HLQuery?') }}</span>
+              <a :href="pathForPage(`${signup ? 'Login' : 'Sign up'} ${split ? '02' : '01'}`)" @click="emit('navigate', `${signup ? 'Login' : 'Sign up'} ${split ? '02' : '01'}`, $event)">{{ signup ? copy('Sign in') : copy('Create a business account') }}</a>
             </p>
           </template>
         </div>
-        <span class="auth-panel-footer">Designed with care. Built by HLQuery.</span>
+        <span class="auth-panel-footer">{{ copy("Designed with care. Built by HLQuery.") }}</span>
       </div>
     </div>
   </section>

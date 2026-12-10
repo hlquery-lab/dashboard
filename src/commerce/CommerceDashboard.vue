@@ -1,4 +1,8 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
+const { locale } = useI18n();
 import { computed } from "vue";
 import { useStorage } from "@vueuse/core";
 import {
@@ -88,7 +92,7 @@ const stats = computed(() => [
   },
 ]);
 function change(stat) {
-  if (!stat.old) return "No previous data";
+  if (!stat.old) return copy("No previous data");
   const value = ((stat.now - stat.old) / stat.old) * 100;
   return `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
 }
@@ -99,7 +103,7 @@ const dates = computed(() =>
 );
 const labels = computed(() =>
   dates.value.map((d) =>
-    new Date(d + "T12:00:00").toLocaleDateString("en-US", {
+    new Date(d + "T12:00:00").toLocaleDateString(locale.value, {
       month: "short",
       day: "numeric",
     }),
@@ -107,7 +111,7 @@ const labels = computed(() =>
 );
 const datasets = computed(() => [
   {
-    label: "Sales",
+    label: copy("Sales"),
     data: dates.value.map((d) =>
       sum(current.value.filter((o) => o.date === d)),
     ),
@@ -116,7 +120,7 @@ const datasets = computed(() => [
     fill: true,
   },
   {
-    label: "Previous period",
+    label: copy("Previous period"),
     data: dates.value.map((d) => {
       const prior = new Date(
         new Date(d + "T12:00:00").getTime() - props.period * dayMs,
@@ -163,7 +167,7 @@ const categorySales = computed(() => {
     map.set(p.category, (map.get(p.category) || 0) + p.revenue);
   return [...map].sort((a, b) => b[1] - a[1]);
 });
-const startLabel = computed(() => dateLabel(dates.value[0]));
+const startLabel = computed(() => dateLabel(dates.value[0], locale.value));
 </script>
 <template>
   <div class="c-dashboard-tabs">
@@ -172,32 +176,30 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
         :class="{ active: !analytics }"
         @click="emit('navigate', 'Overview')"
       >
-        Overview</button
+        {{ copy("Overview") }}</button
       ><button
         :class="{ active: analytics }"
         @click="emit('navigate', 'Analytics')"
       >
-        Sales analytics <ArrowUpRight :size="13" />
+        {{ copy("Sales analytics") }} <ArrowUpRight :size="13" />
       </button>
     </div>
     <span
       ><CalendarDays :size="14" />{{ startLabel }} –
-      {{ dateLabel(demoDate) }}</span
+      {{ dateLabel(demoDate, locale) }}</span
     >
   </div>
   <section v-if="!analytics" class="c-store-banner">
     <div>
       <span class="c-banner-kicker"
-        ><span></span> A LITTLE EVERYDAY, A LOT TO LOVE.</span
+        ><span></span> {{ copy("A LITTLE EVERYDAY, A LOT TO LOVE.") }}</span
       >
-      <h2>Good things,<br />on their way.</h2>
+      <h2>{{ copy("Good things,") }}<br />{{ copy("on their way.") }}</h2>
       <p>
-        You have <strong>{{ unfulfilled.length }} paid orders</strong> to get
-        out the door.<br />Let’s give your customers something to look forward
-        to.
+        {{ copy("You have") }} <strong>{{ unfulfilled.length }} {{ copy("paid orders") }}</strong> {{ copy("to get out the door.") }}<br />{{ copy("Let’s give your customers something to look forward to.") }}
       </p>
       <button class="c-banner-button" @click="emit('navigate', 'Fulfillment')">
-        View fulfillment queue <ArrowRight :size="15" />
+        {{ copy("View fulfillment queue") }} <ArrowRight :size="15" />
       </button>
     </div>
     <div class="c-banner-products" aria-hidden="true">
@@ -212,16 +214,16 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
         "
       /><span class="c-banner-sticker"
         ><Truck :size="17" /><span
-          >Carefully packed.<br /><strong>Happily delivered.</strong></span
+          >{{ copy("Carefully packed.") }}<br /><strong>{{ copy("Happily delivered.") }}</strong></span
         ></span
       >
     </div>
-    <span class="c-banner-label">CURATED ESSENTIALS / COLLECTION 2026</span>
+    <span class="c-banner-label">{{ copy("CURATED ESSENTIALS / COLLECTION 2026") }}</span>
   </section>
-  <section class="c-metric-grid" aria-label="Store metrics">
+  <section class="c-metric-grid" :aria-label="copy(&quot;Store metrics&quot;)">
     <article v-for="stat in stats" :key="stat.label" class="card c-metric">
       <div class="c-metric-heading">
-        <span>{{ stat.label }}</span
+        <span>{{ copy(stat.label) }}</span
         ><span class="c-metric-icon" :class="stat.tone"
           ><component :is="stat.icon" :size="17"
         /></span>
@@ -233,37 +235,37 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
             :is="stat.now >= stat.old ? ArrowUpRight : ArrowDownRight"
             :size="13"
           />{{ change(stat) }}</span
-        ><small>{{ stat.old ? "vs. previous period" : stat.detail }}</small>
+        ><small>{{ copy(stat.old ? "vs. previous period" : stat.detail) }}</small>
       </div>
     </article>
   </section>
-  <section v-if="!analytics" class="card c-goal-card" aria-label="Sales goal">
+  <section v-if="!analytics" class="card c-goal-card" :aria-label="copy(&quot;Sales goal&quot;)">
     <div class="c-goal-copy">
-      <span class="panel-kicker">AIM A LITTLE HIGHER</span>
-      <h2>Your sales goal</h2>
-      <p><strong>{{ money(total) }}</strong><span class="c-goal-separator">of</span>{{ money(salesGoal) }} <span class="c-goal-caption">earned in this period</span></p>
+      <span class="panel-kicker">{{ copy("AIM A LITTLE HIGHER") }}</span>
+      <h2>{{ copy("Your sales goal") }}</h2>
+      <p><strong>{{ money(total) }}</strong><span class="c-goal-separator">{{ copy("of") }}</span>{{ money(salesGoal) }} <span class="c-goal-caption">{{ copy("earned in this period") }}</span></p>
     </div>
     <div class="c-goal-progress-wrap">
-      <div class="c-goal-progress" role="progressbar" :aria-valuenow="Math.round(goalProgress)" aria-valuemin="0" aria-valuemax="100" :aria-label="`${Math.round(goalProgress)}% of sales goal`">
+      <div class="c-goal-progress" role="progressbar" :aria-valuenow="Math.round(goalProgress)" aria-valuemin="0" aria-valuemax="100" :aria-label="copy('Sales goal')">
         <i :style="{ width: goalProgress + '%' }"></i>
       </div>
       <span>{{ Math.round(goalProgress) }}<small>%</small></span>
     </div>
-    <label class="c-goal-target">Target <span>$</span><input v-model.number="salesGoal" type="number" min="1" step="500" aria-label="Sales goal target in USD" /></label>
+    <label class="c-goal-target">{{ copy("Target") }} <span>$</span><input v-model.number="salesGoal" type="number" min="1" step="500" :aria-label="copy(&quot;Sales goal target in USD&quot;)" /></label>
   </section>
   <div class="c-dashboard-grid">
     <section class="card c-sales-card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">THE BIG PICTURE</span>
-          <h2>Sales overview</h2>
-          <p>Paid order revenue over the selected period.</p>
+          <span class="panel-kicker">{{ copy("THE BIG PICTURE") }}</span>
+          <h2>{{ copy("Sales overview") }}</h2>
+          <p>{{ copy("Paid order revenue over the selected period.") }}</p>
         </div>
         <span class="c-currency-label">USD</span>
       </header>
       <div class="c-sales-total">
         <strong>{{ money(total) }}</strong
-        ><span>{{ current.length }} paid orders</span>
+        ><span>{{ current.length }} {{ copy("paid orders") }}</span>
       </div>
       <WorkspaceChart
         :labels="labels"
@@ -271,20 +273,20 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
         :dark="dark"
         currency
         :height="260"
-        label="Daily sales and previous period, in USD"
+        :label="copy(&quot;Daily sales and previous period, in USD&quot;)"
       />
     </section>
     <section class="card c-channel-card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">WHERE THEY FIND YOU</span>
-          <h2>Sales by channel</h2>
+          <span class="panel-kicker">{{ copy("WHERE THEY FIND YOU") }}</span>
+          <h2>{{ copy("Sales by channel") }}</h2>
         </div>
         <ShoppingBag :size="18" />
       </header>
       <div class="c-channel-total">
         <strong>{{ money(total) }}</strong
-        ><span>across {{ channels.length }} channels</span>
+        ><span>{{ copy("across") }} {{ channels.length }} {{ copy("channels") }}</span>
       </div>
       <div class="c-channel-bar" aria-hidden="true">
         <span
@@ -305,16 +307,16 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
           class="c-channel-dot"
           :style="{ background: ['#1976d3', '#72afe7', '#c4ddf3'][i % 3] }"
         ></span
-        ><span>{{ name }}</span
+        ><span>{{ copy(name) }}</span
         ><strong>{{ money(value) }}</strong
         ><small>{{ total ? Math.round((value / total) * 100) : 0 }}%</small>
       </div>
       <p v-if="!channels.length" class="c-empty-note">
-        No paid orders in this period.
+        {{ copy("No paid orders in this period.") }}
       </p>
       <div class="c-channel-note">
-        <span>One store. Every opportunity.</span>
-        <p>Channel totals update as new orders are paid.</p>
+        <span>{{ copy("One store. Every opportunity.") }}</span>
+        <p>{{ copy("Channel totals update as new orders are paid.") }}</p>
       </div>
     </section>
   </div>
@@ -322,20 +324,20 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
     <section class="card c-best-sellers">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">CUSTOMER FAVORITES</span>
-          <h2>Best-selling products</h2>
+          <span class="panel-kicker">{{ copy("CUSTOMER FAVORITES") }}</span>
+          <h2>{{ copy("Best-selling products") }}</h2>
         </div>
         <button class="c-text-button" @click="emit('navigate', 'Products')">
-          View products <ArrowUpRight :size="14" />
+          {{ copy("View products") }} <ArrowUpRight :size="14" />
         </button>
       </header>
       <div class="c-table-scroll">
         <table class="c-table">
           <thead>
             <tr>
-              <th>Product</th>
-              <th class="c-number">Sold</th>
-              <th class="c-number">Sales (USD)</th>
+              <th>{{ copy("Product") }}</th>
+              <th class="c-number">{{ copy("Sold") }}</th>
+              <th class="c-number">{{ copy("Sales (USD)") }}</th>
             </tr>
           </thead>
           <tbody>
@@ -347,12 +349,12 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
                 >
                   <ProductArt :product="p" /><span
                     ><strong>{{ p.name }}</strong
-                    ><small>{{ p.category }}</small></span
+                    ><small>{{ copy(p.category) }}</small></span
                   >
                 </button>
               </td>
               <td class="c-number">
-                {{ p.units }} <span class="muted">units</span>
+                {{ p.units }} <span class="muted">{{ copy("units") }}</span>
               </td>
               <td class="c-number c-amount">{{ money(p.revenue) }}</td>
             </tr>
@@ -361,18 +363,18 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
       </div>
       <div v-if="!bestSellers.length" class="c-empty">
         <Package :size="26" />
-        <p>No product sales in this period.</p>
+        <p>{{ copy("No product sales in this period.") }}</p>
       </div>
     </section>
     <section v-if="!analytics" class="card c-stock-card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">A HEADS-UP</span>
-          <h2>Inventory alerts</h2>
+          <span class="panel-kicker">{{ copy("A HEADS-UP") }}</span>
+          <h2>{{ copy("Inventory alerts") }}</h2>
         </div>
         <span class="c-alert-icon"><AlertTriangle :size="18" /></span>
       </header>
-      <p>{{ lowStock.length }} active products could use a top-up.</p>
+      <p>{{ lowStock.length }} {{ copy("active products could use a top-up.") }}</p>
       <div v-for="p in lowStock.slice(0, 4)" :key="p.id" class="c-stock-alert">
         <ProductArt :product="p" />
         <div>
@@ -382,18 +384,18 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
         <span
           class="c-status"
           :class="p.stock === 0 ? 'cancelled' : 'pending'"
-          >{{ p.stock === 0 ? "Out of stock" : p.stock + " left" }}</span
+          >{{ p.stock === 0 ? copy("Out of stock") : p.stock + " " + copy("left") }}</span
         >
       </div>
       <button class="c-stock-button" @click="emit('navigate', 'Inventory')">
-        Manage inventory <ArrowRight :size="14" />
+        {{ copy("Manage inventory") }} <ArrowRight :size="14" />
       </button>
     </section>
     <section v-else class="card c-category-card">
       <header class="c-panel-heading">
         <div>
-          <span class="panel-kicker">THE RIGHT MIX</span>
-          <h2>Sales by category</h2>
+          <span class="panel-kicker">{{ copy("THE RIGHT MIX") }}</span>
+          <h2>{{ copy("Sales by category") }}</h2>
         </div>
       </header>
       <div
@@ -402,30 +404,30 @@ const startLabel = computed(() => dateLabel(dates.value[0]));
         class="c-category-row"
       >
         <div>
-          <span>{{ name }}</span
+          <span>{{ copy(name) }}</span
           ><strong>{{ money(value) }}</strong>
         </div>
         <div class="c-progress">
           <i :style="{ width: (total ? (value / total) * 100 : 0) + '%' }"></i>
         </div>
         <small
-          >{{ total ? ((value / total) * 100).toFixed(1) : 0 }}% of sales</small
+          >{{ total ? ((value / total) * 100).toFixed(1) : 0 }}{{ copy("% of sales") }}</small
         >
       </div>
       <p class="c-empty-note">
-        Product sales include discounts. Shipping is excluded.
+        {{ copy("Product sales include discounts. Shipping is excluded.") }}
       </p>
     </section>
   </div>
   <section class="card c-recent-orders">
     <header class="c-panel-heading">
       <div>
-        <span class="panel-kicker">FRESH FROM CHECKOUT</span>
-        <h2>{{ analytics ? "Orders in this period" : "Recent orders" }}</h2>
-        <p>Real people. Good choices. The next step is yours.</p>
+        <span class="panel-kicker">{{ copy("FRESH FROM CHECKOUT") }}</span>
+        <h2>{{ copy(analytics ? "Orders in this period" : "Recent orders") }}</h2>
+        <p>{{ copy("Real people. Good choices. The next step is yours.") }}</p>
       </div>
       <button class="c-text-button" @click="emit('navigate', 'Orders')">
-        View all orders <ArrowUpRight :size="14" />
+        {{ copy("View all orders") }} <ArrowUpRight :size="14" />
       </button>
     </header>
     <OrderTable

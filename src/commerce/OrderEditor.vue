@@ -1,4 +1,6 @@
 <script setup>
+import { useCopy } from "../useCopy.js";
+const copy = useCopy();
 import { computed, nextTick, reactive, ref } from "vue";
 import { ArrowLeft, Plus, Trash2, ShoppingBag, Package, Users, Wallet } from "lucide-vue-next";
 import { useCommerce } from "./store.js";
@@ -42,61 +44,61 @@ async function submit() {
 
 <template>
   <section class="c-order-create">
-    <button type="button" class="text-button c-create-back" @click="emit('cancel')"><ArrowLeft :size="16" /> Back to orders</button>
-    <form class="c-create-layout" aria-label="Create order" @submit.prevent="submit">
+    <button type="button" class="text-button c-create-back" @click="emit('cancel')"><ArrowLeft :size="16" /> {{ copy("Back to orders") }}</button>
+    <form class="c-create-layout" :aria-label="copy(&quot;Create order&quot;)" @submit.prevent="submit">
       <div class="c-create-main">
         <section class="card c-create-panel" aria-labelledby="create-customer-title">
-          <header class="c-panel-heading"><span class="c-summary-icon"><Users :size="19" /></span><div><h2 id="create-customer-title">Customer details</h2><p>Choose who this order is for.</p></div></header>
+          <header class="c-panel-heading"><span class="c-summary-icon"><Users :size="19" /></span><div><h2 id="create-customer-title">{{ copy("Customer details") }}</h2><p>{{ copy("Choose who this order is for.") }}</p></div></header>
           <div class="c-create-panel-body">
-            <label class="c-field">Customer<select v-model="form.customerId" aria-label="Customer" required>
-              <option value="" disabled>Select a customer</option>
+            <label class="c-field">{{ copy("Customer") }}<select v-model="form.customerId" :aria-label="copy(&quot;Customer&quot;)" required>
+              <option value="" disabled>{{ copy("Select a customer") }}</option>
               <option v-for="customer in state.customers" :key="customer.id" :value="customer.id">{{ customer.name }} · {{ customer.email }}</option>
             </select></label>
           </div>
         </section>
 
         <section class="card c-create-panel" aria-labelledby="create-items-title">
-          <header class="c-panel-heading"><span class="c-summary-icon"><Package :size="19" /></span><div><h2 id="create-items-title">Order items</h2><p>Add products and review available stock.</p></div>
-            <button type="button" class="button c-create-add" :disabled="form.items.length >= available.length" @click="add"><Plus :size="15" /> Add item</button>
+          <header class="c-panel-heading"><span class="c-summary-icon"><Package :size="19" /></span><div><h2 id="create-items-title">{{ copy("Order items") }}</h2><p>{{ copy("Add products and review available stock.") }}</p></div>
+            <button type="button" class="button c-create-add" :disabled="form.items.length >= available.length" @click="add"><Plus :size="15" /> {{ copy("Add item") }}</button>
           </header>
           <div class="c-create-panel-body">
             <div v-for="(line, i) in form.items" :key="i" class="c-order-item-editor">
-              <label class="c-field">Product<select v-model="line.productId" aria-label="Product" required @change="line.quantity = 1">
+              <label class="c-field">{{ copy("Product") }}<select v-model="line.productId" :aria-label="copy(&quot;Product&quot;)" required @change="line.quantity = 1">
                 <option v-for="item in available" :key="item.id" :value="item.id" :disabled="form.items.some((other, n) => n !== i && other.productId === item.id)">{{ item.name }} · {{ money(item.price) }}</option>
               </select></label>
-              <label class="c-field c-quantity">Qty<input v-model.number="line.quantity" type="number" min="1" step="1" :max="product(line.productId)?.stock" required /></label>
+              <label class="c-field c-quantity">{{ copy("Qty") }}<input v-model.number="line.quantity" type="number" min="1" step="1" :max="product(line.productId)?.stock" required /></label>
               <strong>{{ money((product(line.productId)?.price || 0) * (line.quantity || 0)) }}</strong>
-              <button type="button" class="c-icon-button c-danger" :aria-label="`Remove item ${i + 1}`" @click="form.items.splice(i, 1)"><Trash2 :size="16" /></button>
-              <small>{{ product(line.productId)?.stock }} units available</small>
+              <button type="button" class="c-icon-button c-danger" :aria-label="`${copy('Remove item')} ${i + 1}`" @click="form.items.splice(i, 1)"><Trash2 :size="16" /></button>
+              <small>{{ product(line.productId)?.stock }} {{ copy("units available") }}</small>
             </div>
-            <p v-if="!available.length" class="c-form-error">No products are available. Publish a product and restock it first.</p>
-            <p v-else-if="!form.items.length" class="c-empty-note">Add at least one product to create an order.</p>
+            <p v-if="!available.length" class="c-form-error">{{ copy("No products are available. Publish a product and restock it first.") }}</p>
+            <p v-else-if="!form.items.length" class="c-empty-note">{{ copy("Add at least one product to create an order.") }}</p>
           </div>
         </section>
 
         <section class="card c-create-panel" aria-labelledby="create-note-title">
-          <header class="c-panel-heading"><div><h2 id="create-note-title">Order note</h2><p>A little context for your team. Optional.</p></div></header>
-          <div class="c-create-panel-body"><label class="c-field">Order note <span class="muted">(optional)</span><textarea v-model="form.note" rows="3" maxlength="500" placeholder="Delivery instructions or a note for your team"></textarea></label></div>
+          <header class="c-panel-heading"><div><h2 id="create-note-title">{{ copy("Order note") }}</h2><p>{{ copy("A little context for your team. Optional.") }}</p></div></header>
+          <div class="c-create-panel-body"><label class="c-field">{{ copy("Order note") }} <span class="muted">{{ copy("(optional)") }}</span><textarea v-model="form.note" rows="3" maxlength="500" :placeholder="copy(&quot;Delivery instructions or a note for your team&quot;)"></textarea></label></div>
         </section>
       </div>
 
       <aside class="card c-create-summary" aria-labelledby="create-summary-title">
-        <header class="c-panel-heading"><span class="c-summary-icon"><Wallet :size="19" /></span><div><h2 id="create-summary-title">Order summary</h2><p>Review everything before creating.</p></div></header>
+        <header class="c-panel-heading"><span class="c-summary-icon"><Wallet :size="19" /></span><div><h2 id="create-summary-title">{{ copy("Order summary") }}</h2><p>{{ copy("Review everything before creating.") }}</p></div></header>
         <div class="c-create-panel-body">
-          <label class="c-field">Payment status<select v-model="form.payment" aria-label="Payment status"><option>Paid</option><option>Pending</option></select></label>
-          <label class="c-field">Discount code<input v-model="form.discountCode" placeholder="e.g. WELCOME10" maxlength="24" /></label>
+          <label class="c-field">{{ copy("Payment status") }}<select v-model="form.payment" :aria-label="copy(&quot;Payment status&quot;)"><option value="Paid">{{ copy("Paid") }}</option><option value="Pending">{{ copy("Pending") }}</option></select></label>
+          <label class="c-field">{{ copy("Discount code") }}<input v-model="form.discountCode" :placeholder="copy(&quot;e.g. WELCOME10&quot;)" maxlength="24" /></label>
           <dl class="c-order-totals" aria-live="polite">
-            <div><dt>Subtotal</dt><dd>{{ money(subtotal) }}</dd></div>
-            <div><dt>Discount</dt><dd>−{{ money(discountAmount) }}</dd></div>
-            <div><dt>Shipping</dt><dd>Free</dd></div>
-            <div class="c-total-row"><dt>Total (USD)</dt><dd>{{ money(subtotal - discountAmount) }}</dd></div>
+            <div><dt>{{ copy("Subtotal") }}</dt><dd>{{ money(subtotal) }}</dd></div>
+            <div><dt>{{ copy("Discount") }}</dt><dd>−{{ money(discountAmount) }}</dd></div>
+            <div><dt>{{ copy("Shipping") }}</dt><dd>{{ copy("Free") }}</dd></div>
+            <div class="c-total-row"><dt>{{ copy("Total (USD)") }}</dt><dd>{{ money(subtotal - discountAmount) }}</dd></div>
           </dl>
-          <p class="c-demo-note">Sample order only. Stock is reserved when you create the order. No card is charged.</p>
-          <p v-if="error" ref="errorMessage" class="c-form-error" tabindex="-1" role="alert">{{ error }}</p>
+          <p class="c-demo-note">{{ copy("Sample order only. Stock is reserved when you create the order. No card is charged.") }}</p>
+          <p v-if="error" ref="errorMessage" class="c-form-error" tabindex="-1" role="alert">{{ copy(error) }}</p>
         </div>
         <footer class="c-create-actions">
-          <button type="submit" class="button primary" :disabled="!form.items.length || submitting"><ShoppingBag :size="16" />{{ submitting ? 'Creating order…' : 'Create order' }}</button>
-          <button type="button" class="button" @click="emit('cancel')">Cancel</button>
+          <button type="submit" class="button primary" :disabled="!form.items.length || submitting"><ShoppingBag :size="16" />{{ copy(submitting ? 'Creating order…' : 'Create order') }}</button>
+          <button type="button" class="button" @click="emit('cancel')">{{ copy("Cancel") }}</button>
         </footer>
       </aside>
     </form>
