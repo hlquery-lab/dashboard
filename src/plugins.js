@@ -14,6 +14,7 @@ import {
   VDataTable,
   VDivider,
 } from "vuetify/components";
+import { es, fr } from "vuetify/locale";
 import { Ripple } from "vuetify/directives";
 import { aliases, mdi } from "vuetify/iconsets/mdi-svg";
 import "vuetify/styles";
@@ -35,6 +36,7 @@ export default createVuetify({
     VDivider,
   },
   directives: { Ripple },
+  locale: { messages: { es, fr } },
   icons: { defaultSet: "mdi", aliases, sets: { mdi } },
   theme: {
     defaultTheme: "workspaceLight",

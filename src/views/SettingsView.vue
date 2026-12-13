@@ -203,7 +203,7 @@ const completion = computed(() =>
               ><i></i><span><b></b><b></b><b></b></span
             ></span>
             <span
-              ><component :is="option.icon" :size="14" />{{ option.label
+              ><component :is="option.icon" :size="14" />{{ copy(option.label)
               }}<Check
                 v-if="dark === option.dark"
                 :size="14"

@@ -163,7 +163,7 @@ defineExpose({ create });
               </button>
             </td>
             <td>
-              {{ c.city || "—" }}<small>{{ c.country }}</small>
+              {{ c.city || "—" }}<small>{{ copy(c.country) }}</small>
             </td>
             <td>
               <span

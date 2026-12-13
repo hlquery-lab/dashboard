@@ -164,7 +164,7 @@ defineExpose({ create });
         :aria-label="copy(&quot;Product category&quot;)"
       >
         <option value="All categories">{{ copy("All categories") }}</option>
-        <option v-for="c in categories" :key="c">{{ c }}</option></select
+        <option v-for="c in categories" :key="c" :value="c">{{ copy(c) }}</option></select
       ><select
         v-if="inventory"
         v-model="stockFilter"
@@ -236,7 +236,7 @@ defineExpose({ create });
                 'c-warning': p.stock > 0 && p.stock <= 10,
               }"
               >{{
-                p.stock === 0 ? "Out of stock" : p.stock + " in stock"
+                p.stock === 0 ? copy("Out of stock") : `${p.stock} ${copy("in stock")}`
               }}</span
             >
           </div>
@@ -249,12 +249,12 @@ defineExpose({ create });
           <tr>
             <th>{{ copy("Product") }}</th>
             <th>SKU</th>
-            <th>{{ inventory ? "Stock level" : "Status" }}</th>
+            <th>{{ copy(inventory ? "Stock level" : "Status") }}</th>
             <th class="c-number">
-              {{ inventory ? "Units available" : "Price (USD)" }}
+              {{ copy(inventory ? "Units available" : "Price (USD)") }}
             </th>
             <th class="c-number">
-              {{ inventory ? "Cost (USD)" : "Units sold" }}
+              {{ copy(inventory ? "Cost (USD)" : "Units sold") }}
             </th>
             <th>{{ copy("Action") }}</th>
           </tr>
@@ -283,13 +283,13 @@ defineExpose({ create });
                     : p.status.toLowerCase()
                 "
                 >{{
-                  inventory
+                  copy(inventory
                     ? p.stock === 0
                       ? "Out of stock"
                       : p.stock <= 10
                         ? "Low stock"
                         : "In stock"
-                    : p.status
+                    : p.status)
                 }}</span
               >
             </td>
@@ -368,7 +368,7 @@ defineExpose({ create });
                     maxlength="32" /></label
                 ><label class="c-field"
                   >{{ copy("Category") }}<select v-model="form.category">
-                    <option v-for="c in categories" :key="c">{{ c }}</option>
+                    <option v-for="c in categories" :key="c" :value="c">{{ copy(c) }}</option>
                   </select></label
                 >
               </div>

@@ -413,6 +413,8 @@ h2 {
   cursor: pointer;
 }
 .locale-switch select option { color:#0a2540; background:#fff; }
+.topbar-start { display: flex; align-items: center; min-width: 0; gap: 12px; }
+.topbar-start .command-trigger { flex-shrink: 0; }
 .topbar .breadcrumb { min-width: 0; }
 .topbar .breadcrumb > strong { overflow: hidden; text-overflow: ellipsis; }
 .topbar-tools { flex-shrink: 0; }

@@ -31,7 +31,7 @@ export const helpLocales = {
     ui: {
       label: 'Centro de ayuda', eyebrow: 'CENTRO DE AYUDA DE HLQUERY', title: '¿Cómo podemos ayudarte?',
       intro: 'Guías paso a paso, respuestas prácticas y soluciones para el trabajo diario de tu tienda.',
-      topics: 'temas', quickAnswers: 'respuestas rápidas', search: 'Buscar artículos de ayuda', placeholder: 'Buscar pedidos, productos, pagos…', clear: 'Borrar búsqueda', popular: 'Popular:',
+      topics: 'temas', quickAnswers: 'respuestas rápidas', search: 'Buscar artículos de ayuda', placeholder: 'Buscar pedidos, productos, pagos…', clear: 'Borrar búsqueda', popular: 'Guías populares:',
       explore: 'EXPLORA LA BASE DE CONOCIMIENTOS', browse: 'Explorar por tema', allTopics: 'Ver todos los temas', guide: 'guía', guides: 'guías',
       results: 'Resultados de búsqueda', gettingGoing: 'Guías para comenzar', availableOne: 'disponible', available: 'disponibles', matching: 'que coinciden con', readTime: 'min de lectura',
       empty: 'No se encontraron guías', emptyHint: 'Prueba otra palabra o explora todos los temas.', allGuides: 'Mostrar todas las guías',

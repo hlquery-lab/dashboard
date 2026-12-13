@@ -1,6 +1,8 @@
 <script setup>
+import { useI18n } from "vue-i18n";
 import { useCopy } from "../useCopy.js";
 const copy = useCopy();
+const { locale } = useI18n();
 import { computed, reactive, ref, watch } from "vue";
 import {
   Users,
@@ -15,7 +17,7 @@ import {
   ShieldCheck,
   Check,
 } from "lucide-vue-next";
-import { initials, exportCsv } from "../commerce/data.js";
+import { dateLabel, initials, exportCsv } from "../commerce/data.js";
 import { pathForPage } from "../routes.js";
 import ImportMembers from "./ImportMembers.vue";
 const props = defineProps({ page: String, state: Object });
@@ -343,20 +345,20 @@ const tone = (member) =>
           <h3>{{ member.name }}</h3>
           <p>{{ member.email }}</p>
           <span class="members-tag">{{ copy(roleName(member.roleId)) }}</span>
-          <p>{{ teamName(member.teamId) }}</p>
+          <p>{{ copy(teamName(member.teamId)) }}</p>
           <span class="c-status" :class="tone(member)">{{
             copy(member.status)
           }}</span>
           <div class="members-card-actions" v-if="member.roleId !== 'owner'">
             <button
               class="c-text-button"
-              :aria-label="`Edit member ${member.name}`"
+              :aria-label="`${copy('Edit member')} ${member.name}`"
               @click="openEditor(member)"
             >
               {{ copy("Edit member") }}</button
             ><button
               class="c-text-button members-danger"
-              :aria-label="`Remove member ${member.name}`"
+              :aria-label="`${copy('Remove member')} ${member.name}`"
               @click="removing = member"
             >
               {{ copy("Remove") }}
@@ -431,13 +433,13 @@ const tone = (member) =>
               <td>
                 <span class="members-tag">{{ copy(roleName(member.roleId)) }}</span>
               </td>
-              <td>{{ teamName(member.teamId) }}</td>
+              <td>{{ copy(teamName(member.teamId)) }}</td>
               <td>
                 <span class="c-status" :class="tone(member)">{{
                   copy(member.status)
                 }}</span>
               </td>
-              <td>{{ member.joined }}</td>
+              <td>{{ member.joined ? dateLabel(member.joined, locale) : "—" }}</td>
               <td>
                 <div
                   v-if="member.roleId !== 'owner'"
@@ -445,13 +447,13 @@ const tone = (member) =>
                 >
                   <button
                     class="c-text-button"
-                    :aria-label="`Edit member ${member.name}`"
+                    :aria-label="`${copy('Edit member')} ${member.name}`"
                     @click="openEditor(member)"
                   >
                     {{ copy("Edit") }}</button
                   ><button
                     class="c-text-button members-danger"
-                    :aria-label="`Remove member ${member.name}`"
+                    :aria-label="`${copy('Remove member')} ${member.name}`"
                     @click="removing = member"
                   >
                     {{ copy("Remove") }}
@@ -505,7 +507,7 @@ const tone = (member) =>
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
-          <h2>{{ editingId ? "Edit member" : "Invite member" }}</h2>
+          <h2>{{ copy(editingId ? "Edit member" : "Invite member") }}</h2>
           <button
             type="button"
             class="c-icon-button"
@@ -549,7 +551,7 @@ const tone = (member) =>
                   :key="team.id"
                   :value="team.id"
                 >
-                  {{ copy(team.name) }}{{ team.active ? "" : " (archived)" }}
+                  {{ copy(team.name) }}{{ team.active ? "" : ` (${copy("archived")})` }}
                 </option>
               </select></label
             >
@@ -570,7 +572,7 @@ const tone = (member) =>
           <button class="button" type="button" @click="editing = false">
             {{ copy("Cancel") }}</button
           ><button class="button primary" type="submit">
-            {{ editingId ? "Save member" : "Save invitation" }}
+            {{ copy(editingId ? "Save member" : "Save invitation") }}
           </button>
         </footer>
       </form></v-card

@@ -13,7 +13,12 @@ const view = computed(() => props.page === "Search list" ? "list" : "grid");
 const categories = ["All categories", ...new Set(productSeed.map(p => p.category))];
 const results = computed(() => {
   const term = query.value.trim().toLowerCase();
-  const products = productSeed.filter(p => (!term || `${p.name} ${p.sku} ${p.category} ${p.description}`.toLowerCase().includes(term)) && (category.value === "All categories" || p.category === category.value));
+  const products = productSeed.filter((product) => {
+    if (category.value !== "All categories" && product.category !== category.value) return false;
+    const { name, sku, category: productCategory, description } = product;
+    const searchable = [name, sku, productCategory, description, copy(productCategory), copy(description)];
+    return searchable.join(" ").toLowerCase().includes(term);
+  });
   if (sort.value === "price-low") products.sort((a, b) => a.price - b.price);
   if (sort.value === "price-high") products.sort((a, b) => b.price - a.price);
   if (sort.value === "name") products.sort((a, b) => a.name.localeCompare(b.name));
@@ -23,6 +28,12 @@ const money = value => new Intl.NumberFormat("en-US", { style: "currency", curre
 const availability = p => p.stock === 0 ? "Out of stock" : p.stock <= 7 ? "Low stock" : "In stock";
 const stockClass = p => p.stock === 0 ? "unavailable" : p.stock <= 7 ? "low" : "available";
 const categoryCount = item => productSeed.filter(p => item === "All categories" || p.category === item).length;
+const resultContext = computed(() => {
+  const term = query.value.trim();
+  if (term) return copy("for “") + term + copy("”");
+  if (category.value === "All categories") return copy("in the collection");
+  return copy("in") + " " + copy(category.value);
+});
 async function openProduct(product) { selectedProduct.value = product; await nextTick(); productDialog.value.showModal(); }
 </script>
 
@@ -37,23 +48,23 @@ async function openProduct(product) { selectedProduct.value = product; await nex
         <label class="results-searchbox"><Search :size="20" aria-hidden="true" /><span class="sr-only">{{ copy("Search products") }}</span><input v-model="query" :aria-label="copy(&quot;Search products&quot;)" type="search" :placeholder="copy(&quot;Search products, categories, or SKU…&quot;)" /><button v-if="query" type="button" :aria-label="copy(&quot;Clear search&quot;)" @click="query = ''"><X :size="16" /></button></label>
         <label class="results-sort"><ArrowDownUp :size="16" aria-hidden="true" /><span class="sr-only">{{ copy("Sort products") }}</span><select v-model="sort" :aria-label="copy(&quot;Sort products&quot;)"><option value="featured">{{ copy("Featured") }}</option><option value="name">{{ copy("Name: A to Z") }}</option><option value="price-low">{{ copy("Price: low to high") }}</option><option value="price-high">{{ copy("Price: high to low") }}</option></select></label>
       </div>
-      <nav class="category-tabs" :aria-label="copy(&quot;Product categories&quot;)"><button v-for="item in categories" :key="item" type="button" :class="{ active: category === item }" :aria-pressed="category === item" @click="category = item">{{ item === 'All categories' ? 'All products' : item }}<span>{{ categoryCount(item) }}</span></button></nav>
-      <div class="results-toolbar"><p role="status"><strong>{{ results.length }} {{ copy("results") }}</strong><span v-if="query.trim()"> {{ copy("for “") }}{{ query.trim() }}”</span><span v-else> {{ copy("in") }} {{ category === 'All categories' ? 'the collection' : category }}</span></p><div class="view-toggle" :aria-label="copy(&quot;Result layout&quot;)"><a href="/search/grid" @click="emit('navigate', 'Search grid', $event)" :class="{ active: view === 'grid' }" :aria-current="view === 'grid' ? 'page' : undefined" :aria-label="copy(&quot;Grid view&quot;)"><LayoutGrid :size="17" /></a><a href="/search/list" @click="emit('navigate', 'Search list', $event)" :class="{ active: view === 'list' }" :aria-current="view === 'list' ? 'page' : undefined" :aria-label="copy(&quot;List view&quot;)"><List :size="19" /></a></div></div>
+      <nav class="category-tabs" :aria-label="copy(&quot;Product categories&quot;)"><button v-for="item in categories" :key="item" type="button" :class="{ active: category === item }" :aria-pressed="category === item" @click="category = item">{{ copy(item === 'All categories' ? 'All products' : item) }}<span>{{ categoryCount(item) }}</span></button></nav>
+      <div class="results-toolbar"><p role="status"><strong>{{ results.length }} {{ copy("results") }}</strong>{{ " " + resultContext }}</p><div class="view-toggle" :aria-label="copy(&quot;Result layout&quot;)"><a href="/search/grid" @click="emit('navigate', 'Search grid', $event)" :class="{ active: view === 'grid' }" :aria-current="view === 'grid' ? 'page' : undefined" :aria-label="copy(&quot;Grid view&quot;)"><LayoutGrid :size="17" /></a><a href="/search/list" @click="emit('navigate', 'Search list', $event)" :class="{ active: view === 'list' }" :aria-current="view === 'list' ? 'page' : undefined" :aria-label="copy(&quot;List view&quot;)"><List :size="19" /></a></div></div>
       <div v-if="results.length" class="product-results" :class="`results-${view}`">
         <div v-if="view === 'list'" class="list-heading" aria-hidden="true"><span>{{ copy("Product") }}</span><span>{{ copy("Availability") }}</span><span>{{ copy("Price") }}</span><span></span></div>
         <article v-for="product in results" :key="product.id" class="result-card" :style="{ '--art-color': product.color }">
-          <div class="result-art"><ProductArt :product="product" /><span v-if="product.status === 'Draft'" class="product-status">{{ copy("Draft") }}</span><span v-else-if="product.stock <= 7" class="product-status" :class="stockClass(product)">{{ availability(product) }}</span></div>
-          <div class="result-info"><div class="result-category">{{ copy(product.category) }}</div><h3><button type="button" @click="openProduct(product)">{{ product.name }}</button></h3><p>{{ product.description }}</p><span class="result-sku">{{ product.sku }}</span></div>
-          <div class="result-availability"><span class="stock-label" :class="stockClass(product)"><i></i>{{ availability(product) }}</span><span class="stock-count">{{ product.stock }} {{ copy("units available") }}</span></div>
+          <div class="result-art"><ProductArt :product="product" /><span v-if="product.status === 'Draft'" class="product-status">{{ copy("Draft") }}</span><span v-else-if="product.stock <= 7" class="product-status" :class="stockClass(product)">{{ copy(availability(product)) }}</span></div>
+          <div class="result-info"><div class="result-category">{{ copy(product.category) }}</div><h3><button type="button" @click="openProduct(product)">{{ product.name }}</button></h3><p>{{ copy(product.description) }}</p><span class="result-sku">{{ product.sku }}</span></div>
+          <div class="result-availability"><span class="stock-label" :class="stockClass(product)"><i></i>{{ copy(availability(product)) }}</span><span class="stock-count">{{ product.stock }} {{ copy("units available") }}</span></div>
           <div class="result-price"><strong>{{ money(product.price) }}</strong><span>USD</span></div>
-          <button type="button" class="result-open" :aria-label="`View ${product.name}`" @click="openProduct(product)"><span>{{ copy("View details") }}</span><ArrowUpRight :size="17" /></button>
+          <button type="button" class="result-open" :aria-label="`${copy('View')} ${product.name}`" @click="openProduct(product)"><span>{{ copy("View details") }}</span><ArrowUpRight :size="17" /></button>
         </article>
       </div>
       <div v-else class="results-empty"><span class="empty-icon"><Search :size="28" /></span><h3>{{ copy("No matches this time") }}</h3><p>{{ copy("Try a different keyword or explore another category.") }}</p><button type="button" @click="query = ''; category = 'All categories'">{{ copy("Clear filters") }} <ArrowUpRight :size="16" /></button></div>
       <footer class="results-footer"><span>{{ copy("Showing") }} {{ results.length }} {{ copy("of") }} {{ productSeed.length }} {{ copy("products") }}</span><span>{{ copy("The collection · USD") }}</span></footer>
     </div>
     <dialog ref="productDialog" class="product-dialog" aria-labelledby="product-detail-title" @click="event => { if (event.target === productDialog) productDialog.close(); }">
-      <template v-if="selectedProduct"><button type="button" class="dialog-close" :aria-label="copy(&quot;Close product details&quot;)" @click="productDialog.close()"><X :size="20" /></button><div class="detail-art" :style="{ '--art-color': selectedProduct.color }"><ProductArt :product="selectedProduct" /></div><div class="detail-content"><span class="result-category">{{ copy(selectedProduct.category) }} · {{ selectedProduct.sku }}</span><h2 id="product-detail-title">{{ selectedProduct.name }}</h2><p>{{ selectedProduct.description }}</p><div class="detail-meta"><strong>{{ money(selectedProduct.price) }} <small>USD</small></strong><span class="stock-label" :class="stockClass(selectedProduct)">{{ availability(selectedProduct) }} · {{ selectedProduct.stock }} {{ copy("units") }}</span></div><span class="detail-status">{{ copy("Catalog status:") }} {{ copy(selectedProduct.status) }}</span></div></template>
+      <template v-if="selectedProduct"><button type="button" class="dialog-close" :aria-label="copy(&quot;Close product details&quot;)" @click="productDialog.close()"><X :size="20" /></button><div class="detail-art" :style="{ '--art-color': selectedProduct.color }"><ProductArt :product="selectedProduct" /></div><div class="detail-content"><span class="result-category">{{ copy(selectedProduct.category) }} · {{ selectedProduct.sku }}</span><h2 id="product-detail-title">{{ selectedProduct.name }}</h2><p>{{ copy(selectedProduct.description) }}</p><div class="detail-meta"><strong>{{ money(selectedProduct.price) }} <small>USD</small></strong><span class="stock-label" :class="stockClass(selectedProduct)">{{ copy(availability(selectedProduct)) }} · {{ selectedProduct.stock }} {{ copy("units") }}</span></div><span class="detail-status">{{ copy("Catalog status:") }} {{ copy(selectedProduct.status) }}</span></div></template>
     </dialog>
   </section>
 </template>

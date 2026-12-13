@@ -1144,6 +1144,7 @@
   --sidebar-text: #e2e5e9;
   --sidebar-muted: #b0b7c2;
   --sidebar-icon: #a6afbc;
+  --sidebar-selection: #173959;
   --sidebar-active: #9dcaff;
   background: var(--sidebar-surface);
   border-right: 1px solid #ffffff06;
@@ -1241,13 +1242,6 @@
 }
 .workspace .sidebar .group-active .nav-icon,
 .workspace .sidebar .direct-active .nav-icon { color: var(--sidebar-active); background: transparent; box-shadow: none; }
-.workspace .sidebar .sidebar-navigation .nav-direct-link.direct-active {
-  color: #fff;
-  background: #374b63;
-  box-shadow: none;
-  font-weight: 550;
-}
-.workspace .sidebar .sidebar-navigation .nav-direct-link.direct-active::before { display: none; }
 .workspace .sidebar .group-chevron { color: var(--sidebar-icon); opacity: 1; width: 13px; }
 .workspace .sidebar .group-active .group-chevron { color: var(--sidebar-text); }
 .workspace .sidebar .nav-project-count {
@@ -1291,15 +1285,24 @@
   transition: background 160ms ease, box-shadow 160ms ease;
 }
 .workspace .sidebar .sidebar-navigation .nav-submenu a:hover { color: #ffffff; background: #ffffff04; }
-.workspace .sidebar .sidebar-navigation .nav-submenu a.submenu-active {
-  color: var(--sidebar-active);
-  background: #9dcaff14;
+.workspace .sidebar .sidebar-navigation :is(
+  .nav-direct-link.direct-active,
+  .nav-submenu a.submenu-active,
+  .nav-group-trigger.group-active:not(.group-expanded)
+) {
+  color: #fff;
+  background: var(--sidebar-selection);
   box-shadow: none;
   font-weight: 550;
 }
-.workspace .sidebar .sidebar-navigation .nav-submenu a.submenu-active::before { display: none; }
-.submenu-active .nav-child-bullet { background: var(--sidebar-active); box-shadow: 0 0 0 3px #9dcaff10; }
-.workspace .sidebar .nav-selection-chevron { width: 12px; color: var(--sidebar-active); }
+.workspace .sidebar .sidebar-navigation :is(
+  .nav-direct-link.direct-active,
+  .nav-submenu a.submenu-active,
+  .nav-group-trigger.group-active:not(.group-expanded)
+):hover {
+  background: var(--sidebar-selection);
+}
+.submenu-active .nav-child-bullet { background: var(--sidebar-active); }
 .workspace .sidebar .nav-child-tag {
   color: #afd3ff;
   border: 0;

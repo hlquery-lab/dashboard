@@ -1,6 +1,9 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+import { dateLabel } from "../commerce/data.js";
 import { useCopy } from "../useCopy.js";
 const copy = useCopy();
+const { locale } = useI18n();
 import { computed, reactive, ref } from "vue";
 import { useStorage } from "@vueuse/core";
 import { KeyRound, Copy, Eye, EyeOff, Search, ShieldCheck, Webhook, X, Plus, BookOpen, Download } from "lucide-vue-next";
@@ -20,7 +23,7 @@ const editing = ref(false);
 const revoking = ref(null);
 const form = reactive({ name: "", permission: "Read only" });
 const filtered = computed(() => keys.value.filter((key) =>
-  key.name.toLowerCase().includes(query.value.trim().toLowerCase()) &&
+  [key.name, copy(key.name)].some((name) => name.toLowerCase().includes(query.value.trim().toLowerCase())) &&
   (status.value === "All statuses" || keyStatus(key) === status.value),
 ));
 const activeCount = computed(() => keys.value.filter((key) => key.active && !key.revoked).length);
@@ -106,11 +109,11 @@ defineExpose({ create });
       </div>
       <div class="c-table-scroll"><table class="c-table api-table"><thead><tr><th>{{ copy("Name") }}</th><th>{{ copy("API key") }}</th><th>{{ copy("Permissions") }}</th><th>{{ copy("Created") }}</th><th>{{ copy("Status") }}</th><th>{{ copy("Actions") }}</th></tr></thead>
         <tbody><tr v-for="key in filtered" :key="key.id">
-          <td><strong>{{ key.name }}</strong></td>
-          <td><div class="api-token"><code>{{ revealed.includes(key.id) && !key.revoked ? key.token : masked(key) }}</code><template v-if="!key.revoked"><button class="c-icon-button" :aria-label="`${revealed.includes(key.id) ? 'Hide' : 'Reveal'} key ${key.name}`" @click="revealed.includes(key.id) ? revealed = revealed.filter((id) => id !== key.id) : revealed.push(key.id)"><component :is="revealed.includes(key.id) ? EyeOff : Eye" :size="16" /></button><button class="c-icon-button" :aria-label="`Copy key ${key.name}`" @click="copyToken(key)"><Copy :size="16" /></button></template></div></td>
-          <td>{{ copy(key.permission) }}</td><td>{{ key.created }}</td>
+          <td><strong>{{ copy(key.name) }}</strong></td>
+          <td><div class="api-token"><code>{{ revealed.includes(key.id) && !key.revoked ? key.token : masked(key) }}</code><template v-if="!key.revoked"><button class="c-icon-button" :aria-label="`${copy(revealed.includes(key.id) ? 'Hide key' : 'Reveal key')} ${copy(key.name)}`" @click="revealed.includes(key.id) ? revealed = revealed.filter((id) => id !== key.id) : revealed.push(key.id)"><component :is="revealed.includes(key.id) ? EyeOff : Eye" :size="16" /></button><button class="c-icon-button" :aria-label="`${copy('Copy key')} ${copy(key.name)}`" @click="copyToken(key)"><Copy :size="16" /></button></template></div></td>
+          <td>{{ copy(key.permission) }}</td><td>{{ dateLabel(key.created, locale) }}</td>
           <td><span class="c-status" :class="key.revoked ? 'refunded' : key.active ? 'paid' : 'draft'">{{ copy(keyStatus(key)) }}</span></td>
-          <td><div v-if="!key.revoked" class="api-row-actions"><button class="c-text-button" :aria-label="`${key.active ? 'Pause' : 'Activate'} ${key.name}`" @click="toggle(key)">{{ copy(key.active ? 'Pause' : 'Activate') }}</button><button class="c-text-button api-danger" :aria-label="`Revoke ${key.name}`" @click="revoking = key">{{ copy("Revoke") }}</button></div><span v-else class="api-muted">{{ copy("Access removed") }}</span></td>
+          <td><div v-if="!key.revoked" class="api-row-actions"><button class="c-text-button" :aria-label="`${copy(key.active ? 'Pause' : 'Activate')} ${copy(key.name)}`" @click="toggle(key)">{{ copy(key.active ? 'Pause' : 'Activate') }}</button><button class="c-text-button api-danger" :aria-label="`${copy('Revoke')} ${copy(key.name)}`" @click="revoking = key">{{ copy("Revoke") }}</button></div><span v-else class="api-muted">{{ copy("Access removed") }}</span></td>
         </tr></tbody>
       </table></div>
       <div v-if="!filtered.length" class="c-empty"><KeyRound :size="28" /><h3>{{ copy("No API keys found") }}</h3><p>{{ copy("Try another search or create a new demo key.") }}</p></div>
@@ -146,7 +149,7 @@ defineExpose({ create });
     <footer class="c-dialog-footer"><button class="button" type="button" @click="editing = false">{{ copy("Cancel") }}</button><button class="button primary" type="submit">{{ copy("Create key") }}</button></footer>
   </form></v-card></v-dialog>
   <v-dialog :model-value="!!revoking" max-width="460" :aria-label="copy(&quot;Revoke API key&quot;)" @update:model-value="(value) => { if (!value) revoking = null; }"><v-card v-if="revoking" class="c-dialog">
-    <header class="c-dialog-heading"><h2>{{ copy("Revoke API key?") }}</h2></header><div class="c-dialog-content"><p>{{ copy("Revoke") }} <strong>{{ revoking.name }}</strong>{{ copy("? This demo key cannot be reactivated.") }}</p></div><footer class="c-dialog-footer"><button class="button" @click="revoking = null">{{ copy("Cancel") }}</button><button class="button primary" @click="revoke">{{ copy("Revoke key") }}</button></footer>
+    <header class="c-dialog-heading"><h2>{{ copy("Revoke API key?") }}</h2></header><div class="c-dialog-content"><p>{{ copy("Revoke") }} <strong>{{ copy(revoking.name) }}</strong>{{ copy("? This demo key cannot be reactivated.") }}</p></div><footer class="c-dialog-footer"><button class="button" @click="revoking = null">{{ copy("Cancel") }}</button><button class="button primary" @click="revoke">{{ copy("Revoke key") }}</button></footer>
   </v-card></v-dialog>
 </template>
 

@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   ArrowRight,
+  Minus,
   ShoppingBag,
   ShoppingCart,
   Wallet,
@@ -91,11 +92,14 @@ const stats = computed(() => [
     detail: "Units in paid orders",
   },
 ]);
-function change(stat) {
-  if (!stat.old) return copy("No previous data");
-  const value = ((stat.now - stat.old) / stat.old) * 100;
-  return `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
-}
+const changeFormatter = computed(() =>
+  new Intl.NumberFormat(locale.value, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+    signDisplay: "exceptZero",
+  }),
+);
 const dates = computed(() =>
   Array.from({ length: props.period }, (_, i) =>
     new Date(end - (props.period - 1 - i) * dayMs).toISOString().slice(0, 10),
@@ -173,19 +177,19 @@ const startLabel = computed(() => dateLabel(dates.value[0], locale.value));
   <div class="c-dashboard-tabs">
     <div>
       <button
-        :class="{ active: !analytics }"
+        :aria-current="!analytics ? 'page' : undefined"
         @click="emit('navigate', 'Overview')"
       >
         {{ copy("Overview") }}</button
       ><button
-        :class="{ active: analytics }"
+        :aria-current="analytics ? 'page' : undefined"
         @click="emit('navigate', 'Analytics')"
       >
         {{ copy("Sales analytics") }} <ArrowUpRight :size="13" />
       </button>
     </div>
-    <span
-      ><CalendarDays :size="14" />{{ startLabel }} –
+    <span aria-live="polite" aria-atomic="true"
+      ><CalendarDays :size="14" aria-hidden="true" />{{ startLabel }} –
       {{ dateLabel(demoDate, locale) }}</span
     >
   </div>
@@ -230,12 +234,15 @@ const startLabel = computed(() => dateLabel(dates.value[0], locale.value));
       </div>
       <strong>{{ stat.value }}</strong>
       <div class="c-metric-comparison">
-        <span :class="stat.now >= stat.old ? 'positive' : 'negative'"
-          ><component
-            :is="stat.now >= stat.old ? ArrowUpRight : ArrowDownRight"
+        <span v-if="stat.old" :class="{ positive: stat.now > stat.old, negative: stat.now < stat.old }">
+          <component
+            :is="stat.now === stat.old ? Minus : stat.now > stat.old ? ArrowUpRight : ArrowDownRight"
             :size="13"
-          />{{ change(stat) }}</span
-        ><small>{{ copy(stat.old ? "vs. previous period" : stat.detail) }}</small>
+            aria-hidden="true"
+          />{{ changeFormatter.format((stat.now - stat.old) / stat.old) }}
+        </span>
+        <span v-else>{{ copy("No previous data") }}</span>
+        <small>{{ copy(stat.old ? "vs. previous period" : stat.detail) }}</small>
       </div>
     </article>
   </section>
@@ -243,7 +250,7 @@ const startLabel = computed(() => dateLabel(dates.value[0], locale.value));
     <div class="c-goal-copy">
       <span class="panel-kicker">{{ copy("AIM A LITTLE HIGHER") }}</span>
       <h2>{{ copy("Your sales goal") }}</h2>
-      <p><strong>{{ money(total) }}</strong><span class="c-goal-separator">{{ copy("of") }}</span>{{ money(salesGoal) }} <span class="c-goal-caption">{{ copy("earned in this period") }}</span></p>
+      <p><strong>{{ money(total) }}</strong> {{ copy("of") }} {{ money(salesGoal) }} {{ copy("earned in this period") }}</p>
     </div>
     <div class="c-goal-progress-wrap">
       <div class="c-goal-progress" role="progressbar" :aria-valuenow="Math.round(goalProgress)" aria-valuemin="0" aria-valuemax="100" :aria-label="copy('Sales goal')">

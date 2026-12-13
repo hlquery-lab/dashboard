@@ -172,8 +172,6 @@
 .workspace.commerce :is(.popover, .profile-popover) { border-color: var(--line); border-radius: 16px; box-shadow: var(--shadow-float); }
 .workspace.commerce .topbar :is(.locale-switch, .global-search.command-trigger) { border-radius: 10px; }
 .workspace.commerce .sidebar { background: linear-gradient(165deg, #18243b, #111d30 70%); }
-.workspace.commerce .sidebar .nav-direct-link.direct-active,
-.workspace.commerce .sidebar .nav-submenu a.submenu-active { background: #173959; color: #f0f7ff; box-shadow: inset 0 0 0 1px #80baf22e; }
 .workspace.commerce .sidebar .nav-direct-link.direct-active .nav-icon { color: #a9d4fa; }
 .workspace.commerce .sidebar-create { background: #1976d325; border-color: #80baf233; color: #ddecfa; border-radius: 10px; }
 .workspace.commerce .sidebar-create:hover { background: #1976d340; }

@@ -163,7 +163,7 @@ function reset() {
           <button
             class="button"
             :class="{ primary: !item.connected }"
-            :aria-label="`${item.connected ? 'Disconnect' : 'Connect'} demo ${item.name}`"
+            :aria-label="`${copy(item.connected ? 'Disconnect demo' : 'Connect demo')} ${item.name}`"
             @click="toggle(item)"
           >
             {{ copy(item.connected ? "Disconnect demo" : "Connect demo") }}
@@ -212,7 +212,7 @@ function reset() {
                 v-model="preferences[key]"
                 type="checkbox"
                 role="switch"
-                :aria-label="`${label} notifications`" /><span
+                :aria-label="copy(`${label} notifications`)" /><span
                 aria-hidden="true"
               ></span
             ></label>
@@ -274,7 +274,7 @@ function reset() {
                 v-model="preferences[key]"
                 type="checkbox"
                 role="switch"
-                :aria-label="label"
+                :aria-label="copy(label)"
                 :disabled="!preferences.team" /><span aria-hidden="true"></span
             ></label>
           </div>

@@ -139,14 +139,14 @@ defineExpose({ exportReport: download });
               <button
                 v-if="page === 'Invoices'"
                 class="c-text-button"
-                :aria-label="`Download invoice ${o.id}`"
+                :aria-label="`${copy('Download invoice')} ${o.id}`"
                 @click="downloadInvoice(o, customer(o.customerId))"
               >
                 <Download :size="15" />{{ copy("Download") }}</button
               ><button
                 v-else
                 class="c-text-button"
-                :aria-label="`View payment ${o.id}`"
+                :aria-label="`${copy('View payment')} ${o.id}`"
                 @click="emit('order', o)"
               >
                 {{ copy("Details") }} <ArrowUpRight :size="14" />

@@ -96,7 +96,7 @@ defineExpose({ create });
             <td>
               <button
                 class="c-text-button"
-                :aria-label="`${d.active ? 'Pause' : 'Activate'} ${d.code}`"
+                :aria-label="`${copy(d.active ? 'Pause' : 'Activate')} ${d.code}`"
                 @click="toggle(d)"
               >
                 {{ copy(d.active ? "Pause" : "Activate") }}
@@ -164,8 +164,8 @@ defineExpose({ create });
               >{{ form.percent || 0 }}{{ copy("% off") }}</strong
             ><span>{{
               form.minimum
-                ? "on orders from " + money(form.minimum)
-                : "on any order"
+                ? `${copy("on orders from")} ${money(form.minimum)}`
+                : copy("on any order")
             }}</span>
           </div>
           <p class="c-demo-note">

@@ -97,7 +97,6 @@ const currentLocale = computed(() => localeOptions.find((item) => item.code === 
 function setLocale(code) {
   locale.value = code;
   localStorage.setItem("hlquery-locale", code);
-  document.documentElement.lang = code;
 }
 const { state, lowStock, unfulfilled } = commerce;
 const aliases = {
@@ -207,9 +206,12 @@ function keydown(event) {
   }
 }
 watch(
-  page,
-  (value) =>
-    (document.title = `${value === "Overview" ? "" : `${value} · `}Open Source Dashboard · HLQuery`),
+  [page, locale],
+  ([value]) => {
+    const title = value === "Help" && locale.value === "es" ? t("help") : copy(value);
+    const section = value === "Overview" ? "" : `${title} · `;
+    document.title = `${section}${copy("Open Source Dashboard")} · HLQuery`;
+  },
   { immediate: true },
 );
 onMounted(() => {
@@ -345,31 +347,23 @@ function saveSettings() {
     </aside>
     <div class="main-shell">
       <header class="topbar">
-        <div class="breadcrumb">
-          <button
-            class="mobile-menu icon-button"
-            :aria-label="copy(&quot;Open menu&quot;)"
-            @click="menuOpen = true"
-          >
-            <Menu :size="21" /></button
-          ><button
-            class="desktop-collapse icon-button"
-            :aria-label="copy(&quot;Toggle compact navigation&quot;)"
-            @click="compact = !compact"
-          >
-            <Menu :size="19" /></button
-          ><span>{{ page === "Help" ? t("preferences") : copy(pageGroups[page] || "Store") }}</span
-          ><ChevronRight :size="13" /><strong>{{ page === "Help" ? t("help") : copy(page) }}</strong>
-        </div>
-        <div class="topbar-tools">
-          <label class="locale-switch" :aria-label="t('language')">
-            <span class="locale-flag" aria-hidden="true">{{ currentLocale.flag }}</span>
-            <span class="locale-name" aria-hidden="true">{{ currentLocale.name }}</span>
-            <select :value="locale" :aria-label="t('language')" @change="setLocale($event.target.value)">
-              <option v-for="option in localeOptions" :key="option.code" :value="option.code">{{ option.flag }} {{ option.name }}</option>
-            </select>
-            <ChevronDown :size="13" aria-hidden="true" />
-          </label>
+        <div class="topbar-start">
+          <div class="breadcrumb">
+            <button
+              class="mobile-menu icon-button"
+              :aria-label="copy(&quot;Open menu&quot;)"
+              @click="menuOpen = true"
+            >
+              <Menu :size="21" /></button
+            ><button
+              class="desktop-collapse icon-button"
+              :aria-label="copy(&quot;Toggle compact navigation&quot;)"
+              @click="compact = !compact"
+            >
+              <Menu :size="19" /></button
+            ><span>{{ page === "Help" ? t("preferences") : copy(pageGroups[page] || "Store") }}</span
+            ><ChevronRight :size="13" /><strong>{{ page === "Help" ? t("help") : copy(page) }}</strong>
+          </div>
           <button
             class="global-search command-trigger"
             :aria-label="copy(&quot;Search store&quot;)"
@@ -385,6 +379,16 @@ function saveSettings() {
           >
             <Search :size="19" />
           </button>
+        </div>
+        <div class="topbar-tools">
+          <label class="locale-switch" :aria-label="t('language')">
+            <span class="locale-flag" aria-hidden="true">{{ currentLocale.flag }}</span>
+            <span class="locale-name" aria-hidden="true">{{ currentLocale.name }}</span>
+            <select :value="locale" :aria-label="t('language')" @change="setLocale($event.target.value)">
+              <option v-for="option in localeOptions" :key="option.code" :value="option.code">{{ option.flag }} {{ option.name }}</option>
+            </select>
+            <ChevronDown :size="13" aria-hidden="true" />
+          </label>
           <button
             class="icon-button"
             :aria-label="

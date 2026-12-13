@@ -226,7 +226,7 @@ function importMembers() {
             <td>{{ record.email }}</td>
             <td>
               {{ copy(record.roleName || "Unknown role")
-              }}<small>{{ record.teamName }}</small>
+              }}<small>{{ copy(record.teamName) }}</small>
             </td>
             <td>
               <span v-if="!record.errors.length" class="c-status paid"

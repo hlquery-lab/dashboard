@@ -156,7 +156,7 @@ function savePermissions() {
           ><span class="members-tag">{{ assigned(role) }} {{ copy("members") }}</span>
         </div>
         <h2>{{ copy(role.name) }}</h2>
-        <p>{{ role.description || "A custom role for your workspace." }}</p>
+        <p>{{ copy(role.description || "A custom role for your workspace.") }}</p>
         <strong class="members-role-count"
           >{{ count(role) }}
           <span
@@ -184,12 +184,12 @@ function savePermissions() {
             :href="pathForPage('Permissions - Toggler')"
             @click="manage(role, 'Permissions - Toggler', $event)"
             >{{
-              role.id === "owner" ? "View permissions" : "Manage permissions"
+              copy(role.id === "owner" ? "View permissions" : "Manage permissions")
             }}</a
           ><button
             v-if="role.id !== 'owner'"
             class="c-text-button"
-            :aria-label="`Edit role ${role.name}`"
+            :aria-label="`${copy('Edit role')} ${copy(role.name)}`"
             @click="openEditor(role)"
           >
             {{ copy("Edit role") }}
@@ -212,14 +212,14 @@ function savePermissions() {
           class="c-text-button members-danger members-role-footnote"
           :disabled="assigned(role) > 0"
           :title="
-            assigned(role)
+            copy(assigned(role)
               ? 'Reassign members before deleting this role'
-              : 'Delete unused role'
+              : 'Delete unused role')
           "
-          :aria-label="`Delete role ${role.name}`"
+          :aria-label="`${copy('Delete role')} ${copy(role.name)}`"
           @click="removing = role"
         >
-          {{ assigned(role) ? "Reassign members to delete" : "Delete role" }}
+          {{ copy(assigned(role) ? "Reassign members to delete" : "Delete role") }}
         </button>
       </article>
     </div>
@@ -314,7 +314,7 @@ function savePermissions() {
                   :role="
                     page === 'Permissions - Toggler' ? 'switch' : undefined
                   "
-                  :aria-label="`${action} ${module}`"
+                  :aria-label="`${copy(action)} ${copy(module)}`"
                   :disabled="selectedRole.id === 'owner'"
                   @change="normalize(module, action)" /><span
                   v-if="page === 'Permissions - Toggler'"
@@ -325,14 +325,12 @@ function savePermissions() {
             <td>
               <button
                 class="c-text-button"
-                :aria-label="`Toggle all ${module} permissions`"
+                :aria-label="`${copy('Toggle all permissions')} · ${copy(module)}`"
                 :disabled="selectedRole.id === 'owner'"
                 @click="setModule(module)"
               >
                 {{
-                  actions.every((action) => draft[module][action])
-                    ? "Clear all"
-                    : "Allow all"
+                  copy(actions.every((action) => draft[module][action]) ? "Clear all" : "Allow all")
                 }}
               </button>
             </td>
@@ -370,7 +368,7 @@ function savePermissions() {
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
-          <h2>{{ editingId ? "Edit role" : "Create role" }}</h2>
+          <h2>{{ copy(editingId ? "Edit role" : "Create role") }}</h2>
           <button
             type="button"
             class="c-icon-button"
@@ -408,7 +406,7 @@ function savePermissions() {
           <button type="button" class="button" @click="editing = false">
             {{ copy("Cancel") }}</button
           ><button type="submit" class="button primary">
-            {{ editingId ? "Save role" : "Create role" }}
+            {{ copy(editingId ? "Save role" : "Create role") }}
           </button>
         </footer>
       </form></v-card

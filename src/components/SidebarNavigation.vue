@@ -131,11 +131,7 @@ function toggle(item) {
               ><span class="nav-item-label">{{ translateLabel(child.label) }}</span
               ><span v-if="child.page === 'Board'" class="nav-child-tag"
                 >{{ copy("NEW") }}</span
-              ><ChevronRight
-                class="nav-selection-chevron"
-                :size="13"
-                aria-hidden="true"
-            /></a>
+              ></a>
           </div>
         </template>
         <a
@@ -144,22 +140,17 @@ function toggle(item) {
           :href="pathForPage(item.page)"
           :class="{ 'direct-active': active(item) }"
           :aria-current="active(item) ? 'page' : undefined"
-          :aria-label="locale === 'es' ? copy(item.label) : item.label"
-          :title="compact ? copy(item.label) : undefined"
+          :aria-label="translateLabel(item.label)"
+          :title="compact ? translateLabel(item.label) : undefined"
           @click="emit('navigate', item.page, $event)"
           ><span class="nav-icon"><component :is="item.icon" :size="18" /></span
-          ><span class="nav-item-label">{{ copy(item.label) }}</span
+          ><span class="nav-item-label">{{ translateLabel(item.label) }}</span
           ><span
             v-if="item.badge && !compact"
             class="nav-badge"
             :class="{ 'badge-new': item.badge === 'NEW' }"
             >{{ copy(item.badge) }}</span
-          ><ChevronRight
-            v-if="!compact"
-            class="nav-selection-chevron"
-            :size="14"
-            aria-hidden="true"
-        /></a>
+          ></a>
       </div>
     </section>
     <a

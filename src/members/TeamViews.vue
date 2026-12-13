@@ -34,7 +34,7 @@ const filtered = computed(() =>
   props.state.teams.filter(
     (team) =>
       (!onlyActive.value || team.active) &&
-      `${team.name} ${team.description}`
+      `${team.name} ${team.description} ${copy(team.name)} ${copy(team.description)}`
         .toLowerCase()
         .includes(query.value.trim().toLowerCase()),
   ),
@@ -249,13 +249,13 @@ function viewTeam(team, event) {
                 <span
                   class="c-status"
                   :class="team.active ? 'paid' : 'draft'"
-                  >{{ team.active ? "Active" : "Archived" }}</span
+                  >{{ copy(team.active ? "Active" : "Archived") }}</span
                 >
               </td>
               <td>
                 <button
                   class="c-text-button"
-                  :aria-label="`Edit team ${team.name}`"
+                  :aria-label="`${copy('Edit team')} ${copy(team.name)}`"
                   @click="openEditor(team)"
                 >
                   {{ copy("Edit team") }}
@@ -289,7 +289,7 @@ function viewTeam(team, event) {
         <span
           class="c-status"
           :class="selectedTeam.active ? 'paid' : 'draft'"
-          >{{ selectedTeam.active ? "Active team" : "Archived team" }}</span
+          >{{ copy(selectedTeam.active ? "Active team" : "Archived team") }}</span
         >
       </div>
       <label class="c-field members-team-picker"
@@ -383,7 +383,7 @@ function viewTeam(team, event) {
     ><v-card class="c-dialog"
       ><form @submit.prevent="submit">
         <header class="c-dialog-heading">
-          <h2>{{ editingId ? "Edit team" : "Create team" }}</h2>
+          <h2>{{ copy(editingId ? "Edit team" : "Create team") }}</h2>
           <button
             type="button"
             class="c-icon-button"
@@ -416,7 +416,7 @@ function viewTeam(team, event) {
           <button type="button" class="button" @click="editing = false">
             {{ copy("Cancel") }}</button
           ><button type="submit" class="button primary">
-            {{ editingId ? "Save team" : "Create team" }}
+            {{ copy(editingId ? "Save team" : "Create team") }}
           </button>
         </footer>
       </form></v-card

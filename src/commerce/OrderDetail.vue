@@ -1,6 +1,8 @@
 <script setup>
+import { useI18n } from "vue-i18n";
 import { useCopy } from "../useCopy.js";
 const copy = useCopy();
+const { locale } = useI18n();
 import { computed, ref, watch } from "vue";
 import {
   X,
@@ -64,7 +66,7 @@ function action(value) {
         <div>
           <span class="panel-kicker">{{ copy("ORDER DETAILS") }}</span>
           <h2>#{{ order.id.replace("ORD-", "") }}</h2>
-          <p>{{ dateLabel(order.date) }} · {{ copy(order.channel) }}</p>
+          <p>{{ dateLabel(order.date, locale) }} · {{ copy(order.channel) }}</p>
         </div>
         <button
           class="c-icon-button"
@@ -143,7 +145,7 @@ function action(value) {
             <p>
               <MapPin :size="14" />{{
                 person?.address ||
-                [person?.city, person?.country].filter(Boolean).join(", ") ||
+                [person?.city, copy(person?.country)].filter(Boolean).join(", ") ||
                 copy("No address provided")
               }}
             </p>
