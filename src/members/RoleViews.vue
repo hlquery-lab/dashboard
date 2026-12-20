@@ -1,4 +1,6 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 import { useCopy } from "../useCopy.js";
 const copy = useCopy();
 import { computed, reactive, ref, watch } from "vue";
@@ -264,17 +266,17 @@ function savePermissions() {
           type="search"
           :placeholder="copy(&quot;Find a module…&quot;)"
       /></label>
-      <nav class="members-layout-links" :aria-label="copy(&quot;Permission layout&quot;)">
+      <nav class="members-layout-links" :aria-label="t('members.permissions')">
         <a
           :href="pathForPage('Permissions - Toggler')"
           :aria-current="page === 'Permissions - Toggler' ? 'page' : undefined"
           @click="emit('navigate', 'Permissions - Toggler', $event)"
-          >{{ copy("Switches") }}</a
+          >{{ t('members.switches') }}</a
         ><a
           :href="pathForPage('Permissions - Check')"
           :aria-current="page === 'Permissions - Check' ? 'page' : undefined"
           @click="emit('navigate', 'Permissions - Check', $event)"
-          >{{ copy("Checkboxes") }}</a
+          >{{ t('members.checkboxes') }}</a
         >
       </nav>
     </div>

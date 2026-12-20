@@ -49,7 +49,7 @@ function toggleReset() {
 <template>
   <section class="auth-showcase" :aria-label="copy(&quot;Authentication demo&quot;)">
     <div class="auth-preview-bar">
-      <div><a class="auth-back" href="/" @click="emit('navigate', 'Overview', $event)"><ArrowLeft :size="16" />{{ copy("Back to dashboard") }}</a><span class="auth-preview-layout">{{ copy(props.page) }}</span></div>
+      <div><a class="auth-back" href="/" @click="emit('navigate', 'Overview', $event)"><ArrowLeft :size="16" />{{ $t('nav.back') }}</a><span class="auth-preview-layout">{{ $t(`pages.${props.page}`) }}</span></div>
       <span>{{ copy("Demo only · No account is created") }}</span>
     </div>
     <div class="auth-stage" :class="{ 'auth-stage-split': split }">

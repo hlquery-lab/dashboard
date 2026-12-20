@@ -1,6 +1,5 @@
 <script setup>
-import { useCopy } from "../useCopy.js";
-const copy = useCopy();
+import { useI18n } from "vue-i18n";
 import { computed, ref, watch, nextTick } from "vue";
 import {
   Search,
@@ -10,20 +9,30 @@ import {
   X,
   Command,
 } from "lucide-vue-next";
-import { navigationPages } from "../data/navigation.js";
+import { navigationPages, navigationLabelKey } from "../data/navigation.js";
+const { t } = useI18n();
 const props = defineProps({ modelValue: Boolean, orders: Array });
 const emit = defineEmits(["update:modelValue", "navigate", "order"]);
 const query = ref(""),
   input = ref(null),
   resultsRef = ref(null);
 const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+const pageResults = computed(() =>
+  navigationPages.map((item) => {
+    const label = t(navigationLabelKey(item));
+    const description = t(`summary.${item.page}`);
+    const english = t(`summary.${item.page}`, {}, { locale: "en" });
+    return {
+      ...item,
+      label,
+      description,
+      keywords: normalize(`${item.page} ${label} ${description} ${english}`),
+    };
+  }),
+);
 const results = computed(() => {
   const term = normalize(query.value.trim());
-  const pages = navigationPages
-    .filter((p) =>
-      normalize(`${p.label} ${p.page} ${p.description || ""} ${copy(p.label)} ${copy(p.description || "")}`).includes(term),
-    )
-    .map((p) => ({ ...p, kind: "Page" }));
+  const pages = pageResults.value.filter((item) => item.keywords.includes(term));
   const orders = term
     ? props.orders
         .filter((p) => `${p.id} ${p.customerName}`.toLowerCase().includes(term))
@@ -33,11 +42,10 @@ const results = computed(() => {
           description: p.customerName,
           order: p,
           icon: ShoppingBag,
-          kind: "Order",
         }))
     : [];
   const rank = (item) => {
-    const label = normalize(copy(item.label));
+    const label = normalize(item.label);
     if (label === term || item.page?.toLowerCase() === term) return 0;
     if (label.startsWith(term)) return 1;
     if (label.split(/\s+/).some((word) => word.startsWith(term))) return 2;
@@ -78,7 +86,7 @@ function moveFocus(event) {
 </script>
 <template>
   <v-dialog
-    :aria-label="copy(&quot;Store search&quot;)"
+    :aria-label="t('command.title')"
     :model-value="modelValue"
     max-width="620"
     content-class="command-dialog"
@@ -89,20 +97,20 @@ function moveFocus(event) {
         <Search :size="21" /><input
           ref="input"
           v-model="query"
-          :aria-label="copy(&quot;Search pages and orders&quot;)"
-          :placeholder="copy(&quot;Where would you like to go?&quot;)"
+          :aria-label="t('command.search')"
+          :placeholder="t('command.placeholder')"
           @keydown.down="focusFirst"
           @keydown.enter.prevent="results[0] && pick(results[0])"
         /><button
-          :aria-label="copy(&quot;Close search&quot;)"
+          :aria-label="t('command.close')"
           @click="emit('update:modelValue', false)"
         >
           <X :size="18" />
         </button>
       </div>
       <div class="command-section-label">
-        {{ copy(query ? "SEARCH RESULTS" : "JUMP TO A PAGE")
-        }}<span>{{ results.length }} {{ copy("results") }}</span>
+        {{ t(query ? 'command.heading' : 'command.jump')
+        }}<span>{{ results.length }} {{ t('command.results') }}</span>
       </div>
       <div ref="resultsRef" class="command-results" @keydown="moveFocus">
         <button
@@ -113,22 +121,22 @@ function moveFocus(event) {
           <span class="command-result-icon"
             ><component :is="item.icon" :size="18" /></span
           ><span
-            ><strong>{{ item.order ? item.label : copy(item.label) }}</strong
-            ><small>{{ item.order ? item.description : copy(item.description) }}</small></span
-          ><em>{{ copy(item.kind) }}</em
+            ><strong>{{ item.label }}</strong
+            ><small>{{ item.description }}</small></span
+          ><em>{{ t(item.order ? 'command.order' : 'command.page') }}</em
           ><CornerDownLeft v-if="i === 0" :size="14" /><ArrowUpRight
             v-else
             :size="14"
           />
         </button>
         <div v-if="!results.length" class="command-empty">
-          <Search :size="24" /><strong>{{ copy("No matches yet.") }}</strong>
-          <p>{{ copy("Try a page name, order, or customer.") }}</p>
+          <Search :size="24" /><strong>{{ t('command.empty') }}</strong>
+          <p>{{ t('command.hint') }}</p>
         </div>
       </div>
       <div class="command-footer">
-        <span><kbd>↑</kbd><kbd>↓</kbd> {{ copy("to navigate") }}</span
-        ><span><kbd>↵</kbd> {{ copy("to open") }}</span><span><kbd>esc</kbd> {{ copy("to close") }}</span
+        <span><kbd>↑</kbd><kbd>↓</kbd> {{ t('command.navigate') }}</span
+        ><span><kbd>↵</kbd> {{ t('command.open') }}</span><span><kbd>esc</kbd> {{ t('command.dismiss') }}</span
         ><Command :size="13" /></div></v-card
   ></v-dialog>
 </template>

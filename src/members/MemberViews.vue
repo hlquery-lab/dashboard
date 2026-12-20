@@ -2,7 +2,7 @@
 import { useI18n } from "vue-i18n";
 import { useCopy } from "../useCopy.js";
 const copy = useCopy();
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 import { computed, reactive, ref, watch } from "vue";
 import {
   Users,
@@ -317,11 +317,11 @@ const tone = (member) =>
       </div>
       <div class="members-view-bar">
         <span>{{ filtered.length }} {{ copy("members") }}</span>
-        <nav :aria-label="copy(&quot;Member layout&quot;)">
+        <nav :aria-label="t('members.layout')">
           <a
             :href="pathForPage('Team Members')"
             :aria-current="page === 'Team Members' ? 'page' : undefined"
-            :aria-label="copy(&quot;Members grid view&quot;)"
+            :aria-label="t('members.grid')"
             @click="emit('navigate', 'Team Members', $event)"
             ><LayoutGrid :size="17" /></a
           ><a
@@ -329,7 +329,7 @@ const tone = (member) =>
             :aria-current="
               page === 'Team Members (DataTables)' ? 'page' : undefined
             "
-            :aria-label="copy(&quot;Members table view&quot;)"
+            :aria-label="t('members.table')"
             @click="emit('navigate', 'Team Members (DataTables)', $event)"
             ><List :size="17"
           /></a>

@@ -8,7 +8,7 @@ import {
   onMounted,
   onBeforeUnmount,
   nextTick,
-  watch,
+  watchEffect,
 } from "vue";
 import { onClickOutside, useStorage } from "@vueuse/core";
 import {
@@ -86,7 +86,7 @@ import { pathForPage, pageForPath } from "./routes.js";
 import { dateLabel, demoDate } from "./commerce/data.js";
 const commerce = createCommerce();
 const { state: membersState } = useMembers();
-const { locale, t } = useI18n();
+const { locale, t, te } = useI18n();
 const docsUrl = import.meta.env.DEV ? "http://localhost:5176/" : "https://docs.hlquery.com/";
 const localeOptions = [
   { code: "en", flag: "🇺🇸", name: "English" },
@@ -205,15 +205,16 @@ function keydown(event) {
     profileOpen.value = false;
   }
 }
-watch(
-  [page, locale],
-  ([value]) => {
-    const title = value === "Help" && locale.value === "es" ? t("help") : copy(value);
-    const section = value === "Overview" ? "" : `${title} · `;
-    document.title = `${section}${copy("Open Source Dashboard")} · HLQuery`;
-  },
-  { immediate: true },
-);
+const pageTitle = computed(() => t(`pages.${page.value}`));
+const pageDescription = computed(() => {
+  const key = `intro.${page.value}`;
+  return te(key) ? t(key) : t(`summary.${page.value}`);
+});
+watchEffect(() => {
+  const title = page.value === "Help" ? t("toolbar.helpTitle") : pageTitle.value;
+  const section = page.value === "Overview" ? "" : `${title} · `;
+  document.title = `${section}${t("toolbar.title")} · HLQuery`;
+});
 onMounted(() => {
   window.addEventListener("popstate", syncLocation);
   window.addEventListener("hashchange", syncLocation);
@@ -226,42 +227,14 @@ onBeforeUnmount(() => {
   document.removeEventListener("keydown", keydown);
   clearTimeout(timer);
 });
-const descriptions = {
-  ...Object.fromEntries(memberPages.map((item) => [item.page, item.description])),
-  Overview: "An open source dashboard for your next project.",
-  Orders: "Every order, from checkout to your customer’s door.",
-  "Create order": "Add a customer, choose products, and review your order.",
-  Fulfillment: "Paid orders ready for the next step. Pack, ship, and deliver.",
-  Products: "Good products deserve a great storefront. Manage yours here.",
-  Inventory: "The right stock, right when you need it.",
-  Customers: "Get to know the people who keep coming back.",
-  Analytics: "A closer look at what sells, where, and to whom.",
-  Discounts: "A little incentive. A new reason to shop.",
-  Invoices: "Order receipts and totals, ready to download.",
-  Payments: "A clear picture of the money coming into your store.",
-  Activity: "The latest orders, stock changes, and store updates.",
-  Settings: "The details that make this store yours.",
-  "API keys": "Your connections, permissions, and integration settings in one place.",
-  Appearance: "A comfortable place to run your business.",
-  Help: "Guides and resources to help you run your store.",
-  "Login 01": "A simple welcome back. Centered, focused, and ready for your brand.",
-  "Login 02": "A branded welcome, with room to tell your story.",
-  "Sign up 01": "A clear first step. A clean registration experience for your next product.",
-  "Sign up 02": "Make a great first impression with a split-screen registration experience.",
-};
-const primaryLabel = computed(() =>
-  ["Overview", "Orders", "Fulfillment"].includes(page.value)
-    ? "Create order"
-    : ["Products", "Inventory"].includes(page.value)
-      ? "Add product"
-      : page.value === "Customers"
-        ? "Add customer"
-        : page.value === "Discounts"
-          ? "Create discount"
-          : page.value === "API keys"
-            ? "Create API key"
-            : null,
-);
+const primaryLabel = computed(() => {
+  if (["Overview", "Orders", "Fulfillment"].includes(page.value)) return t("pages.Create order");
+  if (["Products", "Inventory"].includes(page.value)) return t("toolbar.addProduct");
+  if (page.value === "Customers") return t("toolbar.addCustomer");
+  if (page.value === "Discounts") return t("toolbar.createDiscount");
+  if (page.value === "API keys") return t("toolbar.createKey");
+  return null;
+});
 function primaryAction() {
   if (["Overview", "Orders", "Fulfillment"].includes(page.value))
     navigate("Create order");
@@ -298,7 +271,7 @@ function saveSettings() {
       '--workspace-card-radius': cardRadius + 'px',
     }"
   >
-    <a class="skip-link" href="#main">{{ copy("Skip to content") }}</a>
+    <a class="skip-link" href="#main">{{ t('nav.skip') }}</a>
     <main v-if="isAuthPage" id="main" tabindex="-1">
       <AuthenticationView :key="page" :page="page" @navigate="navigate" />
     </main>
@@ -306,7 +279,7 @@ function saveSettings() {
     <button
       v-if="menuOpen"
       class="backdrop"
-      :aria-label="copy(&quot;Close menu&quot;)"
+      :aria-label="t('nav.close')"
       @click="menuOpen = false"
     ></button>
     <aside class="sidebar" :class="{ open: menuOpen }">
@@ -331,15 +304,15 @@ function saveSettings() {
           class="sidebar-create"
           @click="navigate('Create order')"
         >
-          <Plus :size="17" /><span>{{ t("createOrder") }}</span></button
+          <Plus :size="17" /><span>{{ t("pages.Create order") }}</span></button
         ><a class="back-site docs-site" :href="docsUrl" target="_blank" rel="noopener noreferrer"
           ><BookOpen :size="16" /><span>{{ t("documentation") }}</span><ExternalLink :size="12" class="docs-site-external" /></a
         ><a class="back-site" href="https://www.hlquery.com/" target="_blank" rel="noopener noreferrer"
           ><ExternalLink :size="16" /><span>{{ t("website") }}</span></a
         >
         <div class="sidebar-footer">
-          <span class="status-dot"></span><span>{{ copy("Ecommerce demo") }}</span
-          ><button :aria-label="copy(&quot;Collapse navigation&quot;)" @click="compact = !compact">
+          <span class="status-dot"></span><span>{{ t('nav.demo') }}</span
+          ><button :aria-label="t('nav.collapse')" @click="compact = !compact">
             <PanelLeftClose :size="17" />
           </button>
         </div>
@@ -351,22 +324,22 @@ function saveSettings() {
           <div class="breadcrumb">
             <button
               class="mobile-menu icon-button"
-              :aria-label="copy(&quot;Open menu&quot;)"
+              :aria-label="t('nav.open')"
               @click="menuOpen = true"
             >
               <Menu :size="21" /></button
             ><button
               class="desktop-collapse icon-button"
-              :aria-label="copy(&quot;Toggle compact navigation&quot;)"
+              :aria-label="t('nav.compact')"
               @click="compact = !compact"
             >
               <Menu :size="19" /></button
-            ><span>{{ page === "Help" ? t("preferences") : copy(pageGroups[page] || "Store") }}</span
-            ><ChevronRight :size="13" /><strong>{{ page === "Help" ? t("help") : copy(page) }}</strong>
+            ><span>{{ t(pageGroups[page]) }}</span
+            ><ChevronRight :size="13" /><strong>{{ pageTitle }}</strong>
           </div>
           <button
             class="global-search command-trigger"
-            :aria-label="copy(&quot;Search store&quot;)"
+            :aria-label="t('toolbar.searchStore')"
             @click="commandOpen = true"
           >
             <Search :size="16" /><span>{{ t('search') }}</span
@@ -374,7 +347,7 @@ function saveSettings() {
           </button>
           <button
             class="icon-button mobile-search"
-            :aria-label="copy(&quot;Search store&quot;)"
+            :aria-label="t('toolbar.searchStore')"
             @click="commandOpen = true"
           >
             <Search :size="19" />
@@ -392,7 +365,7 @@ function saveSettings() {
           <button
             class="icon-button"
             :aria-label="
-              copy(dark ? 'Switch to light theme' : 'Switch to dark theme')
+              t(dark ? 'toolbar.light' : 'toolbar.dark')
             "
             @click="dark = !dark"
           >
@@ -401,7 +374,7 @@ function saveSettings() {
           <div class="popover-anchor">
             <button
               class="icon-button notification-button"
-              :aria-label="copy(&quot;Store notifications&quot;)"
+              :aria-label="t('toolbar.notifications')"
               :aria-expanded="notifications"
               @click="
                 notifications = !notifications;
@@ -413,17 +386,17 @@ function saveSettings() {
               ></i>
             </button>
             <div v-if="notifications" class="popover commerce-notifications">
-              <strong>{{ copy("Your store needs a little attention") }}</strong
+              <strong>{{ t('toolbar.attention') }}</strong
               ><button @click="navigate('Fulfillment')">
                 <Truck :size="18" /><span
-                  >{{ unfulfilled.length }} {{ copy("orders to fulfill") }}<small
-                    >{{ copy("Review the packing queue") }}</small
+                  >{{ t('toolbar.pending', { count: unfulfilled.length }) }}<small
+                    >{{ t('toolbar.queue') }}</small
                   ></span
                 ><ChevronRight :size="14" /></button
               ><button @click="navigate('Inventory')">
                 <Package :size="18" /><span
-                  >{{ lowStock.length }} {{ copy("products running low") }}<small
-                    >{{ copy("Review inventory levels") }}</small
+                  >{{ t('toolbar.lowStock', { count: lowStock.length }) }}<small
+                    >{{ t('toolbar.stock') }}</small
                   ></span
                 ><ChevronRight :size="14" />
               </button>
@@ -436,7 +409,7 @@ function saveSettings() {
             <button
               ref="profileTrigger"
               class="profile"
-              :aria-label="copy(&quot;Store account&quot;)"
+              :aria-label="t('toolbar.account')"
               :aria-expanded="profileOpen"
               aria-controls="store-account-navigation"
               @keydown.down.prevent="openProfileFromKeyboard"
@@ -447,25 +420,25 @@ function saveSettings() {
             >
               <span class="avatar profile-avatar" aria-hidden="true">JW</span
               ><span class="profile-copy"
-                ><strong>James Wilson</strong><small>{{ copy("Store owner") }}</small></span
+                ><strong>James Wilson</strong><small>{{ t('toolbar.owner') }}</small></span
               ><ChevronDown :size="14" aria-hidden="true" />
             </button>
             <Transition name="account-popover">
               <nav v-if="profileOpen" id="store-account-navigation"
-                class="popover profile-popover" :aria-label="copy(&quot;Store account navigation&quot;)">
+                class="popover profile-popover" :aria-label="t('toolbar.accountMenu')">
                 <div class="profile-popover-user">
                   <span class="avatar profile-avatar" aria-hidden="true">JW</span>
-                  <div><strong>James Wilson</strong><small>{{ copy("Store owner") }}</small></div>
+                  <div><strong>James Wilson</strong><small>{{ t('toolbar.owner') }}</small></div>
                 </div>
                 <div class="profile-popover-links">
                   <button :aria-current="page === 'Settings' ? 'page' : undefined" @click="navigate('Settings')">
-                    <Settings2 :size="17" aria-hidden="true" /><span>{{ copy("Store settings") }}</span><ChevronRight :size="14" aria-hidden="true" />
+                    <Settings2 :size="17" aria-hidden="true" /><span>{{ t('toolbar.settings') }}</span><ChevronRight :size="14" aria-hidden="true" />
                   </button>
                   <button :aria-current="page === 'Appearance' ? 'page' : undefined" @click="navigate('Appearance')">
-                    <Palette :size="17" aria-hidden="true" /><span>{{ copy("Appearance") }}</span><ChevronRight :size="14" aria-hidden="true" />
+                    <Palette :size="17" aria-hidden="true" /><span>{{ t("pages.Appearance") }}</span><ChevronRight :size="14" aria-hidden="true" />
                   </button>
                   <button :aria-current="page === 'Help' ? 'page' : undefined" @click="navigate('Help')">
-                    <CircleHelp :size="17" aria-hidden="true" /><span>{{ t("help") }}</span><ChevronRight :size="14" aria-hidden="true" />
+                    <CircleHelp :size="17" aria-hidden="true" /><span>{{ t("pages.Help") }}</span><ChevronRight :size="14" aria-hidden="true" />
                   </button>
                 </div>
                 <div class="profile-popover-store">
@@ -481,27 +454,27 @@ function saveSettings() {
           <div>
             <div class="eyebrow">
               {{ savedName.toUpperCase() }} /
-              {{ (page === "Overview" ? copy("ECOMMERCE") : page === "Help" ? t("help") : copy(page)).toUpperCase()
+              {{ (page === "Overview" ? t('toolbar.commerce') : pageTitle).toUpperCase()
               }}<span class="demo-badge">{{ t("demoStore") }}</span>
             </div>
             <h1>
-              {{ page === "Overview" ? copy("Dashboard") : page === "Help" ? t("help") : copy(page)
+              {{ page === "Overview" ? t('toolbar.dashboard') : pageTitle
               }}<span
                 v-if="page === 'Overview'"
                 class="commerce-heading-dot"
               ></span>
             </h1>
-            <p>{{ page === "Help" ? t("helpDescription") : copy(descriptions[page]) }}</p>
+            <p>{{ pageDescription }}</p>
           </div>
           <div class="heading-actions">
             <select
               v-if="['Overview', 'Analytics'].includes(page)"
               v-model="period"
               class="c-select"
-              :aria-label="copy(&quot;Reporting period&quot;)"
+              :aria-label="t('toolbar.period')"
             >
-              <option value="7">{{ copy("Last 7 days") }}</option>
-              <option value="30">{{ copy("Last 30 days") }}</option></select
+              <option value="7">{{ t('toolbar.week') }}</option>
+              <option value="30">{{ t('toolbar.month') }}</option></select
             ><button
               v-if="
                 ['Overview', 'Orders', 'Analytics', 'Fulfillment'].includes(
@@ -514,19 +487,19 @@ function saveSettings() {
                 notify(copy('Orders exported in USD'));
               "
             >
-              <Download :size="15" />{{ copy("Export") }}</button
+              <Download :size="15" />{{ t('toolbar.export') }}</button
             ><button
               v-else-if="['Invoices', 'Payments'].includes(page)"
               class="button"
               @click="viewRef?.exportReport()"
             >
-              <Download :size="15" />{{ copy("Export") }}</button
+              <Download :size="15" />{{ t('toolbar.export') }}</button
             ><button
               v-if="primaryLabel"
               class="button primary"
               @click="primaryAction"
             >
-              <Plus :size="16" />{{ copy(primaryLabel) }}
+              <Plus :size="16" />{{ primaryLabel }}
             </button>
           </div>
         </div>
@@ -643,9 +616,9 @@ function saveSettings() {
           <span
             >© 2026 HLQuery <span class="c-footer-divider">/</span>
             {{ savedName }}</span
-          ><span>{{ copy("Sample data · USD ·") }} {{ dateLabel(demoDate, locale) }}</span
+          ><span>{{ t('toolbar.sample') }} {{ dateLabel(demoDate, locale) }}</span
           ><button @click="navigate('Help')">
-            {{ t("help") }} <ArrowUpRight :size="12" />
+            {{ t("pages.Help") }} <ArrowUpRight :size="12" />
           </button>
         </footer>
       </main>

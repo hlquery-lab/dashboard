@@ -1,6 +1,4 @@
 <script setup>
-import { useCopy } from "../useCopy.js";
-const copy = useCopy();
 import { watch } from "vue";
 import { useStorage } from "@vueuse/core";
 import { useI18n } from "vue-i18n";
@@ -11,7 +9,7 @@ import {
   ArrowUpRight,
   ChartNoAxesCombined,
 } from "lucide-vue-next";
-import { navigation } from "../data/navigation.js";
+import { navigation, navigationLabelKey } from "../data/navigation.js";
 import { pathForPage } from "../routes.js";
 const props = defineProps({
   page: String,
@@ -20,11 +18,7 @@ const props = defineProps({
   deliveredCount: Number,
 });
 const emit = defineEmits(["navigate", "expand", "search"]);
-const { t, locale } = useI18n();
-const translateLabel = (label) => {
-  const keys = { STORE: "store", SHOWCASE: "showcase", PREFERENCES: "preferences", Overview: "home", Orders: "orders", "All orders": "orders", Fulfillment: "fulfillment", Products: "products", Inventory: "inventory", Customers: "customers", Analytics: "analytics", Settings: "settings", Appearance: "appearance", Activity: "activity", Authentication: "authentication", "Search results": "searchResults", "Search grid": "searchResults", "Search list": "searchResults", "Login 01": "login1", "Login 02": "login2", "Sign up 01": "signup1", "Sign up 02": "signup2", "Create order": "createOrder", "Quick search": "quickSearch", "Help center": "help" };
-  return locale.value === "es" ? copy(label) : keys[label] ? t(keys[label]) : label;
-};
+const { t } = useI18n();
 const expanded = useStorage("hlquery-commerce-navigation-groups", [
   "orders",
   "catalog",
@@ -58,16 +52,16 @@ function toggle(item) {
 }
 </script>
 <template>
-  <nav class="sidebar-navigation" :aria-label="copy(&quot;Main navigation&quot;)">
+  <nav class="sidebar-navigation" :aria-label="t('nav.main')">
     <button
       class="rail-search"
       :class="{ 'is-compact': compact }"
-      :aria-label="copy(&quot;Search navigation&quot;)"
-      :title="compact ? copy('Search navigation') : undefined"
+      :aria-label="t('nav.search')"
+      :title="compact ? t('nav.search') : undefined"
       @click="emit('search')"
     >
       <Search :size="16" /><template v-if="!compact"
-        ><span>{{ t('quickSearch') }}</span><kbd>⌘ K</kbd></template
+        ><span>{{ t('nav.quick') }}</span><kbd>⌘ K</kbd></template
       >
     </button>
     <section
@@ -77,7 +71,7 @@ function toggle(item) {
       :data-section="section.section"
     >
       <div v-if="!compact" class="navigation-caption">
-        {{ translateLabel(section.section) }}
+        {{ t(`sections.${section.section}`) }}
       </div>
       <div
         v-for="item in section.items"
@@ -92,15 +86,15 @@ function toggle(item) {
               'group-active': active(item),
               'group-expanded': expanded.includes(item.id) && !compact,
             }"
-            :aria-label="translateLabel(item.label)"
+            :aria-label="t(navigationLabelKey(item))"
             :aria-expanded="!compact && expanded.includes(item.id)"
             :aria-controls="`submenu-${item.id}`"
-            :title="compact ? translateLabel(item.label) : undefined"
+            :title="compact ? t(navigationLabelKey(item)) : undefined"
             @click="toggle(item)"
           >
             <span class="nav-icon"
               ><component :is="item.icon" :size="18" /></span
-            ><span class="nav-item-label">{{ translateLabel(item.label) }}</span
+            ><span class="nav-item-label">{{ t(navigationLabelKey(item)) }}</span
             ><small
               v-if="item.id === 'orders' && !compact"
               class="nav-project-count"
@@ -117,20 +111,18 @@ function toggle(item) {
             :id="`submenu-${item.id}`"
             class="nav-submenu"
             role="group"
-            :aria-label="translateLabel(item.label)"
+            :aria-label="t(navigationLabelKey(item))"
           >
             <a
               v-for="child in item.children"
               :key="child.page"
               :href="pathForPage(child.page)"
-              :aria-label="translateLabel(child.label)"
+              :aria-label="t(navigationLabelKey(child))"
               :class="{ 'submenu-active': page === child.page }"
               :aria-current="page === child.page ? 'page' : undefined"
               @click="emit('navigate', child.page, $event)"
               ><span class="nav-child-bullet" aria-hidden="true"></span
-              ><span class="nav-item-label">{{ translateLabel(child.label) }}</span
-              ><span v-if="child.page === 'Board'" class="nav-child-tag"
-                >{{ copy("NEW") }}</span
+              ><span class="nav-item-label">{{ t(navigationLabelKey(child)) }}</span
               ></a>
           </div>
         </template>
@@ -140,16 +132,11 @@ function toggle(item) {
           :href="pathForPage(item.page)"
           :class="{ 'direct-active': active(item) }"
           :aria-current="active(item) ? 'page' : undefined"
-          :aria-label="translateLabel(item.label)"
-          :title="compact ? translateLabel(item.label) : undefined"
+          :aria-label="t(navigationLabelKey(item))"
+          :title="compact ? t(navigationLabelKey(item)) : undefined"
           @click="emit('navigate', item.page, $event)"
           ><span class="nav-icon"><component :is="item.icon" :size="18" /></span
-          ><span class="nav-item-label">{{ translateLabel(item.label) }}</span
-          ><span
-            v-if="item.badge && !compact"
-            class="nav-badge"
-            :class="{ 'badge-new': item.badge === 'NEW' }"
-            >{{ copy(item.badge) }}</span
+          ><span class="nav-item-label">{{ t(navigationLabelKey(item)) }}</span
           ></a>
       </div>
     </section>
@@ -160,14 +147,14 @@ function toggle(item) {
       @click="emit('navigate', 'Analytics', $event)"
     >
       <div class="rail-pulse-heading">
-        <ChartNoAxesCombined :size="15" /><span>{{ copy("Order fulfillment") }}</span
+        <ChartNoAxesCombined :size="15" /><span>{{ t('nav.fulfillment') }}</span
         ><ArrowUpRight :size="14" />
       </div>
       <div class="rail-pulse-value">
         <strong
           >{{ orderCount ? Math.round((deliveredCount / orderCount) * 100) : 0
           }}<small>%</small></strong
-        ><span>{{ copy("orders delivered") }}</span>
+        ><span>{{ t('nav.delivered') }}</span>
       </div>
       <div class="rail-pulse-track">
         <i
@@ -176,7 +163,7 @@ function toggle(item) {
           }"
         ></i>
       </div>
-      <p>{{ deliveredCount }} {{ copy("of") }} {{ orderCount }} {{ copy("orders delivered") }}</p>
+      <p>{{ t('nav.deliveryCount', { delivered: deliveredCount, total: orderCount }) }}</p>
     </a>
   </nav>
 </template>

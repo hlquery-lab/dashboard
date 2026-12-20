@@ -1,4 +1,6 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 import { useCopy } from "../useCopy.js";
 const copy = useCopy();
 import { computed } from "vue";
@@ -28,14 +30,14 @@ const active = (tab) =>
 </script>
 <template>
   <div class="members-page">
-    <nav class="members-tabs" :aria-label="copy(&quot;Members and roles sections&quot;)">
+    <nav class="members-tabs" :aria-label="t('members.sections')">
       <a
         v-for="[label, tab] in tabs"
         :key="tab"
         :href="pathForPage(label)"
         :aria-current="active(tab) ? 'page' : undefined"
         @click="emit('navigate', label, $event)"
-        >{{ copy(label === "Team Members" ? "Members" : label) }}</a
+        >{{ t(label === 'Team Members' ? 'members.members' : `pages.${label}`) }}</a
       >
     </nav>
     <p class="members-demo-note">
