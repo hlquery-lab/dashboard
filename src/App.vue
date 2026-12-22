@@ -354,6 +354,9 @@ function saveSettings() {
           </button>
         </div>
         <div class="topbar-tools">
+          <span class="workspace-status" aria-label="Workspace status">
+            <i aria-hidden="true"></i><span>Live workspace</span><small>Synced now</small>
+          </span>
           <label class="locale-switch" :aria-label="t('language')">
             <span class="locale-flag" aria-hidden="true">{{ currentLocale.flag }}</span>
             <span class="locale-name" aria-hidden="true">{{ currentLocale.name }}</span>
